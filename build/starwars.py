@@ -112,6 +112,3 @@ METACRITIC = {'aco': 67,
  'viii': 84,
  'ix': 53,
  'and': 'Season 1: 74, Season 2: 92'}
-
-# Series that have their own story arcs chart: title -> where that chart opens
-ARCS = {'cwf': 'tcw', 'tcw': 'tcw', 'bb': 'bb', 'reb': 'reb'}

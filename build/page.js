@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const { page, titles, lines, story, release, groups } = JSON.parse($("data").textContent);
+const { page, titles, lines, story, release } = JSON.parse($("data").textContent);
 const IMAGE = "https://image.tmdb.org/t/p/";
 const map = document.querySelector(".map"), view = document.querySelector(".view");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -8,11 +8,12 @@ const remember = (key, value) => { try { if (value === undefined) return localSt
 
 // ---- Posters: the simple artwork sits underneath, so it shows if an image is missing.
 let simple = new URLSearchParams(location.search).get("posters") === "simple" || remember("posters") === "simple";
+const imageOf = (id, size) => titles[id].poster.startsWith("https") ? titles[id].poster : IMAGE + size + titles[id].poster;
 function picture(id, size) {
   const art = $("c-" + id).querySelector(".art").cloneNode(true);
   art.setAttribute("preserveAspectRatio", "xMidYMid slice");
   if (simple || !titles[id].poster) return [art];
-  const img = el("img", { alt: "", src: IMAGE + size + titles[id].poster });
+  const img = el("img", { alt: "", src: imageOf(id, size) });
   img.onerror = () => img.remove();
   return [art, img];
 }
@@ -23,7 +24,7 @@ function setStyle() {
   for (const card of document.querySelectorAll(".card")) {
     const { poster } = titles[card.dataset.id], frame = card.querySelector(".frame");
     if (!poster || frame.querySelector("img")) continue;
-    const img = el("img", { alt: "", src: IMAGE + "w500" + poster });
+    const img = el("img", { alt: "", src: imageOf(card.dataset.id, "w500") });
     img.onerror = () => { img.remove(); console.warn("No poster image for", card.dataset.id); };
     frame.append(img);
   }
@@ -47,15 +48,18 @@ addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (!e
 map.addEventListener("click", e => {
   if (e.target.closest("a")) return;
   const card = e.target.closest(".card"), label = e.target.closest(".ky,.lb,.ph,.lg");
-  if (!touch) return card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
+  if (!touch) return card ? select(card.dataset.id, e.target.closest(".cap,.mc")) : pin(e.target.closest("[data-l]")?.dataset.l);
   const { x, y } = finger;                                  // phones move a tap onto the closest button, so use the real spot
   const on = box => { const r = box.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
-  if (card && [...card.children].some(on)) return openInfo(card.dataset.id);
+  if (card && [...card.children].some(on)) return select(card.dataset.id, [...card.querySelectorAll(".cap,.mc")].some(on));
   if (label && on(label)) return pin(label.dataset.l);
   const near = linesNear(x, y);
   if (!near.length && card) return openInfo(card.dataset.id);
   near.length > 1 ? choose(near, x, y) : pin(near[0]?.id);
 });
+
+// Some posters open their own timeline. Clicking the name or rating under one still opens the pop-up.
+function select(id, details) { titles[id].open && !details ? location.href = titles[id].open : openInfo(id); }
 
 // A finger is wider than a line, so a tap picks any line nearby. If there are several, it asks which one.
 let paths;
@@ -116,7 +120,7 @@ const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("
 let zoom = 1, fitted = true, move = null;
 const minZoom = () => Math.min(view.clientWidth / W, view.clientHeight / H), MAX = 2;
 const clamp = z => Math.min(MAX, Math.max(minZoom(), z));
-const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / H : view.clientWidth / W;
+const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / H : $("back") ? Math.max(view.clientWidth / W, (view.clientHeight - 78) / H) : view.clientWidth / W;
 const showZoom = z => { slider.value = 1000 * Math.log(z / minZoom()) / Math.log(MAX / minZoom()); };
 // A zoom keeps one point of the chart under one point of the screen (x, y).
 function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
@@ -188,17 +192,14 @@ setOptions();
 document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
 fit();
 view.scrollTo(0, 0);
-// Moving between charts: come back to the same spot, or start at the title or series named in the address (#reb).
+// Moving between charts: come back to the same spot, or start at the title named in the address (#reb).
 const PLACE = "place:" + location.pathname.split("/").pop();
 const spotOf = id => { const c = $("c-" + id); return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2]; };
 function goTo(cx, cy, z) { zoomBy(clamp(z) / zoom); view.scrollTo(cx * zoom - view.clientWidth / 2, cy * zoom - view.clientHeight / 2); }
 {
   const key = location.hash.slice(1); let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(PLACE)); } catch {}
-  if (groups[key]) {
-    const phone = view.clientWidth < 800, g = map.querySelector(`.ph[data-l="${groups[key]}"]`), z = phone ? .4 : Math.max(.42, view.clientHeight / H);
-    goTo(g.offsetLeft + view.clientWidth / 2 / z - 20, phone ? 700 : 170 + view.clientHeight / 2 / z, z);
-  } else if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
+  if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
   else if (saved && !saved.fitted) { goTo(saved.cx, saved.cy, saved.zoom); }
   if (!key && saved?.pin) map.dataset.pin = saved.pin;
   if (key) history.replaceState(null, "", location.pathname + location.search);
@@ -219,7 +220,9 @@ const inOrder = line => (order === "story" ? story : release).filter(id => line.
 function fill(id) {
   const t = titles[id], count = page.order === "story" ? story : release;
   current = id;
-  big.className = "big" + (t.kind === "Series" ? " tv" : "");
+  big.className = "big" + (t.kind === "Series" ? " tv" : "") + (t.still ? " still" : "");
+  info.classList.toggle("wide", !!t.still);
+  info.classList.toggle("bare", !!t.still && !t.poster);
   big.replaceChildren(...picture(id, "w780"));
   $("i-num").textContent = t.place ?? `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
   $("i-title").textContent = t.t;
@@ -268,7 +271,7 @@ function showLine(scroll) {
     const b = el("button", { type: "button", onclick: () => { if (id !== current) { swap(id); } } },
       pic, titles[id].t, el("small", { textContent: [titles[id].show, titles[id].date].filter(Boolean).join(" ") }));
     if (id === current) b.setAttribute("aria-current", "true");
-    return el("li", {}, b);
+    return el("li", { className: titles[id].still ? "still" : "" }, b);
   }));
   const me = $("i-list").querySelector("[aria-current]").parentElement, list = $("i-list");
   list.scrollLeft = me.offsetLeft - list.offsetLeft - (list.clientWidth - me.offsetWidth) / 2;

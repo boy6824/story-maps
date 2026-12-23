@@ -9,7 +9,7 @@ exit /b
 #SCRIPT#
 $ErrorActionPreference = 'Stop'
 # Only these files can be opened from other devices.
-$allowed = @{ '/' = 'index.html'; '/index.html' = 'index.html'; '/star-wars.html' = 'star-wars.html'; '/star-wars-arcs.html' = 'star-wars-arcs.html' }
+$allowed = @{ '/' = 'index.html'; '/index.html' = 'index.html'; '/star-wars.html' = 'star-wars.html'; '/star-wars-clone-wars.html' = 'star-wars-clone-wars.html'; '/star-wars-bad-batch.html' = 'star-wars-bad-batch.html'; '/star-wars-rebels.html' = 'star-wars-rebels.html' }
 $types = @{ '.html' = 'text/html; charset=utf-8' }
 
 if (-not (Test-Path -LiteralPath (Join-Path $env:SITE 'index.html'))) {

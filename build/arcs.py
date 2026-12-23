@@ -1,11 +1,6 @@
-"""The Star Wars animated story arcs chart. Edit this file, then run: python3 build.py arcs"""
+"""Story arcs and episode lists for the animated Star Wars shows.
+Each show has its own chart: clone_wars.py, bad_batch.py and rebels.py. They pick arcs from here."""
 import starwars
-
-PAGE = dict(file='star-wars-arcs.html', short='Animated arcs', title='Star Wars animated story arcs', h1='Star Wars animated, arc by arc', sub_x=1560,
-    sub=['The Clone Wars, The Bad Batch and Rebels, grouped into story arcs in story order. Lines show which arcs carry on, and into which shows and films.',
-         'Follow a color to follow that storyline. Click an arc for its episodes. Stories that stand alone are in the rows at the bottom.'],
-    lead='AH', width=8900, height=2830, bottom=2060, key='wide', gap=33, dividers=True, series='Live-action or other series', count='Story', order='story', about='Star Wars',
-    note=['Clone Wars arcs follow the official StarWars.com order.', 'An arc sits where most of its story happens, even if one episode is set earlier or later.', 'Unofficial fan-made chart. Arc artwork is original.'])
 
 # ---- Every episode: show -> {(season, number): title}
 def _eps(text): return {(int(s), i + 1): t for s, line in (l.split(': ', 1) for l in text.strip().split('\n')) for i, t in enumerate(line.split(' | '))}
@@ -43,22 +38,16 @@ MAJOR = {
 'film': _ext('cwf', "Anakin is given a Padawan he didn't ask for: Ahsoka Tano. Her story starts here and runs through three animated shows and into live action."),
 'dom': _arc('tcw', 'Domino Squad', '3x1 1x5 3x2', ('columns', '#5B7FA6', 1), "A struggling group of clone cadets has to become a team, then hold an outpost alone, then defend Kamino. It introduces Fives and Echo, who matter for years."),
 'ryl': _arc('tcw', 'The battle for Ryloth', '3x3 1x19-21', ('mountain', '#B07A34', 1), "The Republic fights to free Ryloth. Freedom fighter Cham Syndulla joins in. His daughter Hera grows up to be one of the heroes of Rebels."),
-'holo': _arc('tcw', 'The holocron heist', '2x1-3', ('shards', '#3F8FA8', 1), "Bounty hunter Cad Bane breaks into the Jedi Temple for Darth Sidious. What he steals puts Force-sensitive children in danger."),
-'zillo': _arc('tcw', 'The Zillo Beast', '2x18-19', ('arena', '#6E8A4E', 0), "A battle wakes a creature that nothing can hurt. Palpatine wants to know why, and that curiosity comes back in The Bad Batch."),
 'geo': _arc('tcw', 'Second Battle of Geonosis', '2x5-8', ('beams', '#B8643A', 1), "The Jedi return to Geonosis to destroy a droid factory. Ahsoka teams up with fellow Padawan Barriss Offee, and something nasty follows them home."),
-'mandp': _arc('tcw', 'The Mandalore plot', '2x12-14', ('dawn', '#3F7F9C', 1), "Obi-Wan protects Duchess Satine of Mandalore from Death Watch, warriors who want the old ways back. This is where Mandalore's modern story starts."),
+'mandp': _arc('tcw', 'Satine and Mandalore', '2x12-14 3x5-6', ('dawn', '#3F7F9C', 1), "Obi-Wan protects Duchess Satine of Mandalore from Death Watch, warriors who want the old ways back. Later, she finds her own government rotting from inside."),
 'boba': _arc('tcw', "Young Boba Fett's revenge", '2x20-22', ('wasteland', '#7A8A4C', 1), "Boba Fett, still a boy, goes after Mace Windu for killing his father. Bounty hunters Aurra Sing and Bossk help him."),
-'corr': _arc('tcw', 'Corruption on Mandalore', '3x5-6', ('skyline', '#5F8F9C', 1), "Satine's peaceful government is rotting from inside. Padmé and Ahsoka each help to find out who is behind it."),
-'ziro': _arc('tcw', 'Cad Bane and Ziro the Hutt', '3x8 1x22 3x9', ('city', '#7A4F9C', 1), "Cad Bane takes hostages at the Senate to free the crime lord Ziro. Then the hunt is on for what Ziro knows about the Hutt families."),
 'night': _arc('tcw', 'The Nightsisters', '3x12-14', ('forest', '#8E3A3A', 1), "Betrayed by Count Dooku, Asajj Ventress goes home to the witches of Dathomir. Their plan for revenge creates Savage Opress, and hints that Maul is alive."),
 'mortis': _arc('tcw', 'Mortis', '3x15-17', ('eclipse', '#4E7A8A', 1), "Anakin, Obi-Wan and Ahsoka are drawn to a world ruled by a family who are the Force itself. Rebels and Ahsoka both come back to it."),
 'cit': _arc('tcw', 'The Citadel', '3x18-20', ('hex', '#A8623A', 1), "A strike team breaks into a prison built to hold Jedi. It's Captain Tarkin's first appearance, and it changes things for Domino Squad."),
 'umb': _arc('tcw', 'Umbara', '4x7-10', ('void', '#3A5F9C', 1), "In the dark on Umbara, Rex and the 501st serve under a Jedi general who doesn't care how many of them die. They have to choose between orders and each other."),
 'rako': _arc('tcw', 'Obi-Wan undercover', '4x15-18', ('masks', '#6B5F4A', 1), "Obi-Wan fakes his death and takes on the face of a criminal to stop a plot against the Chancellor. Cad Bane is on the crew."),
-'mass': _arc('tcw', "Ventress on her own", '4x19-20', ('dunes', '#A85A4A', 1), "Count Dooku sends an army after the Nightsisters. Ventress has to start over, and takes a job with a bounty crew led by young Boba Fett."),
-'maulret': _arc('tcw', "Maul's return", '4x21-22', ('storm', '#A02E2E', 1), "Savage Opress finds his lost brother, Maul, and brings him back. Maul wants revenge on Obi-Wan, who gets help from Ventress."),
+'maulret': _arc('tcw', "Maul's return", '4x19-22', ('storm', '#A02E2E', 1), "Dooku sends an army after the Nightsisters, and Ventress has to start over with a bounty crew led by young Boba Fett. Meanwhile, Savage Opress finds his lost brother, Maul, who wants revenge on Obi-Wan."),
 'ond': _arc('tcw', 'Rebels of Onderon', '5x2-5', ('branches', '#4F8A4E', 1), "The Jedi secretly train rebels to free their planet. Saw and Steela Gerrera lead them, and Saw never stops fighting after this."),
-'gath': _arc('tcw', 'The younglings', '5x6-9', ('aurora', '#5F8FC0', 1), "Ahsoka guides six Jedi children as they find crystals for their first lightsabers. The droid Huyang teaches them, and he returns in Ahsoka."),
 'coll': _arc('tcw', 'Maul takes Mandalore', '4x14 5x1,14-16', ('fracture', '#B0402E', 1), "Maul unites crime families and Death Watch, then turns on Mandalore. It changes the lives of Obi-Wan, Satine and Bo-Katan Kryze."),
 'trial': _arc('tcw', 'Ahsoka on trial', '5x17-20', ('stage', '#8A6A3A', 1), "After a bombing at the Jedi Temple, Ahsoka is blamed and goes on the run. Ventress is one of the few who helps. It ends with a choice that shapes the rest of her life."),
 'fives': _arc('tcw', 'The clone conspiracy', '6x1-4', ('circuit', '#4A7F9C', 1), "A clone does something unthinkable in battle. Fives looks for the reason and gets close to the secret inside every clone."),
@@ -83,14 +72,12 @@ MAJOR = {
 'and': _ext('and', "Cassian Andor goes from thief to rebel. Saw Gerrera is here too, running his own hard-line fight, on the way to Rogue One."),
 'sieL': _arc('reb', 'The siege of Lothal', '2x1-2', ('eclipse', '#7A3A3A', 1), "Darth Vader comes to Lothal and drives the crew off. When Ahsoka reaches out to him through the Force, she senses something she doesn't want to believe."),
 'rclo': _arc('reb', 'Rex returns', '2x3-4 3x6', ('wasteland', '#A08A5C', 1), "Ahsoka sends the crew to find an old friend: Captain Rex, living quietly in the desert. Kanan has good reason not to trust clones. Later, they find a battle that never ended."),
-'conc': _arc('reb', "Sabine and Concord Dawn", '2x13', ('planets', '#8A6A4A', 1), "The rebels need to pass Mandalorian space, and Sabine Wren has to face a warrior of her own people, Fenn Rau. It opens her family's story."),
 'rryl': _arc('reb', "Hera goes home", '2x16 3x5', ('sunhill', '#B07A3A', 1), "Hera has to work with her father, Cham Syndulla, whose war for Ryloth never ended. Later, she comes up against Grand Admiral Thrawn in her own childhood home."),
 'twi': _arc('reb', 'Twilight of the Apprentice', '2x5,10,18,21-22', ('columns', '#8E2F4A', 1), "With Inquisitors closing in, Ahsoka, Kanan and Ezra follow Yoda's advice to the Sith world of Malachor. They find Maul there, and Darth Vader is on his way."),
-'dark': _arc('reb', "Sabine and the Darksaber", '3x7,15-16', ('beams', '#3F7F9C', 1), "Sabine ends up with the Darksaber, the blade that Mandalore's leaders have carried. She has to decide whether to take it home."),
+'dark': _arc('reb', "Sabine and Mandalore", '2x13 3x7,15-16 4x1-2', ('beams', '#3F7F9C', 1), "Sabine Wren faces her own people when she ends up with the Darksaber, the blade that Mandalore's leaders have carried. She has to decide whether to take it home, and Bo-Katan Kryze joins the fight."),
 'sun': _arc('reb', "Maul's last hunt", '3x3,11,20', ('desert', '#B8643A', 1), "Maul uses Ezra to find the answer to one question: where is Obi-Wan Kenobi? The trail leads to Tatooine, and to the end of a very old story."),
 'thr': _arc('reb', 'Thrawn closes in', '3x1-2,10,17,21-22', ('hex', '#3A5F9C', 1), "Grand Admiral Thrawn studies the rebels instead of rushing them. Agent Kallus starts to question his side as Thrawn gets closer to their base."),
-'gog': _arc('reb', 'Saw Gerrera and the secret weapon', '3x12-13 4x3-4', ('circuit', '#8A7A3A', 1), "The crew helps Saw look into what the Empire did on Geonosis. He'll do things that the other rebels won't, and the clues point to the Death Star."),
-'hom': _arc('reb', 'Heroes of Mandalore', '4x1-2', ('storm', '#4F7F9C', 1), "Sabine goes back to free her father and face a weapon she designed. Bo-Katan Kryze joins the fight, which leads into The Mandalorian."),
+'gog': _arc('reb', 'Saw Gerrera on Geonosis', '3x12-13 4x3-4', ('circuit', '#8A7A3A', 1), "The crew helps Saw look into what the Empire did on Geonosis. He'll do things that the other rebels won't, and the clues point to the Death Star."),
 'jn': _arc('reb', 'Jedi Night', '4x5-10', ('lights', '#C0703A', 1), "The crew returns to Lothal to stop Thrawn's new fighter. When Hera is captured, Kanan plans a rescue."),
 'wbw': _arc('reb', 'A World Between Worlds', '4x11-13', ('void', '#5F6FB0', 1), "Following the Lothal wolves, Ezra finds a doorway in the Jedi Temple that leads outside time. The Emperor wants it, and an old friend is in reach."),
 'fin': _arc('reb', 'The battle for Lothal', '4x14-15', ('dawn', '#C8803A', 1), "The crew makes its last stand to free Ezra's home from Thrawn. The final scene sets up the live-action show Ahsoka."),
@@ -100,6 +87,9 @@ MAJOR = {
 'man3': _ext('man3', "Bo-Katan gets another chance to bring her people home to Mandalore. The Empire's cloning work continues, and Zeb from Rebels has a cameo."),
 'aho': _ext('aho', "In many ways this is Rebels Season 5. Ahsoka, Sabine, Hera and Huyang look for Ezra and try to stop Thrawn's return. It also points back to Mortis."),
 'mag': _ext('mag', "Din Djarin and Grogu work for the New Republic, with Zeb from Rebels in the mix. They're sent after Rotta the Hutt, the baby from The Clone Wars film."),
+'tcw': _ext('tcw', "The Clone Wars comes first. It introduces the clones, Ahsoka, Mandalore's troubles and Maul's return. Click its poster on the chart for its own timeline."),
+'bb': _ext('bb', "What happens to the clones after the war. Click its poster on the chart for its own timeline."),
+'reb': _ext('reb', "Picks up Ahsoka, Maul, Rex, Saw Gerrera, Hera and Mandalore's story years later. Click its poster on the chart for its own timeline."),
 'ix': _ext('ix', "An old enemy returns. The cloning experiments in The Bad Batch and The Mandalorian help explain how that was possible."),
 }
 # Stories that stand alone, in story order.
@@ -116,6 +106,10 @@ MINOR = {
 'm10': _arc('tcw', 'Trespass', '1x15', ('snow', '#6A8FB0', 1), "A peace talk on an ice world goes wrong when the locals' rights are ignored."),
 'm11': _arc('tcw', 'Blue Shadow Virus', '1x17-18', ('bubbles', '#3F7FA8', 0), "A scientist brings back a deadly virus on Naboo, and the team is trapped with it."),
 'm12': _arc('tcw', 'Bounty Hunters', '2x17', ('grass', '#A08A3A', 1), "Jedi and bounty hunters protect a farming village from Hondo's pirates, in the style of Seven Samurai."),
+'holo': _arc('tcw', 'The holocron heist', '2x1-3', ('shards', '#3F8FA8', 1), "Bounty hunter Cad Bane breaks into the Jedi Temple for Darth Sidious. What he steals puts Force-sensitive children in danger."),
+'zillo': _arc('tcw', 'The Zillo Beast', '2x18-19', ('arena', '#6E8A4E', 0), "A battle wakes a creature that nothing can hurt. Palpatine wants to know why, and that curiosity comes back in The Bad Batch."),
+'ziro': _arc('tcw', 'Cad Bane and Ziro the Hutt', '3x8 1x22 3x9', ('city', '#7A4F9C', 1), "Cad Bane takes hostages at the Senate to free the crime lord Ziro. Then the hunt is on for what Ziro knows about the Hutt families."),
+'gath': _arc('tcw', 'The younglings', '5x6-9', ('aurora', '#5F8FC0', 1), "Ahsoka guides six Jedi children as they find crystals for their first lightsabers. The droid Huyang teaches them, and he returns in Ahsoka."),
 'm13': _arc('tcw', 'Clovis and the banks', '2x4 6x5-7', ('columns', '#8A6A9C', 1), "Padmé's old friend Rush Clovis returns twice, and it brings out the worst in Anakin."),
 'm14': _arc('tcw', 'Chasing Grievous', '2x9-10', ('storm', '#6A7A5A', 1), "The Jedi set a trap for Grievous. Rex meets a clone who left the army to raise a family."),
 'm15': _arc('tcw', 'Lightsaber Lost', '2x11', ('city', '#5F7F6A', 1), "A pickpocket steals Ahsoka's lightsaber, and an elderly Jedi helps her get it back."),
@@ -159,34 +153,24 @@ MINOR = {
 'o21': _arc('reb', 'Secret Cargo', '3x18', ('burst', '#C09A4A', 1), "The crew escorts Mon Mothma, and the Rebel Alliance is born."),
 'o22': _arc('reb', 'Double Agent Droid', '3x19', ('circuit', '#6A8F8F', 0), "Chopper is taken over by the Empire, and AP-5 saves the day."),
 }
+# One frame from each arc, from TVmaze (https://www.tvmaze.com/api allows linking to its images).
+STILLS = {'dom': '348/871467', 'ryl': '348/871481', 'geo': '348/870003', 'mandp': '348/870010', 'boba': '348/870018', 'night': '203/508669', 'mortis': '203/508672', 'cit': '203/508675', 'umb': '203/508686', 'rako': '203/508696', 'maulret': '346/866171', 'ond': '34/85608', 'coll': '34/85620', 'trial': '34/85623', 'fives': '34/85596', 'yoda': '34/85595', 'mart': '247/619378', 'bbarc': '351/878514', 'siege': '252/631397', 'bb1': '447/1118478', 'bbb': '447/1118488', 'bbr': '447/1118492', 'kam': '447/1118495', 'consp': '447/1118474', 'tanA': '453/1133046', 'harb': '510/1276037', 'tanB': '505/1262812', 'r1': '78/196239', 'r1fin': '78/196255', 'sieL': '25/63953', 'rclo': '25/63955', 'rryl': '45/113301', 'twi': '52/131859', 'thr': '78/196323', 'gog': '92/232374', 'dark': '95/237565', 'sun': '107/269157', 'jn': '148/372201', 'wbw': '149/374275', 'fin': '149/374302'}
+for _k, _v in STILLS.items(): MAJOR[_k]['poster'] = 'https://static.tvmaze.com/uploads/images/original_untouched/%s.jpg' % _v
+assert set(STILLS) == {k for k, t in MAJOR.items() if t['show'] != 'ext'}
 TITLES = {**MAJOR, **MINOR}
 for show, eps in EPISODES.items():        # every episode is on the chart exactly once
     used = [e for t in TITLES.values() if t['show'] == show for e in t['eps']]
     assert sorted(used) == sorted(eps), (show, sorted(set(eps) ^ set(used)), [e for e in used if used.count(e) > 1])
 
-COLUMNS = [('22 to 19 BBY', c.split()) for c in ('film dom', 'ryl holo', 'zillo geo', 'mandp boba', 'corr ziro', 'night', 'mortis cit', 'umb rako', 'mass', 'maulret ond', 'gath coll', 'trial fives', 'yoda mart bbarc')] + \
-    [('19 BBY', ['siege']), ('19 BBY', ['iii', 'tales'])] + [('19 to 18 BBY', c.split()) for c in ('bb1 maul', 'bbb bbr', 'kam', 'consp tanA', 'harb tanB')] + [('13 to 5 BBY', ['solo', 'r1'])] + \
-    [('5 to 0 BBY', c.split()) for c in ('r1fin and', 'sieL rclo', 'conc rryl', 'twi', 'dark sun', 'thr gog', 'hom jn', 'wbw', 'fin ro')] + [('9 ABY and after', c.split()) for c in ('man', 'bbf', 'man3', 'aho', 'mag ix')]
-_g = lambda a, b: [n for _, c in COLUMNS[a:b] for n in c]
-GROUPS = [('The Clone Wars', 'the film and seven seasons', '#1F5FA8', _g(0, 14)), ('After Order 66', 'The Bad Batch and its neighbors', '#A3352B', _g(14, 20)),
-    ('Rebels', 'the road to the Rebellion', '#A9560F', _g(20, 30)), ('After the Empire', 'live action', '#0F6B66', _g(30, 35))]
-for q, show in enumerate(('tcw', 'bb', 'reb')): GROUPS[q][3].extend(n for n, t in MINOR.items() if t['show'] == show)
 
-LINES = {k: (n, c, t.split()) for k, (n, c, t) in {
-'AH': ('Ahsoka Tano', '#FFD27F', 'film geo mortis gath trial mart siege tales r1fin sieL twi wbw fin man bbf aho'),
-'MA': ('Darth Maul', '#F0453E', 'night maulret coll siege maul solo twi sun'),
-'ML': ('Mandalore', '#5CD0F5', 'mandp corr coll mart siege maul conc dark hom man bbf man3'),
-'CL': ('Rex, Echo and the clones', '#4C86FF', 'dom cit umb fives bbarc siege iii bb1 bbb kam consp tanB rclo'),
-'VE': ('Asajj Ventress', '#E052E8', 'night mass maulret trial tales harb'),
-'SG': ('Saw Gerrera', '#C08048', 'ond bb1 tanA and gog ro'),
-'BH': ('Cad Bane and Boba Fett', '#C6DC3E', 'holo boba ziro rako mass tales bbb man bbf'),
-'SY': ('Hera and the Syndullas', '#45B845', 'ryl bbr rryl jn aho'),
-'FO': ('Mortis and the Force', '#F2EBDD', 'mortis yoda twi wbw aho'),
-'GH': ('Ezra, Kanan and the Ghost', '#FF7F32', 'bb1 r1 r1fin sieL twi thr jn wbw fin man3 aho mag'),
-'CN': ('The cloning program', '#8F68F5', 'zillo kam tanA tanB man man3 ix'),
-}.items()}
-SHORT = {'CL': 'Rex and the clones', 'BH': 'Bane and Boba Fett', 'SY': 'The Syndullas', 'GH': 'The Ghost crew'}
-# The arcs you need for the stories that carry on: these get the yellow outline.
-MAIN = 'film mandp night mortis maulret coll trial fives yoda mart siege iii bb1 kam tanA tanB maul r1 r1fin sieL twi dark sun thr hom jn wbw fin aho'.split()
-SIZES = {}
-BREAKS = {}
+def chart(show, columns, groups, lines, main, labels, **page):
+    """Everything build.py needs for one show's chart. `lines` lists arcs in story order."""
+    cols = [(h, c.split()) for h, c in columns]; used = [n for _, c in cols for n in c]
+    minor = {k: t for k, t in MINOR.items() if t['show'] == show}
+    major = {k: MAJOR[k] for k in used}
+    missing = [k for k, t in MAJOR.items() if t['show'] == show and k not in major]; assert not missing, missing
+    lines = {k: (n, c, t.split()) for k, (n, c, t) in lines.items()}
+    loose = [n for n in used if not any(n in t for *_, t in lines.values())]; assert not loose, loose
+    g = [(nm, note, color, [n for _, c in cols[a:b] for n in c]) for nm, note, color, a, b in groups]
+    return dict(PAGE=dict(show=show, key='wide', gap=33, series='', count='Story', order='story', about='Star Wars', width=390*len(cols)+80, **page), EPISODES=EPISODES, SHOWS=SHOWS, MAJOR=major, MINOR=minor,
+        TITLES={**major, **minor}, COLUMNS=cols, GROUPS=g, LINES=lines, SHORT={k: v for k, v in labels.items() if k in lines}, MAIN=main.split(), SIZES={}, BREAKS={}, starwars=starwars)
