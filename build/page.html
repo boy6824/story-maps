@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ABOUT}}">
+<title>{{TITLE}}</title>
+<style>
+{{FONTS}}{{CSS}}
+@media screen{
+{{HIGHLIGHT}}}
+</style>
+</head>
+<body>
+<main class="view" tabindex="0" aria-label="{{TITLE}}">
+<div class="map">
+{{MAP}}
+</div>
+</main>
+<div class="tools">
+<nav aria-label="Charts">{{NAV}}</nav>
+<div>
+<button type="button" id="main" aria-pressed="false">Main story</button>
+<button type="button" id="style">Simple posters</button>
+</div>
+<div>
+<button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+<button type="button" data-z="fit">Fit</button>
+<button type="button" data-z="in" aria-label="Zoom in">+</button>
+</div>
+</div>
+<dialog id="info" aria-labelledby="i-title">
+<div class="sheet">
+<div class="big"></div>
+<div class="text">
+<div class="top"><span id="i-num"></span><button type="button" id="i-close" aria-label="Close">&times;</button></div>
+<div class="head2"><h2 id="i-title"></h2>
+<p id="i-meta"></p></div>
+<p id="i-about"></p>
+<h3 id="i-lines-h">Storylines in this one</h3>
+<div id="i-lines"></div>
+</div>
+<section id="i-row" hidden>
+<div class="rowhead"><h3 id="i-row-h"></h3><div class="order" role="group" aria-label="Order"><button type="button" data-order="story">Story order</button><button type="button" data-order="release">Release order</button></div><button type="button" id="i-show">Show on chart</button></div>
+<ol id="i-list"></ol>
+</section>
+</div>
+</dialog>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+"""Build a chart page: python3 build.py mcu | python3 build.py starwars
+Needs numpy and scipy. The layout comes from sol_<name>.json (made by solve.py)."""
+import base64, html, importlib, json, math, os, random, re, sys
+from datetime import datetime
+import numpy as np
+from scipy.optimize import linprog
+from scipy.sparse import lil_matrix
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+name = sys.argv[1]; m = importlib.import_module(name); P = m.PAGE
+WID, HEI = 6912, P.get('height', 2304); WIDE = P.get('key') == 'wide'
+BG, INK, SUB = '#11161E', '#F3F5F7', '#B4BECA'
+W, H, CAPH, LP, PASS = 182, 273, 98, P.get('step', 16), P.get('gap', 33)      # poster size, caption height, line spacing
+TOP, BOT, KEYC, KEYTOP = (352, HEI-330, 0, 0) if WIDE else (352, 2262, 5, 1480)
+esc = html.escape
+T = m.TITLES; COL = [c for _, c in m.COLUMNS]; HEAD = [h for h, _ in m.COLUMNS]
+LINES = m.LINES; L = list(LINES); nodes = {l: LINES[l][2] for l in L}; MAIN = set(m.MAIN); lead = P['lead']
+col = {n: i for i, c in enumerate(COL) for n in c}
+lid = {l: f'l{i+1}' for i, l in enumerate(L)}
+TIERS = getattr(m, 'TIERS', None); TY = {n: y for _, t, y in TIERS or () for n in t}
+X0, X1 = (150, 58) if TIERS else (58, 58); pitch = (WID - X0 - X1 - W) / (len(COL) - 1); XL = [round(X0 + i*pitch) for i in range(len(COL))]
+band = lambda v: ('#137A3A', '#ffffff') if v >= 7.5 else ('#9BE38B', '#0E1A10') if v >= 6.9 else ('#FFD84A', '#1D1600') if v >= 6.3 else ('#C92A2A', '#ffffff')
+
+def released(n):
+    d = T[n]['released']
+    if d == '2025 and 2026': return datetime(2025, 3, 4)
+    y = re.match(r'(\d{4}) to', d)
+    return datetime(int(y[1]), 10, 1) if y else datetime.strptime(d, '%b %d, %Y')
+
+# ---------- layout ----------
+def parse(r):
+    it = iter(r.split()); next(it); next(it); cols = []
+    for c in COL:
+        bl = []
+        for _ in range(int(next(it))):
+            v = [int(next(it)) for _ in range(int(next(it)))]
+            if v[0] == 99:
+                ls = [L[q] for q in v[1:]]; nm = [n for n in c if {l for l in L if n in nodes[l]} == set(ls)]
+                assert len(nm) == 1, (nm, ls); bl.append(('N', nm[0], ls))
+            else: bl.append(('P', L[v[0]], None))
+        cols.append(bl)
+    return cols
+def lay(cols):
+    idx = {}
+    for i, c in enumerate(cols):
+        for j in range(len(c)): idx[i, j] = len(idx)
+    ly = [{} for _ in cols]
+    for i, c in enumerate(cols):
+        for j, (t, n, ls) in enumerate(c):
+            if t == 'P': ly[i][n] = (idx[i, j], 0)
+            else:
+                for q, l in enumerate(ls): ly[i][l] = (idx[i, j], (q - (len(ls)-1)/2)*LP)
+    links = [(ly[i][l], ly[i+1][l]) for i in range(len(cols)-1) for l in ly[i] if l in ly[i+1]]
+    n0, k = len(idx), len(links); nv = n0 + 2*k
+    c = np.zeros(nv); c[n0:n0+k] = 1; c[n0+k:] = 1.2; rows, rhs = [], []
+    for q, ((a, oa), (b, ob)) in enumerate(links):
+        rows += [{a: 1, b: -1, n0+q: -1}, {a: -1, b: 1, n0+q: -1}, {n0+q: 1, n0+k+q: -1}]; rhs += [ob-oa, oa-ob, 160]
+    ext = lambda b: (PASS/2, PASS/2) if b[0] == 'P' else (H/2+22, H/2+CAPH+10)
+    bnd = [(0, None)]*nv
+    for i, cc in enumerate(cols):
+        for j, b in enumerate(cc):
+            up, dn = ext(b)
+            if TIERS and b[0] == 'N': bnd[idx[i, j]] = (TY[b[1]], TY[b[1]])
+            else: bnd[idx[i, j]] = (TOP+up-8, (KEYTOP if i < KEYC else BOT)-dn+8)
+            if j: rows.append({idx[i, j-1]: 1, idx[i, j]: -1}); rhs.append(-(ext(cc[j-1])[1]+up))
+    A = lil_matrix((len(rows), nv))
+    for r, d in enumerate(rows):
+        for a, v in d.items(): A[r, a] = v
+    s = linprog(c, A_ub=A.tocsr(), b_ub=rhs, bounds=bnd, method='highs')
+    if s.status: return 1e9, None, None
+    y = s.x
+    return s.fun, {k: y[v] for k, v in idx.items()}, [{l: y[a]+o for l, (a, o) in d.items()} for d in ly]
+RS = json.load(open(f'sol_{name}.json')); sols = [parse(r) for r in RS]
+cost, best = min((lay(c)[0] + 150*int(RS[i].split()[1]), i) for i, c in enumerate(sols))
+assert cost < 1e8, 'no layout fits'
+cols = sols[best]; _, by, LY = lay(cols)
+pos = {n: by[i, j] for i, c in enumerate(cols) for j, (t, n, _) in enumerate(c) if t == 'N'}
+print(name, 'layout', round(cost), 'crossings', RS[best].split()[1])
+
+# ---------- drawing ----------
+out = []; add = out.append
+def box(x, y, w, h, style, inner='', attrs='aria-hidden="true"'): add(f'<div {attrs} style="left:{round(x)}px;top:{round(y)}px;width:{round(w)}px;height:{round(h)}px;{style}">{inner}</div>')
+def txt(x, y, s, size, weight=600, color=INK, attrs='', tag='div'): add(f'<{tag} {attrs} style="left:{round(x)}px;top:{round(y)}px;font-size:{size}px;font-weight:{weight};color:{color}">{esc(s)}</{tag}>')
+g = (pitch - W)/2
+edge = lambda i: 24 if i == 0 else WID-24 if i == len(COL) else round(XL[i] - g)
+AY = 254; spans = []
+for i, h in enumerate(HEAD):
+    if spans and spans[-1][0] == h: spans[-1][2] = i
+    else: spans.append([h, i, i])
+for q, (h, a, b) in enumerate(spans):
+    if q % 2 == 0: box(edge(a), AY+58, edge(b+1)-edge(a), HEI-AY-(82 if not WIDE else 374), 'background:#171E28')
+for q, (h, a, b) in enumerate(spans):
+    box(edge(a), AY, edge(b+1)-edge(a), 58, f'background:{"#2C3847" if q%2==0 else "#232D3A"};font-size:{42 if len(h)<=6 or b>a else 34}px;line-height:58px;font-weight:700;text-align:center', esc(h), '')
+# rows
+for q, (t, ids, y) in enumerate(TIERS or ()):
+    box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
+    box(24, y-H/2-34, 74, H+CAPH+44, 'background:#26323F;writing-mode:vertical-rl;transform:rotate(180deg);font-size:38px;line-height:74px!important;font-weight:700;text-align:center', esc(t), '')
+# eras or phases
+gc = [(min(col[n] for n in t), max(col[n] for n in t)) for *_, t in m.GROUPS]
+def gedge(q):
+    if q == 0: return 24
+    if q == len(gc): return WID-24
+    a, b = gc[q-1][1], gc[q][0]
+    return round((XL[a] + XL[b] + W)/2)
+for q, (nm, note, c, t) in enumerate(m.GROUPS):
+    w = gedge(q+1)-gedge(q)-4; full = nm + (' · '+note if note else '')
+    fs = 36 if len(full)*17 < w or len(nm)*17 >= w else 36
+    label = f'{esc(nm)}' + (f' <span class="note">· {esc(note)}</span>' if note and len(full)*16 < w else '')
+    size = min(36, int(w/len(nm)*2.05)) if len(nm)*17 > w else fs
+    box(gedge(q), 192, w, 56, f'background:{c};font-size:{size}px', label, f'class="ph" data-l="p{q+1}" tabindex="0" role="button"')
+    if name == 'starwars' and q: box(gedge(q)-3, 312, 3, HEI-628, 'background:#5A6878')
+# lines
+OFF = {}
+for i in range(len(COL)-1):
+    mv = [(l, LY[i][l], LY[i+1][l]) for l in LY[i] if l in LY[i+1] and abs(LY[i][l]-LY[i+1][l]) > 70]
+    for sg in (1, -1):
+        grp = sorted([v for v in mv if (v[2]-v[1])*sg > 0], key=lambda v: -v[1]*sg); n = len(grp)
+        st = min(15, 50/(n-1)) if TIERS and n > 1 else min(12, 40/(n-1)) if n > 1 else 0
+        for q, v in enumerate(grp): OFF[i, v[0]] = (q-(n-1)/2)*st
+def path(l):
+    ns = nodes[l]; a, b = col[ns[0]], col[ns[-1]]; at = {col[n] for n in ns}; heads = []; d = f'M {XL[a]+W} {LY[a][l]:.1f}'
+    for i in range(a, b):
+        y1, y2, x1, x2 = LY[i][l], LY[i+1][l], XL[i]+W, XL[i+1]; stops = i+1 in at; stop = x2-(24 if stops else 0)
+        if TIERS and abs(y1-y2) > 70:      # long moves between rows: straight up or down with round corners
+            v = (x1+stop)/2+OFF.get((i, l), 0); r = min(18, v-x1-1, stop-v); s = 1 if y2 > y1 else -1
+            d += f' L {v-r:.1f} {y1:.1f} Q {v:.1f} {y1:.1f} {v:.1f} {y1+s*r:.1f} L {v:.1f} {y2-s*r:.1f} Q {v:.1f} {y2:.1f} {v+r:.1f} {y2:.1f}'
+        elif abs(y1-y2) > 1:
+            r = min(26+abs(y1-y2)*.05, 34); mid = (x1+x2)/2-(6 if stops else 0)+OFF.get((i, l), 0); p, q = max(x1+1, mid-r), min(stop, mid+r)
+            d += f' L {p:.1f} {y1:.1f} C {(p+q)/2+2:.1f} {y1:.1f} {(p+q)/2-2:.1f} {y2:.1f} {q:.1f} {y2:.1f}'
+        d += f' L {stop:.1f} {y2:.1f}'
+        if stops:
+            heads.append((x2-10, y2))
+            if i+1 < b: d += f' M {x2+W} {y2:.1f}'
+        else: d += f' L {x2+W} {y2:.1f}'
+    return d, ' '.join(f'M {x-15:.0f} {y-9:.1f} L {x:.0f} {y:.1f} L {x-15:.0f} {y+9:.1f} Z' for x, y in heads)
+add(f'<svg class="lines" width="{WID}" height="{HEI}" viewBox="0 0 {WID} {HEI}">')
+for l in L:
+    d, heads = path(l); nm, c, ids = LINES[l]
+    core = f'<path d="{d}" stroke="{BG}" stroke-width="3"/>' if l == lead else ''
+    add(f'<g class="ln" data-l="{lid[l]}" role="img" aria-label="{esc(nm)}: {esc(" to ".join(T[n]["title"] for n in ids))}"><path d="{d}" stroke="{c}" stroke-width="{10 if l==lead else 7}"/>{core}<path d="{heads}" style="fill:{c}"/><path class="hit" d="{d}"/></g>')
+add('</svg>')
+# line labels
+for l in L:
+    a, b = col[nodes[l][0]], col[nodes[l][-1]]; at = {col[n] for n in nodes[l]}; last = -9; nm = m.SHORT.get(l, LINES[l][0])
+    for i in range(a+1, b):
+        if i in at or i-last < 4: continue
+        y = LY[i][l]; run = 1
+        while i+run < b and i+run not in at and abs(LY[i+run][l]-y) < 1: run += 1
+        ok = len(nm)*8.6 <= W+6
+        if not ok and run > 1: ok = all(not (min(LY[i][k], LY[i+1][k])-8 < y-4 and max(LY[i][k], LY[i+1][k])+8 > y-24 and abs(LY[i][k]-LY[i+1][k]) > 1) for k in LY[i] if k != l and k in LY[i+1])
+        if ok: txt(XL[i]+2, y-24, nm, 19, 700, LINES[l][1], f'class="lb" data-l="{lid[l]}"'); last = i
+# posters
+exec(open('art.py').read())
+group = {n: [f'p{q+1}' for q, gr in enumerate(m.GROUPS) if n in gr[3]] for n in T}
+if name == 'mcu': group['dd1'].append('p6')
+STAR = '<svg class="star" viewBox="0 0 24 24" role="img" aria-label="IMDb rating"><path d="M12 1.6 L15.2 8.6 L22.8 9.4 L17.1 14.5 L18.7 22 L12 18.2 L5.3 22 L6.9 14.5 L1.2 9.4 L8.8 8.6 Z"/></svg>'
+NOWRAP = ('Spider-Man:', 'Ant-Man', 'She-Hulk:', 'Season 1', 'Season 2', 'Vol. 2', 'Vol. 3')
+def critic(n):
+    v = m.METACRITIC[n]
+    if v is None: return 'No Metacritic score'
+    v = re.sub(r'Season (\d): (\d+)', r'S\1 \2', str(v)).replace(', ', ' · ')
+    return 'Metacritic <b>' + re.sub(r'(Jedi|Empire|Underworld): ', '', v) + '</b>'
+cards = {}
+assert set(m.METACRITIC) == set(T)
+for n, t in T.items():
+    x, y = XL[col[n]], round(pos[n]-H/2); tv = t['kind'] == 'series'; bz = 10 if tv else 0; aw, ah = W-2*bz, H-2*bz; mot, pal, fig = t['art']
+    s = m.BREAKS.get(n)
+    if not s:
+        s = esc(t['title'])
+        for z in ('Far From Home', 'No Way Home', 'Brand New Day', 'Attorney at Law'): s = s.replace(' '+z, f'<br>{z}')
+        if ': ' in s and '<br>' not in s: s = s.replace(': ', ':<br>', 1)
+        for z in NOWRAP: s = s.replace(z, f'<span class="nw">{z}</span>')
+    longest = max(len(re.sub('<[^>]*>|&amp;', '', q)) + (5 if k == s.count('<br>') else 0) for k, q in enumerate(s.split('<br>')))
+    fs = 18.5 if longest <= 24 else max(15.5, 18.5*24.4/longest)
+    fs = m.SIZES.get(n, fs)
+    keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else [])
+    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg></span><span class="cap" style="background:{band(t['rating'])[0]};color:{band(t['rating'])[1]};font-size:{fs:.1f}px"><span>{s} <span class="nw">{STAR} {t['rating']:.1f}</span></span></span><span class="mc">{critic(n)}</span></button>'''
+for c in COL:
+    for n in c: add(cards[n])
+# heading and key
+txt(60, 42, P['h1'], 112, 800, tag='h1')
+txt(P['sub_x'], 60, P['sub'][0], 42); txt(P['sub_x'], 112, P['sub'][1], 42, 500, SUB)
+kx = 52; R = P.get('key_rows', 4)
+if WIDE: ky, kw, kh = HEI-300, WID-104, 236; kcol, ktop, rh = 640, 62, 42
+else: ky = KEYTOP+18; kw, kh = XL[KEYC]-46-kx, HEI-46-ky; kcol, ktop, rh = (kw-50)/2, 76, (kh-368)/R
+box(kx, ky, kw, kh, 'background:#0B0F15;border:2px solid #4A5867;border-radius:6px')
+txt(kx+32, ky+(10 if WIDE else 16), 'Storyline key', 46, 800, tag='h2')
+for i, l in enumerate(L):
+    cx, cy = kx+32+(i//R)*kcol, ky+ktop+(i%R)*rh+rh/2; c = LINES[l][1]
+    core = f'<path d="M0 10H64" stroke="#0B0F15" stroke-width="3"/>' if l == lead else ''
+    add(f'<div class="ky" data-l="{lid[l]}" tabindex="0" role="button" style="left:{round(cx)}px;top:{round(cy-16)}px"><svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><path d="M0 10H66" stroke="{c}" stroke-width="{10 if l==lead else 7}"/>{core}<path d="M62 1 L79 10 L62 19Z" fill="{c}"/></svg>{esc(LINES[l][0])}</div>')
+if WIDE: lx, yy, q, ry = kx+32+math.ceil(len(L)/R)*kcol+130, ky+16, 480, ky+126; rx = lx
+else: lx, yy, q, ry = kx+38, ky+kh-256, (kw-64)/3, ky+kh-104; rx = kx+38; box(kx+32, yy-14, kw-64, 2, 'background:#4A5867')
+for i, (a, b, cls) in enumerate((('Film', 'No border. Dates are in the pop-ups', ''), (P['series'], 'White bezel', ' tv'), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))):
+    attrs = 'class="lg" data-l="main" tabindex="0" role="button"' if cls == ' main' else 'class="lg"'
+    add(f'<div {attrs} style="left:{round(lx+i*q)}px;top:{round(yy+10)}px;width:{round(q-22)}px"><i class="sw{cls}"></i><span><b>{a}</b><br>{b}</span></div>')
+if WIDE: rx, ry = lx+3*q+40, ky+34
+txt(rx, ry+8, 'IMDb rating', 27, 700)
+for i, (v, lab) in enumerate(((8, '7.5 and up'), (7, '6.9 to 7.4'), (6.5, '6.3 to 6.8'), (5, '6.2 and under'))):
+    box(rx+152+i*250, ry, 232, 44, f'border-radius:5px;background:{band(v)[0]};color:{band(v)[1]};font-size:25px;line-height:44px;font-weight:700;text-align:center', '★ '+lab, '')
+if WIDE: note = P['note'].split('. '); [txt(rx, ky+94+31*k, ('★ ' if k == 0 else '')+t.rstrip('.')+'.', 23, 500, SUB) for k, t in enumerate(note)]
+else: txt(kx+32, ky+kh-34, '★ '+P['note'], 21, 500, SUB)
+add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')
+
+# ---------- highlight rules ----------
+sel = []; keep = []
+for k in [lid[l] for l in L] + [f'p{q+1}' for q in range(len(m.GROUPS))]:
+    for o in (f'.map:not([data-pin]):has([data-l="{k}"]:hover)', f'.map[data-pin="{k}"]'):
+        sel.append(f'{o} :is(.card:not([data-n~="{k}"]),.ln:not([data-l="{k}"]),.lb:not([data-l="{k}"]),.ky:not([data-l="{k}"])' + (f',.ph:not([data-l="{k}"])' if k[0] == 'p' else '') + ')')
+on = ('.map:not([data-pin]):has([data-l="main"]:hover)', '.map[data-pin="main"]')
+hl = ',\n'.join(sel) + '{opacity:.1}\n' + ','.join(o+' .card:not(.main)' for o in on) + '{opacity:.1}\n' + ','.join(o+f' :is(.ln,.lb,.ky):not([data-l="{lid[lead]}"])' for o in on) + '{opacity:.3}\n'
+fonts = ''.join("@font-face{font-family:'Barlow Condensed';font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (w, base64.b64encode(open(f'fonts/barlow-condensed-latin-{w}-normal.woff2', 'rb').read()).decode()) for w in (500, 600, 700, 800))
+
+# ---------- page ----------
+chart = [n for c in COL for n in c]; rel = sorted(chart, key=lambda n: (released(n), chart.index(n)))
+if name == 'mcu': assert rel == chart, [a for a, b in zip(rel, chart) if a != b]
+data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=list(T), release=rel,
+    titles={n: dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], about=t['about'], poster=t['poster']) for n, t in T.items()},
+    lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead, titles=nodes[l]) for l in L])
+nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in (('index.html', 'MCU'), ('star-wars.html', 'Star Wars')))
+page = open('page.html').read()
+for k, v in dict(TITLE=P['title'], ABOUT=esc(P['sub'][0]), FONTS=fonts, CSS=open('page.css').read().replace('height:2304px', f'height:{HEI}px').replace('72in 24in', f'72in {HEI/96:g}in'), HIGHLIGHT=hl, MAP='\n'.join(out), NAV=nav, DATA=json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), JS=open('page.js').read().replace('H = 2304', f'H = {HEI}')).items(): page = page.replace('{{'+k+'}}', v)
+open(f'../{P["file"]}', 'w').write(page); print(P['file'], len(page)//1024, 'KB')

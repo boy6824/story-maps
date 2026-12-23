@@ -1,0 +1,58 @@
+# Story maps
+
+Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film and series is linked to the storylines that run through it.
+
+- `index.html`: the MCU. 54 films and series in release order, 21 storylines.
+- `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with a row each for series, saga films and spin-offs. 11 storylines.
+
+## Use it
+
+Download the files and open `index.html` in a browser. Nothing needs installing.
+
+- **Hover over a line** to light up only the titles on it. Click to keep it lit.
+- **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
+- **Main story** lights up the titles you need for the central plot.
+- **Simple posters** swaps the real posters for simple artwork. Add `?posters=simple` to the address to start that way.
+
+### On your phone
+
+On a Windows PC, run `Start website.bat` and open the address it shows on a phone on the same Wi-Fi. Keep the window open while you use it.
+
+## Print versions
+
+`print/` has both charts with the simple artwork, as PNG and PDF.
+
+## Change it
+
+The titles, dates, ratings, descriptions and storylines are in `build/mcu.py` and `build/starwars.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the two HTML files directly, because they are built from these.
+
+```
+cd build
+pip install numpy scipy
+python3 build.py mcu
+python3 build.py starwars
+```
+
+If you add or move titles or storylines, find a new layout before you build (about two minutes per chart):
+
+```
+g++ -O3 -march=native -o sa sa.cpp
+g++ -O3 -march=native -o tiers tiers.cpp
+python3 solve.py starwars
+```
+
+To use another poster, change that title's `poster` value to the path of a TMDB image.
+
+## What's included
+
+- MCU: every film, plus the live-action Disney+ series. Loki is split by season.
+- Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
+- Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
+- Loki seasons share the series rating on IMDb.
+- The gray label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
+
+## Credits
+
+Real posters load from [TMDB](https://www.themoviedb.org) and aren't stored here. This product uses the TMDB API but is not endorsed or certified by TMDB. The simple artwork is original. The font is Barlow Condensed, under the license in `build/fonts/LICENSE`.
+
+This is an unofficial fan project. Marvel and Star Wars belong to their owners.
