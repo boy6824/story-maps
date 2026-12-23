@@ -8,7 +8,7 @@ a{color:#8FB4FF}
 :focus-visible{outline:3px solid #F2DE94;outline-offset:3px}
 .view{position:fixed;inset:0;overflow:auto;overscroll-behavior:none;touch-action:pan-x pan-y;outline-offset:-3px}
 .stage{transform-origin:0 0}
-.map{position:relative;width:6912px;height:2304px;overflow:hidden;background:#11161E}
+.map{position:relative;width:6912px;height:2304px;overflow:clip;background:#11161E}
 .map>*{position:absolute;margin:0;line-height:1.1;white-space:nowrap}
 .lines{left:0;top:0;pointer-events:none}
 .ln path{fill:none;stroke-linejoin:round}
@@ -118,6 +118,8 @@ dialog.bare .sheet{grid-template-columns:minmax(0,1fr);width:min(620px,100%)}
 #i-list button:not([aria-current]):hover .pic{outline:2px solid #8FA6BF;outline-offset:2px}
 
 .arc .cap{color:#fff}
+.lane{position:sticky;left:0;display:block;width:78px;height:440px;background:#2C3847;writing-mode:vertical-rl;transform:rotate(180deg);font-size:36px;line-height:78px;font-weight:700;text-align:center}
+.tools:has(.back)~dialog .order{display:none}
 .still{width:300px;height:169px}
 .still .frame>*{width:300px;height:169px}
 .still .cap{top:181px;width:300px;height:46px}

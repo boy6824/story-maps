@@ -29,7 +29,7 @@ def _span(text):                      # '5x1,14-16' -> [(5, 1), (5, 14), (5, 15)
         for q in nums.split(','):
             a, _, b = q.partition('-'); out += [(int(s), e) for e in range(int(a), int(b or a) + 1)]
     return out
-def _arc(show, title, eps, art, about): return dict(show=show, title=title, eps=_span(eps), art=art, about=about, poster=None)
+def _arc(show, title, eps, art, about): return dict(show=show, title=title, eps=sorted(_span(eps)), art=art, about=about, poster=None)
 def _ext(key, about=None):            # films and series that already have a card on the main Star Wars chart
     t = starwars.TITLES[key]; return dict(show='ext', title=t['title'].split(': ', 1)[1] if t['title'].startswith('Episode') else t['title'], eps=[], art=t['art'], about=about or t['about'], poster=t['poster'], main=key)
 
@@ -43,7 +43,7 @@ MAJOR = {
 'holo': _arc('tcw', 'The holocron heist', '2x1-3', ('shards', '#3F8FA8', 1), "Bounty hunter Cad Bane breaks into the Jedi Temple for Darth Sidious. What he steals puts Force-sensitive children in danger."),
 'geo': _arc('tcw', 'Second Battle of Geonosis', '2x5-8', ('beams', '#B8643A', 1), "The Jedi return to Geonosis to destroy a droid factory. Ahsoka teams up with fellow Padawan Barriss Offee, and something nasty follows them home."),
 'chase': _arc('tcw', 'Chasing Grievous', '2x9-10', ('storm', '#6A7A5A', 1), "The Jedi set a trap for Grievous and hunt him across Saleucami. Rex meets a clone who left the army to raise a family."),
-'learn': _arc('tcw', 'Ahsoka on her own', '1x9 2x11 3x4,7', ('city', '#5F7F6A', 1), "Four stories where Ahsoka has to manage without Anakin: guarding a prisoner from Ventress, chasing a stolen lightsaber, finding two kidnapped girls, and protecting Padmé from a vision."),
+'learn': _arc('tcw', 'Ahsoka on her own', '2x11 3x4,7', ('city', '#5F7F6A', 1), "Three stories where Ahsoka has to manage without Anakin: chasing a stolen lightsaber, finding two kidnapped girls, and protecting Padmé from a vision."),
 'mandp': _arc('tcw', 'Satine and Mandalore', '2x12-14 3x5-6', ('dawn', '#3F7F9C', 1), "Obi-Wan protects Duchess Satine of Mandalore from Death Watch, warriors who want the old ways back. Later, she finds her own government rotting from inside."),
 'boba': _arc('tcw', "Young Boba Fett's revenge", '2x20-22', ('wasteland', '#7A8A4C', 1), "Boba Fett, still a boy, goes after Mace Windu for killing his father. Bounty hunters Aurra Sing and Bossk help him."),
 'ziro': _arc('tcw', 'Cad Bane and Ziro the Hutt', '3x8 1x22 3x9', ('city', '#7A4F9C', 1), "Cad Bane takes hostages at the Senate to free the crime lord Ziro. Then the hunt is on for what Ziro knows about the Hutt families."),
@@ -77,8 +77,9 @@ MAJOR = {
 'kam': _arc('bb', 'The fall of Kamino', '1x14-16', ('ocean', '#3F6F86', 1), "The Empire starts replacing clones with recruits, and no longer needs the planet that made them. The squad rescues Gregor, then goes back to Kamino and faces Crosshair."),
 'consp': _arc('bb', 'The clone conspiracy', '2x7-8', ('stage', '#7A8FA0', 1), "A clone tries to tell the Senate what really happened on Kamino. Rex and Senator Chuchi look for proof while the Empire decides what to do with its old soldiers."),
 'cross': _arc('bb', 'Crosshair turns', '2x3,12', ('snow', '#7A8FA0', 1), "Crosshair stays loyal to the Empire. Then a mission with Commander Cody, and another at a frozen outpost, show him how it treats soldiers it no longer needs."),
+'meta': _arc('bb', "Hemlock's experiments", '2x11', ('bubbles', '#6B4F86', 0), "The squad finds a wrecked ship and what it was carrying. It's the first look at Dr. Hemlock's work, and it ties back to the Zillo Beast."),
 'pabu': _arc('bb', 'A home on Pabu', '2x13', ('ocean', '#3F9C9C', 1), "Phee shows the squad an island where refugees live in peace. For the first time, they could stop running."),
-'tanA': _arc('bb', 'The road to Mount Tantiss', '2x11,14-16', ('gears', '#6B4F86', 1), "Clones are going missing. The trail leads to Dr. Hemlock and his secret lab. The squad's search for him runs into Saw Gerrera and costs them dearly."),
+'tanA': _arc('bb', 'The road to Mount Tantiss', '2x14-16', ('gears', '#6B4F86', 1), "The trail of the missing clones leads to Dr. Hemlock and his secret lab. The squad's search for him runs into Saw Gerrera and costs them dearly."),
 'esc': _arc('bb', 'Prisoners of Tantiss', '3x1-4', ('shards', '#8A3A4A', 1), "Omega and Crosshair are held at Mount Tantiss, where the Empire runs a cloning project it will do anything to protect. They plan a way out."),
 'cx': _arc('bb', "Rex and the clone assassins", '3x5-7', ('storm', '#4F6F8F', 1), "Rex is hiding clones who left the Empire, and trained clone assassins are after them. Crosshair has to earn the squad's trust again."),
 'hunt': _arc('bb', "Fennec Shand's price", '3x8', ('canal', '#8A6A3A', 1), "Hunter and Wrecker ask Fennec Shand for a lead and have to earn it by doing a job with her."),
@@ -92,7 +93,9 @@ MAJOR = {
 'rclo': _arc('reb', 'Rex returns', '2x3-4 3x6', ('wasteland', '#A08A5C', 1), "Ahsoka sends the crew to find an old friend: Captain Rex, living quietly in the desert. Kanan has good reason not to trust clones. Later, they find a battle that never ended."),
 'rryl': _arc('reb', "Hera goes home", '2x16 3x5', ('sunhill', '#B07A3A', 1), "Hera has to work with her father, Cham Syndulla, whose war for Ryloth never ended. Later, she comes up against Grand Admiral Thrawn in her own childhood home."),
 'twi': _arc('reb', 'Twilight of the Apprentice', '2x5,10,18,21-22', ('columns', '#8E2F4A', 1), "With Inquisitors closing in, Ahsoka, Kanan and Ezra follow Yoda's advice to the Sith world of Malachor. They find Maul there, and Darth Vader is on his way."),
-'dark': _arc('reb', "Sabine and Mandalore", '2x13 3x7,15-16 4x1-2', ('beams', '#3F7F9C', 1), "Sabine Wren faces her own people when she ends up with the Darksaber, the blade that Mandalore's leaders have carried. She has to decide whether to take it home, and Bo-Katan Kryze joins the fight."),
+'conc': _arc('reb', 'Sabine and Fenn Rau', '2x13', ('planets', '#8A6A4A', 1), "The rebels need to pass through Mandalorian space, and Sabine Wren has to face a warrior of her own people. It opens her family's story."),
+'dark': _arc('reb', 'Sabine and the Darksaber', '3x7,15-16', ('beams', '#3F7F9C', 1), "Sabine ends up with the Darksaber, the blade that Mandalore's leaders have carried. She has to decide whether to take it home."),
+'hom': _arc('reb', 'Heroes of Mandalore', '4x1-2', ('storm', '#4F7F9C', 1), "Sabine goes back to free her father and face a weapon she designed. Bo-Katan Kryze joins the fight, which leads into The Mandalorian."),
 'sun': _arc('reb', "Maul's last hunt", '3x3,11,20', ('desert', '#B8643A', 1), "Maul uses Ezra to find the answer to one question: where is Obi-Wan Kenobi? The trail leads to Tatooine, and to the end of a very old story."),
 'thr': _arc('reb', 'Thrawn closes in', '3x1-2,10,17,21-22', ('hex', '#3A5F9C', 1), "Grand Admiral Thrawn studies the rebels instead of rushing them. Agent Kallus starts to question his side as Thrawn gets closer to their base."),
 'gog': _arc('reb', 'Saw Gerrera on Geonosis', '3x12-13 4x3-4', ('circuit', '#8A7A3A', 1), "The crew helps Saw look into what the Empire did on Geonosis. He'll do things that the other rebels won't, and the clues point to the Death Star."),
@@ -115,6 +118,7 @@ MINOR = {
 'm1': _arc('tcw', 'Battle of Christophsis', '2x16 1x16', ('city', '#4F6F8F', 1), "Two prequels to the Clone Wars film: Anakin tries out a stealth ship, and the clones find a traitor in their ranks."),
 'm2': _arc('tcw', 'Ambush', '1x1', ('forest', '#5F8A5A', 1), "Yoda and three clones take on a droid army to win over the king of Toydaria."),
 'm5': _arc('tcw', 'Bombad Jedi', '1x8', ('forest', '#7A8A4C', 1), "Jar Jar Binks is mistaken for a Jedi while trying to save Padmé."),
+'m6': _arc('tcw', 'Cloak of Darkness', '1x9', ('beams', '#5A5F9C', 1), "Ventress goes to free a captured Separatist leader from a Republic ship, and Ahsoka is one of the guards."),
 'm8': _arc('tcw', 'Dooku captured', '1x11-12', ('road', '#8A7A4C', 1), "Pirate Hondo Ohnaka catches Count Dooku and tries to sell him. This is Hondo's first story."),
 'm9': _arc('tcw', 'Crash on Maridun', '1x13-14', ('grass', '#8A9A4C', 1), "Stranded Jedi ask peaceful villagers for help and bring the war to their door."),
 'm10': _arc('tcw', 'Trespass', '1x15', ('snow', '#6A8FB0', 1), "A peace talk on an ice world goes wrong when the locals' rights are ignored."),
@@ -155,7 +159,7 @@ MINOR = {
 'o22': _arc('reb', 'Double Agent Droid', '3x19', ('circuit', '#6A8F8F', 0), "Chopper is taken over by the Empire, and AP-5 saves the day."),
 }
 # One frame from each arc, from TVmaze (https://www.tvmaze.com/api allows linking to its images).
-STILLS = {'dom': '348/871467', 'ryl': '348/871481', 'geo': '348/870003', 'mandp': '348/870010', 'boba': '348/870018', 'night': '203/508669', 'mortis': '203/508672', 'cit': '203/508675', 'umb': '203/508686', 'rako': '203/508696', 'maulret': '346/866171', 'ond': '34/85608', 'coll': '34/85620', 'trial': '34/85623', 'fives': '34/85596', 'yoda': '34/85595', 'mart': '247/619378', 'bbarc': '351/878514', 'siege': '252/631397', 'bb1': '447/1118478', 'bbb': '447/1118489', 'bbr': '447/1118492', 'kam': '447/1118495', 'consp': '446/1115074', 'tanA': '453/1133046', 'harb': '510/1276037', 'r1': '78/196239', 'r1fin': '78/196255', 'sieL': '25/63953', 'rclo': '25/63955', 'rryl': '45/113301', 'twi': '52/131859', 'thr': '78/196323', 'gog': '92/232374', 'dark': '95/237565', 'sun': '88/222157', 'jn': '148/372201', 'wbw': '149/374275', 'fin': '149/374302', 'malev': '348/871465', 'lair': '348/871472', 'holo': '347/869999', 'chase': '348/870007', 'learn': '348/870009', 'ziro': '348/871484', 'plost': '203/508678', 'shad': '203/508683', 'zyg': '203/508690', 'lux': '203/508694', 'gath': '34/85612', 'dsq': '34/85618', 'chip': '447/1118487', 'cross': '447/1118474', 'pabu': '452/1130888', 'esc': '505/1262812', 'cx': '507/1268439', 'hunt': '509/1273691', 'last': '511/1279846'}
+STILLS = {'dom': '348/871467', 'ryl': '348/871481', 'geo': '348/870003', 'mandp': '348/870010', 'boba': '348/870018', 'night': '203/508669', 'mortis': '203/508672', 'cit': '203/508675', 'umb': '203/508686', 'rako': '203/508696', 'maulret': '346/866171', 'ond': '34/85608', 'coll': '34/85620', 'trial': '34/85623', 'fives': '34/85596', 'yoda': '34/85595', 'mart': '247/619378', 'bbarc': '351/878514', 'siege': '252/631397', 'bb1': '447/1118478', 'bbb': '447/1118489', 'bbr': '447/1118492', 'kam': '447/1118495', 'consp': '446/1115074', 'tanA': '453/1133046', 'harb': '510/1276037', 'r1': '78/196239', 'r1fin': '78/196255', 'sieL': '25/63953', 'rclo': '25/63955', 'rryl': '45/113301', 'twi': '52/131859', 'thr': '78/196323', 'gog': '92/232374', 'dark': '95/237565', 'sun': '88/222157', 'jn': '148/372201', 'wbw': '149/374275', 'fin': '149/374302', 'malev': '348/871465', 'lair': '348/871472', 'holo': '347/869999', 'chase': '348/870007', 'learn': '348/870009', 'ziro': '348/871484', 'plost': '203/508678', 'shad': '203/508683', 'zyg': '203/508690', 'lux': '203/508694', 'gath': '34/85612', 'dsq': '34/85618', 'chip': '447/1118487', 'cross': '447/1118474', 'pabu': '452/1130888', 'esc': '505/1262812', 'cx': '507/1268439', 'hunt': '509/1273691', 'last': '511/1279846', 'meta': '449/1124533', 'conc': '42/105453', 'hom': '132/331743'}
 for _k, _v in STILLS.items(): MAJOR[_k]['poster'] = 'https://static.tvmaze.com/uploads/images/original_untouched/%s.jpg' % _v
 assert set(STILLS) == {k for k, t in MAJOR.items() if t['show'] != 'ext'}
 TITLES = {**MAJOR, **MINOR}
@@ -164,14 +168,33 @@ for show, eps in EPISODES.items():        # every episode is on the chart exactl
     assert sorted(used) == sorted(eps), (show, sorted(set(eps) ^ set(used)), [e for e in used if used.count(e) > 1])
 
 
-def chart(show, columns, groups, lines, main, labels, **page):
-    """Everything build.py needs for one show's chart. `lines` lists arcs in story order."""
-    cols = [(h, c.split()) for h, c in columns]; used = [n for _, c in cols for n in c]
-    minor = {k: t for k, t in MINOR.items() if t['show'] == show}
-    major = {k: MAJOR[k] for k in used}
-    missing = [k for k, t in MAJOR.items() if t['show'] == show and k not in major]; assert not missing, missing
+ROW, GAP = 480, 560        # distance between rows, and the middle of the first one
+# The same storyline has the same key on every chart, so it stays lit when you move between them.
+KEYS = dict(MS=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore'], CL=['clones', 'rex'], RX=['rex', 'clones'], VE=['ventress'], SG=['saw'], CB=['bane'], BF=['boba'], GR=['grievous'], SY=['syndulla'], FO=['force'], CN=['cloning'], CR=['crosshair'], KJ=['kanan'], TH=['thrawn'])
+
+def chart(show, before, after, rows, lines, labels, **page):
+    """Everything build.py needs for one show's chart.
+    Arcs run left to right by their first episode. Each one sits in the row whose story it is.
+    `before` and `after` are columns of other films and series. A line's titles are sorted by column."""
+    row = {n: q for q, (_, ids) in enumerate(rows) for n in ids.split()}
     lines = {k: (n, c, t.split()) for k, (n, c, t) in lines.items()}
-    loose = [n for n in used if not any(n in t for *_, t in lines.values())]; assert not loose, loose
-    g = [(nm, note, color, [n for _, c in cols[a:b] for n in c]) for nm, note, color, a, b in groups]
-    return dict(PAGE=dict(show=show, key='wide', gap=33, series='', count='Story', order='story', about='Star Wars', width=390*len(cols)+80, **page), EPISODES=EPISODES, SHOWS=SHOWS, MAJOR=major, MINOR=minor,
-        TITLES={**major, **minor}, COLUMNS=cols, GROUPS=g, LINES=lines, SHORT={k: v for k, v in labels.items() if k in lines}, MAIN=main.split(), SIZES={}, BREAKS={}, starwars=starwars)
+    cols = [(h, c.split()) for h, c in before]; at = {n: i for i, (_, c) in enumerate(cols) for n in c}
+    mine = sorted((n for n in row if MAJOR[n]['show'] == show), key=lambda n: MAJOR[n]['eps'][0])
+    first = i = len(cols); season = None
+    for n in mine:
+        s = MAJOR[n]['eps'][0][0]
+        if s != season: i, season = len(cols), s
+        clash = [at[k] for k in at if row[k] == row[n] or any(k in t and n in t for *_, t in lines.values())]
+        i = at[n] = max([i] + [c+1 for c in clash])
+        while len(cols) <= i: cols.append((f'Season {s}', []))
+        cols[i][1].append(n)
+    last = len(cols); cols += [(h, c.split()) for h, c in after]; at = {n: i for i, (_, c) in enumerate(cols) for n in c}
+    lines = {k: (n, c, sorted(t, key=at.get)) for k, (n, c, t) in lines.items()}
+    major = {n: MAJOR[n] for _, c in cols for n in c}; minor = dict(sorted(((k, t) for k, t in MINOR.items() if t['show'] == show), key=lambda x: x[1]['eps'][0]))
+    lost = [k for k, t in MAJOR.items() if t['show'] == show and k not in major] + [n for n in major if n not in row or not any(n in t for *_, t in lines.values())]; assert not lost, lost
+    for i, (_, c) in enumerate(cols): assert len({row[n] for n in c}) == len(c), ('two titles in one row', c)
+    pick = lambda a, b: [n for _, c in cols[a:b] for n in c]
+    groups = [g for g in (('Where it comes from', '', '#465566', pick(0, first)), (SHOWS[show][0], page['short_note'], SHOWS[show][1], pick(first, last)), ('Where the stories go next', '', '#0F6B66', pick(last, len(cols)))) if g[3]]
+    tiers = [(n, ids.split(), GAP+q*ROW) for q, (n, ids) in enumerate(rows)]; bottom = tiers[-1][2]+136+98+50
+    return dict(PAGE=dict(show=show, key='wide', step=16, gap=33, lead='MS', series='', count='Story', order='story', about='Star Wars', width=390*len(cols)+180, bottom=bottom, height=bottom+page.pop('extra'), **page), EPISODES=EPISODES, SHOWS=SHOWS, MAJOR=major, MINOR=minor,
+        TITLES={**major, **minor}, COLUMNS=cols, GROUPS=groups, TIERS=tiers, LINES=lines, KEYS=KEYS, SHORT={k: v for k, v in labels.items() if k in lines}, MAIN=lines['MS'][2], SIZES={}, BREAKS={}, starwars=starwars)

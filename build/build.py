@@ -124,7 +124,11 @@ for q, (h, a, b) in enumerate(spans):
     box(edge(a), AY, edge(b+1)-edge(a), 58, f'background:{"#2C3847" if q%2==0 else "#232D3A"};font-size:{42 if len(h)<=6 or b>a else 34}px;line-height:58px;font-weight:700;text-align:center', esc(h), '')
 # rows
 for q, (t, ids, y) in enumerate(TIERS or ()):
-    box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
+    if not ARCMAP: box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
+    if ARCMAP: box(24, y-H/2-46, WID-48, 440, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
+    if ARCMAP:      # the row's name stays in view while the chart scrolls
+        box(24, y-H/2-46, WID-48, 440, 'z-index:2;pointer-events:none', f'<span class="lane">{esc(t)}</span>', '')
+        continue
     box(24, y-H/2-34, 74, H+CAPH+44, 'background:#26323F;writing-mode:vertical-rl;transform:rotate(180deg);font-size:38px;line-height:74px!important;font-weight:700;text-align:center', esc(t), '')
 # eras or phases
 gc = [(min(col[n] for n in t if n in col), max(col[n] for n in t if n in col)) for *_, t in m.GROUPS]
@@ -139,7 +143,7 @@ for q, (nm, note, c, t) in enumerate(m.GROUPS):
     label = f'{esc(nm)}' + (f' <span class="note">· {esc(note)}</span>' if note and len(full)*16 < w else '')
     size = min(36, int(w/len(nm)*2.05)) if len(nm)*17 > w else fs
     box(gedge(q), 192, w, 56, f'background:{c};font-size:{size}px', label, f'class="ph" data-l="p{q+1}" tabindex="0" role="button"')
-    if (name == 'starwars' or P.get('dividers')) and q: box(gedge(q)-3, 312, 3, HEI-(628 if not ARCMAP else 640), 'background:#5A6878')
+    if (name == 'starwars' or ARCMAP) and q: box(gedge(q)-3, 312, 3, HEI-(628 if not ARCMAP else 640), 'background:#5A6878')
 # lines
 OFF = {}
 for i in range(len(COL)-1):
@@ -168,8 +172,8 @@ def path(l):
 add(f'<svg class="lines" width="{WID}" height="{HEI}" viewBox="0 0 {WID} {HEI}">')
 for l in L:
     d, heads = path(l); nm, c, ids = LINES[l]
-    core = f'<path d="{d}" stroke="{BG}" stroke-width="3"/>' if l == lead else ''
-    add(f'<g class="ln" data-l="{lid[l]}" role="img" aria-label="{esc(nm)}: {esc(" to ".join(T[n]["title"] for n in ids))}"><path d="{d}" stroke="{c}" stroke-width="{10 if l==lead else 7}"/>{core}<path d="{heads}" style="fill:{c}"/><path class="hit" d="{d}"/></g>')
+    core = f'<path d="{d}" stroke="{BG}" stroke-width="3"/>' if l == lead and not ARCMAP else ''
+    add(f'<g class="ln" data-l="{lid[l]}" role="img" aria-label="{esc(nm)}: {esc(" to ".join(T[n]["title"] for n in ids))}"><path d="{d}" stroke="{c}" stroke-width="{(14 if ARCMAP else 10) if l==lead else 7}"/>{core}<path d="{heads}" style="fill:{c}"/><path class="hit" d="{d}"/></g>')
 add('</svg>')
 # line labels
 for l in L:
@@ -199,7 +203,7 @@ cards = {}
 def arc_card(n, t):
     ext = t['show'] == 'ext'; tv = ext and m.starwars.TITLES[t['main']]['kind'] == 'series'; w, h = dims(n); bz = 10 if tv else 0; mot, pal, fig = t['art']
     keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else []); fs = m.SIZES.get(n, 20 if ext else 27)
-    return f'''<button type="button" class="card arc {'ext' if ext else 'still'}{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{XL[col[n]]+(W-w)//2}px;top:{round(pos[n]-h/2)}px"><span class="frame"><svg class="art" aria-hidden="true" width="{w-2*bz}" height="{h-2*bz}" viewBox="0 0 {w-2*bz} {h-2*bz}">{poster(n, mot, pal, w-2*bz, h-2*bz, fig if ext else 0)}</svg></span><span class="cap" style="background:{m.SHOWS[t['show']][1]};font-size:{fs}px"><span>{m.BREAKS.get(n, esc(t['title']))}</span></span><span class="mc">{('Series' if tv else 'Film') if ext else episodes(n)}</span></button>'''
+    return f'''<button type="button" class="card arc {'ext' if ext else 'still'}{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{XL[col[n]]+(W-w)//2}px;top:{round(pos[n]-h/2)}px"><span class="frame"><svg class="art" aria-hidden="true" width="{w-2*bz}" height="{h-2*bz}" viewBox="0 0 {w-2*bz} {h-2*bz}">{poster(n, mot, pal, w-2*bz, h-2*bz, fig if ext else 0)}</svg></span><span class="cap" style="background:{m.SHOWS[t['show']][1]};font-size:{fs}px"><span>{m.BREAKS.get(n, esc(t['title']).replace('Season ', 'Season&nbsp;').replace('Seasons 1 and 2', 'Seasons&nbsp;1&nbsp;and&nbsp;2'))}</span></span><span class="mc">{('Series' if tv else 'Film') if ext else episodes(n)}</span></button>'''
 if ARCMAP:
     MY = P['bottom']+34; MW, MH = 312, 70; per = (WID-120)//MW
     txt(60, MY, 'Other episodes: stories that stand alone', 32, 700, SUB, tag='h2')
@@ -236,13 +240,13 @@ box(kx, ky, kw, kh, 'background:#0B0F15;border:2px solid #4A5867;border-radius:6
 txt(kx+32, ky+(10 if WIDE else 16), 'Storyline key', 46, 800, tag='h2')
 for i, l in enumerate(L):
     cx, cy = kx+32+(i//R)*kcol, ky+ktop+(i%R)*rh+rh/2; c = LINES[l][1]
-    core = f'<path d="M0 10H64" stroke="#0B0F15" stroke-width="3"/>' if l == lead else ''
-    add(f'<div class="ky" data-l="{lid[l]}" tabindex="0" role="button" style="left:{round(cx)}px;top:{round(cy-16)}px"><svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><path d="M0 10H66" stroke="{c}" stroke-width="{10 if l==lead else 7}"/>{core}<path d="M62 1 L79 10 L62 19Z" fill="{c}"/></svg>{esc(LINES[l][0])}</div>')
+    core = f'<path d="M0 10H64" stroke="#0B0F15" stroke-width="3"/>' if l == lead and not ARCMAP else ''
+    add(f'<div class="ky" data-l="{lid[l]}" tabindex="0" role="button" style="left:{round(cx)}px;top:{round(cy-16)}px"><svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><path d="M0 10H66" stroke="{c}" stroke-width="{(14 if ARCMAP else 10) if l==lead else 7}"/>{core}<path d="M62 1 L79 10 L62 19Z" fill="{c}"/></svg>{esc(LINES[l][0])}</div>')
 if WIDE: lx, yy, q, ry = kx+32+math.ceil(len(L)/R)*kcol+130, ky+16, 480, ky+126; rx = lx
 else: lx, yy, q, ry = kx+38, ky+kh-274, (kw-64)/3, ky+kh-104; rx = kx+38; box(kx+32, yy-14, kw-64, 2, 'background:#4A5867')
-LEGEND = (('Story arc', 'Click for its episodes', ' arc'), ('Other film or series', 'White bezel for series', ' tv'), ('Main story', 'Yellow outline: needed to follow the central plot', ' main')) if ARCMAP else (('Film', 'No border. Dates are in the pop-ups', ''), (P['series'], 'White bezel', ' tv'), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))
+LEGEND = (('Story arc', 'Click for its episodes', ' arc'), ('Other film or series', 'White bezel for series', ' tv'), ('Main story', 'White line and yellow outlines', ' main')) if ARCMAP else (('Film', 'No border. Dates are in the pop-ups', ''), (P['series'], 'White bezel', ' tv'), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))
 for i, (a, b, cls) in enumerate(LEGEND):
-    attrs = 'class="lg" data-l="main" tabindex="0" role="button"' if cls == ' main' else 'class="lg"'
+    attrs = f'class="lg" data-l="{lid["MS"] if ARCMAP else "main"}" tabindex="0" role="button"' if cls == ' main' else 'class="lg"'
     add(f'<div {attrs} style="left:{round(lx+i*q)}px;top:{round(yy+10)}px;width:{round(q-22)}px"><i class="sw{cls}"></i><span><b>{a}</b><br>{b}</span></div>')
 if WIDE: rx, ry, rg = lx+3*q+40, ky+22, 50
 else: ry, rg = ky+kh-138, 50
@@ -275,7 +279,7 @@ def info(n, t):
     return d | (dict(link=dict(href=SHOWPAGE[n], text='Open its own timeline'), open=SHOWPAGE[n]) if name == 'starwars' and n in SHOWPAGE else {})
 data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=list(T), release=rel,
     titles={n: info(n, t) for n, t in T.items()},
-    lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead, titles=nodes[l]) for l in L])
+    lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, keys=(m.KEYS if ARCMAP else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l]) for l in L])
 nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('star-wars.html', 'Star Wars'))))
 page = open('page.html').read()
 if ARCMAP: page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('<div class="tools">', '<div class="tools">\n<a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>')

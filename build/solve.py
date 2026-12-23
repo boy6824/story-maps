@@ -19,8 +19,9 @@ for i, c in enumerate(COL):
 if hasattr(m, 'TIERS'):
     # Charts with rows: every title has a fixed height, so only the lines move.
     ty = {n: y for _, t, y in m.TIERS for n in t}; H = m.PAGE['height']
-    inp = [f"{len(COL)} {len(L)} {m.PAGE['step']} {m.PAGE['gap']} 352 {H-330} {len(m.TITLES)}"]
-    inp += [f'{col[n]} {ty[n]} {len(k)} ' + ' '.join(map(str, k)) for n in m.TITLES for k in [[k for k, l in enumerate(L) if n in nodes[l]]]]
+    inp = [f"{len(COL)} {len(L)} {m.PAGE['step']} {m.PAGE['gap']} 352 {m.PAGE.get('bottom', H-330)} {len(titles)}"]
+    tall = lambda n: 169 if hasattr(m, 'EPISODES') and titles[n]['show'] != 'ext' else 273
+    inp += [f'{col[n]} {ty[n]} {tall(n)/2+22} {tall(n)/2+108} {len(k)} ' + ' '.join(map(str, k)) for n in titles for k in [[k for k, l in enumerate(L) if n in nodes[l]]]]
 s = '\n'.join(inp)
 prog = './tiers' if hasattr(m, 'TIERS') else './sa'
 run = lambda seed: subprocess.run([prog, str(seed), '6000000', str(m.PAGE.get('step', 16)), str(m.PAGE.get('gap', 30))], input=s, capture_output=True, text=True).stdout

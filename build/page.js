@@ -105,9 +105,10 @@ map.addEventListener("keydown", e => {
 addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
-$("main").onclick = () => pin("main");
+const MAIN = $("back") ? lines.find(l => l.keys.includes("main")).id : "main";       // a show's timeline has a line for its main story
+$("main").onclick = () => pin(MAIN);
 new MutationObserver(() => {
-  $("main").setAttribute("aria-pressed", map.dataset.pin === "main");
+  $("main").setAttribute("aria-pressed", map.dataset.pin === MAIN);
   for (const b of $("strip").children) {
     const on = b.dataset.line === map.dataset.pin;
     b.setAttribute("aria-pressed", on);
@@ -196,16 +197,30 @@ view.scrollTo(0, 0);
 const PLACE = "place:" + location.pathname.split("/").pop();
 const spotOf = id => { const c = $("c-" + id); return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2]; };
 function goTo(cx, cy, z) { zoomBy(clamp(z) / zoom); view.scrollTo(cx * zoom - view.clientWidth / 2, cy * zoom - view.clientHeight / 2); }
+// A lit storyline stays lit on the next chart if it's there too. If nothing was lit, nothing is.
+function carry() {
+  let keys = [];
+  try { keys = JSON.parse(sessionStorage.getItem("storyline")) ?? []; } catch {}
+  const line = keys.map(k => lines.find(l => l.keys.includes(k))).find(Boolean), to = keys.includes("main") ? MAIN : line?.id;
+  to ? map.dataset.pin = to : delete map.dataset.pin;
+  return lines.find(l => l.id === to);
+}
 {
-  const key = location.hash.slice(1); let saved = null;
+  const key = location.hash.slice(1), arrived = performance.getEntriesByType("navigation")[0]?.type === "navigate"; let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(PLACE)); } catch {}
+  const line = carry();
   if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
-  else if (saved && !saved.fitted) { goTo(saved.cx, saved.cy, saved.zoom); }
-  if (!key && saved?.pin) map.dataset.pin = saved.pin;
+  else if (saved && !saved.fitted && !(arrived && $("back"))) goTo(saved.cx, saved.cy, saved.zoom);
+  else if (line) reveal(line);
   if (key) history.replaceState(null, "", location.pathname + location.search);
 }
+addEventListener("pageshow", e => { if (e.persisted) carry(); });
 addEventListener("pagehide", () => {
-  try { sessionStorage.setItem(PLACE, JSON.stringify({ fitted, zoom, pin: map.dataset.pin, cx: (view.scrollLeft + view.clientWidth / 2) / zoom, cy: (view.scrollTop + view.clientHeight / 2) / zoom })); } catch {}
+  const pinned = map.dataset.pin, keys = pinned === "main" ? ["main"] : lines.find(l => l.id === pinned)?.keys ?? [];
+  try {
+    sessionStorage.setItem("storyline", JSON.stringify(keys));
+    sessionStorage.setItem(PLACE, JSON.stringify({ fitted, zoom, cx: (view.scrollLeft + view.clientWidth / 2) / zoom, cy: (view.scrollTop + view.clientHeight / 2) / zoom }));
+  } catch {}
 });
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");

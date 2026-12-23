@@ -4,7 +4,7 @@ Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film an
 
 - `index.html`: the MCU. 54 films and series in release order, 21 storylines.
 - `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with a row each for series, saga films and spin-offs. 11 storylines.
-- `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Click the show's poster on the Star Wars chart to open it.
+- `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Columns are seasons, rows are kinds of story, and the white line is the main story. A storyline you have lit stays lit when you move to another show. Click the show's poster on the Star Wars chart to open it.
 
 ## Use it
 
@@ -60,7 +60,7 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 - Loki seasons share the series rating on IMDb.
 - The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
 
-- Story arcs: *The Clone Wars* follows the official StarWars.com chronological order. The arc groupings are this project's own. Arc pictures are frames from the episodes.
+- Story arcs: arcs are placed by their first episode, in the order they aired. The arc groupings are this project's own. Arc pictures are frames from the episodes.
 
 ## Credits
 
