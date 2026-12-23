@@ -118,14 +118,22 @@ view.addEventListener("wheel", e => {                       // trackpad pinch ar
 }, { passive: false });
 
 addEventListener("resize", () => { if (fitted) fit(); else showZoom(zoom); });
+// On phones, Options shows or hides the other buttons. The chart always ends where the buttons begin.
+const tools = document.querySelector(".tools");
+let optionsOpen = remember("options") !== "closed";
+function setOptions() {
+  tools.classList.toggle("open", optionsOpen);
+  $("more").setAttribute("aria-expanded", optionsOpen);
+}
+$("more").onclick = () => { optionsOpen = !optionsOpen; remember("options", optionsOpen ? "open" : "closed"); setOptions(); };
+setOptions();
+document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
 fit();
 view.scrollTo(0, 0);
-
-// On phones the other buttons sit behind Options.
-const tools = document.querySelector(".tools");
-const openOptions = open => { tools.classList.toggle("open", open); $("more").setAttribute("aria-expanded", open); };
-$("more").onclick = () => openOptions(!tools.classList.contains("open"));
-view.addEventListener("pointerdown", () => openOptions(false));
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
+  if (fitted) fit(); else showZoom(zoom);
+}).observe(tools);
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");

@@ -134,13 +134,15 @@ dialog{padding:0}
 #i-lines{gap:7px}
 #i-lines button{gap:7px;padding:4px 10px;font-size:17px}#i-lines small{font-size:15px}
 #i-list{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
-.view{bottom:calc(60px + env(safe-area-inset-bottom))}
+.view{bottom:var(--bar,60px)}
 .tools{inset:auto 0 0;display:block;max-width:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #33445A;background:#0B0F15;pointer-events:auto}
-#more{display:flex!important}
+#more{display:flex!important;gap:8px}
+#more svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s ease}
+#more[aria-expanded=true] svg{transform:none}
 .zoom{padding:0}
 #slider{flex:1;min-width:0;height:44px;margin:0 2px}
 .tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
-.options{position:absolute;left:0;right:0;bottom:100%;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:12px 10px;border-top:1px solid #33445A;background:#0B0F15}
+.options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
 .open .options{display:grid}
 .options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
 }
@@ -347,7 +349,7 @@ dialog{padding:0}
 <button type="button" class="switch" id="c-mc" aria-pressed="true">Metacritic colors</button>
 </div>
 <div class="zoom">
-<button type="button" id="more" aria-expanded="false" aria-controls="options">Options</button>
+<button type="button" id="more" aria-expanded="true" aria-controls="options">Options <svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>
 <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
 <input type="range" id="slider" min="0" max="1000" aria-label="Zoom">
 <button type="button" data-z="in" aria-label="Zoom in">+</button>
@@ -493,14 +495,22 @@ view.addEventListener("wheel", e => {                       // trackpad pinch ar
 }, { passive: false });
 
 addEventListener("resize", () => { if (fitted) fit(); else showZoom(zoom); });
+// On phones, Options shows or hides the other buttons. The chart always ends where the buttons begin.
+const tools = document.querySelector(".tools");
+let optionsOpen = remember("options") !== "closed";
+function setOptions() {
+  tools.classList.toggle("open", optionsOpen);
+  $("more").setAttribute("aria-expanded", optionsOpen);
+}
+$("more").onclick = () => { optionsOpen = !optionsOpen; remember("options", optionsOpen ? "open" : "closed"); setOptions(); };
+setOptions();
+document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
 fit();
 view.scrollTo(0, 0);
-
-// On phones the other buttons sit behind Options.
-const tools = document.querySelector(".tools");
-const openOptions = open => { tools.classList.toggle("open", open); $("more").setAttribute("aria-expanded", open); };
-$("more").onclick = () => openOptions(!tools.classList.contains("open"));
-view.addEventListener("pointerdown", () => openOptions(false));
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
+  if (fitted) fit(); else showZoom(zoom);
+}).observe(tools);
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");
