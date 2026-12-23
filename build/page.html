@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{{ABOUT}}">
 <title>{{TITLE}}</title>
 <link rel="icon" href="data:,">
@@ -14,21 +14,26 @@
 </head>
 <body>
 <main class="view" tabindex="0" aria-label="{{TITLE}}">
+<div class="stage">
 <div class="map">
 {{MAP}}
 </div>
+</div>
 </main>
 <div class="tools">
+<div class="options" id="options">
 <nav aria-label="Charts">{{NAV}}</nav>
-<div>
 <button type="button" id="main" aria-pressed="false">Main story</button>
 <button type="button" id="style">Simple posters</button>
-<button type="button" id="colors">Hide colors</button>
+<button type="button" class="switch" id="c-imdb" aria-pressed="true">IMDb colors</button>
+<button type="button" class="switch" id="c-mc" aria-pressed="true">Metacritic colors</button>
 </div>
-<div>
+<div class="zoom">
+<button type="button" id="more" aria-expanded="false" aria-controls="options">Options</button>
 <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
-<button type="button" data-z="fit">Fit</button>
+<input type="range" id="slider" min="0" max="1000" aria-label="Zoom">
 <button type="button" data-z="in" aria-label="Zoom in">+</button>
+<button type="button" data-z="fit">Fit</button>
 </div>
 </div>
 <dialog id="info" aria-labelledby="i-title">

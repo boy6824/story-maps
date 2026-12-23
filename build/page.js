@@ -31,15 +31,13 @@ function setStyle() {
 $("style").onclick = () => { simple = !simple; remember("posters", simple ? "simple" : "real"); setStyle(); };
 setStyle();
 
-// ---- Rating colors on or off, for both IMDb and Metacritic.
-let colors = remember("colors") !== "off";
-function setColors() {
-  document.body.classList.toggle("plain", !colors);
-  $("colors").textContent = colors ? "Hide colors" : "Show colors";
-  $("colors").title = "Colors on the IMDb and Metacritic ratings";
+// ---- Rating colors: one switch for IMDb, one for Metacritic.
+for (const id of ["c-imdb", "c-mc"]) {
+  let on = remember(id) !== "off";
+  const set = () => { document.body.classList.toggle("plain-" + id, !on); $(id).setAttribute("aria-pressed", on); };
+  $(id).onclick = () => { on = !on; remember(id, on ? "on" : "off"); set(); };
+  set();
 }
-$("colors").onclick = () => { colors = !colors; remember("colors", colors ? "on" : "off"); setColors(); };
-setColors();
 
 // ---- Highlighting: click a line, a name in the key, a group or Main story to keep it lit.
 const pin = id => id && map.dataset.pin !== id ? map.dataset.pin = id : delete map.dataset.pin;
@@ -55,27 +53,79 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !info.open) pin(nul
 $("main").onclick = () => pin("main");
 new MutationObserver(() => $("main").setAttribute("aria-pressed", map.dataset.pin === "main")).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
-// ---- Zoom: phones fit the height and scroll sideways.
-const W = 6912, H = 2304;
-let zoom = 1, fitted = true;
+// ---- Zoom: pinch, the slider, the buttons, or Ctrl + scroll. Phones start fitted to the height and scroll sideways.
+const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("slider");
+let zoom = 1, fitted = true, move = null;
+const minZoom = () => Math.min(view.clientWidth / W, view.clientHeight / H), MAX = 2;
+const clamp = z => Math.min(MAX, Math.max(minZoom(), z));
 const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / H : view.clientWidth / W;
-function setZoom(next) {
-  next = Math.min(1.5, Math.max(view.clientWidth / W, next));
-  const halfW = view.clientWidth / 2, halfH = view.clientHeight / 2;
-  const cx = (view.scrollLeft + halfW) / zoom, cy = (view.scrollTop + halfH) / zoom;
-  zoom = next;
-  map.style.zoom = zoom;
-  view.scrollTo(cx * zoom - halfW, cy * zoom - halfH);
+const showZoom = z => { slider.value = 1000 * Math.log(z / minZoom()) / Math.log(MAX / minZoom()); };
+// A zoom keeps one point of the chart under one point of the screen (x, y).
+function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
+  move = { x, y, zoom, cx: (view.scrollLeft + x) / zoom, cy: (view.scrollTop + y) / zoom };
 }
-document.querySelector(".tools").addEventListener("click", e => {
+function previewZoom(next, x = move.x, y = move.y) {        // smooth: only stretches the picture
+  Object.assign(move, { x, y, zoom: clamp(next) });
+  const s = move.zoom / zoom;
+  stage.style.transform = `translate(${x + view.scrollLeft - move.cx * move.zoom}px,${y + view.scrollTop - move.cy * move.zoom}px) scale(${s})`;
+  showZoom(move.zoom);
+}
+function endZoom() {                                        // then redraws it sharp at the new size
+  if (!move) return;
+  const { x, y, cx, cy } = move;
+  zoom = move.zoom; move = null; fitted = false;
+  stage.style.transform = "";
+  map.style.zoom = zoom;
+  view.scrollTo(cx * zoom - x, cy * zoom - y);
+  showZoom(zoom);
+}
+const zoomBy = (factor, x, y) => { startZoom(x, y); previewZoom(zoom * factor); endZoom(); };
+function fit() { zoomBy(fitZoom() / zoom); fitted = true; }
+
+document.querySelector(".zoom").addEventListener("click", e => {
   const how = e.target.dataset.z;
-  if (!how) return;
-  fitted = how === "fit";
-  setZoom(fitted ? fitZoom() : zoom * (how === "in" ? 1.35 : 1 / 1.35));
+  if (how === "fit") fit();
+  else if (how) zoomBy(how === "in" ? 1.15 : 1 / 1.15);
 });
-addEventListener("resize", () => fitted && setZoom(fitZoom()));
-setZoom(fitZoom());
+slider.addEventListener("input", () => { if (!move) startZoom(); previewZoom(minZoom() * (MAX / minZoom()) ** (slider.value / 1000)); });
+slider.addEventListener("change", endZoom);
+
+let pinch = null;
+const spread = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+const middle = ([a, b]) => [(a.clientX + b.clientX) / 2 - view.offsetLeft, (a.clientY + b.clientY) / 2 - view.offsetTop];
+view.addEventListener("touchstart", e => {
+  if (e.touches.length !== 2) return;
+  e.preventDefault();
+  startZoom(...middle(e.touches));
+  pinch = { spread: spread(e.touches), zoom };
+}, { passive: false });
+view.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length < 2) return;
+  e.preventDefault();
+  previewZoom(pinch.zoom * spread(e.touches) / pinch.spread, ...middle(e.touches));
+}, { passive: false });
+for (const type of ["touchend", "touchcancel"]) view.addEventListener(type, e => { if (pinch && e.touches.length < 2) { pinch = null; endZoom(); } });
+for (const type of ["gesturestart", "gesturechange"]) view.addEventListener(type, e => e.preventDefault());   // Safari's own page zoom
+
+let wheelTimer;
+view.addEventListener("wheel", e => {                       // trackpad pinch arrives as Ctrl + scroll
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const x = e.clientX - view.offsetLeft, y = e.clientY - view.offsetTop;
+  if (!move) startZoom(x, y);
+  previewZoom(move.zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006));
+  clearTimeout(wheelTimer); wheelTimer = setTimeout(endZoom, 160);
+}, { passive: false });
+
+addEventListener("resize", () => { if (fitted) fit(); else showZoom(zoom); });
+fit();
 view.scrollTo(0, 0);
+
+// On phones the other buttons sit behind Options.
+const tools = document.querySelector(".tools");
+const openOptions = open => { tools.classList.toggle("open", open); $("more").setAttribute("aria-expanded", open); };
+$("more").onclick = () => openOptions(!tools.classList.contains("open"));
+view.addEventListener("pointerdown", () => openOptions(false));
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");

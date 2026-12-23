@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Every film and live-action Disney+ series, in release order from Iron Man to Avengers: Doomsday.">
 <title>MCU storyline map</title>
 <link rel="icon" href="data:,">
@@ -15,10 +15,12 @@
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:#11161E;color:#F3F5F7;font-family:"Barlow Condensed","Arial Narrow",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button,a,.card,[data-l]{-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:#8FB4FF}
 :focus-visible{outline:3px solid #F2DE94;outline-offset:3px}
-.view{position:fixed;inset:0;overflow:auto;outline-offset:-3px}
+.view{position:fixed;inset:0;overflow:auto;overscroll-behavior:none;touch-action:pan-x pan-y;outline-offset:-3px}
+.stage{transform-origin:0 0}
 .map{position:relative;width:6912px;height:2304px;overflow:hidden;background:#11161E}
 .map>*{position:absolute;margin:0;line-height:1.1;white-space:nowrap}
 .lines{left:0;top:0;pointer-events:none}
@@ -38,7 +40,7 @@ a{color:#8FB4FF}
 .cap{position:absolute;left:0;top:285px;width:182px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:5px;line-height:1;font-weight:700}
 .mc{position:absolute;left:0;top:334px;width:182px;height:26px;border-radius:5px;background:#2C3847;font-size:17px;line-height:26px;font-weight:500;color:#D5DDE6;white-space:nowrap}
 .mc b{font-weight:700}
-.plain :is(.cap,.mc,.scale,#i-meta b,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
+.plain-c-imdb :is(.cap,.imdb,#i-meta b),.plain-c-mc :is(.mc,.metacritic,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
 .nw{white-space:nowrap}
 .star{width:.92em;height:.92em;vertical-align:-1px;fill:currentColor}
 .ky{display:flex;align-items:center;gap:16px;height:32px;font-size:28px;font-weight:600;cursor:pointer}
@@ -53,7 +55,17 @@ a{color:#8FB4FF}
 .simple .frame img{display:none}
 
 .tools{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;max-width:calc(100vw - 32px);pointer-events:none}
-.tools>*{display:flex;gap:6px;pointer-events:auto}
+.options,.zoom,.tools nav{display:flex;align-items:center;gap:6px}
+.options>*,.zoom{pointer-events:auto}
+.options nav{margin-right:8px}
+.zoom{padding-left:6px;border-radius:8px}
+#more{display:none!important}
+#slider{width:150px;height:46px;margin:0 4px;accent-color:#F2DE94;touch-action:none;cursor:pointer}
+.switch{gap:9px}
+.switch::before{content:"";width:13px;height:13px;border:2px solid #8FA6BF;border-radius:4px}
+.tools .switch[aria-pressed=true]{background:#0B0F15;color:#F3F5F7}
+.tools .switch[aria-pressed=true]:hover{background:#232D3A}
+.switch[aria-pressed=true]::before{border-color:#00CE7A;background:#00CE7A}
 .tools button,.tools a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid #4A5867;border-radius:8px;background:#0B0F15;color:#F3F5F7;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap}
 .tools button:hover,.tools a:hover{background:#232D3A}
 .tools [aria-pressed=true]{background:#F2DE94;color:#11161E}
@@ -122,9 +134,15 @@ dialog{padding:0}
 #i-lines{gap:7px}
 #i-lines button{gap:7px;padding:4px 10px;font-size:17px}#i-lines small{font-size:15px}
 #i-list{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
-.tools{right:10px;bottom:10px;gap:6px}
-.tools>*{gap:4px}
-.tools button,.tools a{min-width:40px;height:42px;padding:0 9px;font-size:17px}
+.view{bottom:calc(60px + env(safe-area-inset-bottom))}
+.tools{inset:auto 0 0;display:block;max-width:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #33445A;background:#0B0F15;pointer-events:auto}
+#more{display:flex!important}
+.zoom{padding:0}
+#slider{flex:1;min-width:0;height:44px;margin:0 2px}
+.tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
+.options{position:absolute;left:0;right:0;bottom:100%;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:12px 10px;border-top:1px solid #33445A;background:#0B0F15}
+.open .options{display:grid}
+.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}}
 @media print{.tools,dialog{display:none}.view{position:static;overflow:visible}.map{zoom:1!important}}
@@ -191,6 +209,7 @@ dialog{padding:0}
 </head>
 <body>
 <main class="view" tabindex="0" aria-label="MCU storyline map">
+<div class="stage">
 <div class="map">
 <div aria-hidden="true" style="left:24px;top:312px;width:252px;height:1968px;background:#171E28"></div>
 <div aria-hidden="true" style="left:531px;top:312px;width:254px;height:1968px;background:#171E28"></div>
@@ -409,29 +428,33 @@ dialog{padding:0}
 <div class="lg" style="left:479px;top:1994px;width:367px"><i class="sw tv"></i><span><b>Disney+ series</b><br>White bezel</span></div>
 <div class="lg" data-l="main" tabindex="0" role="button" style="left:869px;top:1994px;width:367px"><i class="sw main"></i><span><b>Main story</b><br>Yellow outline: needed to follow the central plot</span></div>
 <div  style="left:90px;top:2125px;font-size:27px;font-weight:700;color:#F3F5F7">IMDb</div>
-<div class="scale" style="left:242px;top:2120px;width:232px;height:40px;border-radius:5px;background:#137A3A;color:#ffffff;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 7.5 and up</div>
-<div class="scale" style="left:492px;top:2120px;width:232px;height:40px;border-radius:5px;background:#9BE38B;color:#0E1A10;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.9 to 7.4</div>
-<div class="scale" style="left:742px;top:2120px;width:232px;height:40px;border-radius:5px;background:#FFD84A;color:#1D1600;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.2 to 6.8</div>
-<div class="scale" style="left:992px;top:2120px;width:232px;height:40px;border-radius:5px;background:#C92A2A;color:#ffffff;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.1 and under</div>
+<div class="imdb" style="left:242px;top:2120px;width:232px;height:40px;border-radius:5px;background:#137A3A;color:#ffffff;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 7.5 and up</div>
+<div class="imdb" style="left:492px;top:2120px;width:232px;height:40px;border-radius:5px;background:#9BE38B;color:#0E1A10;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.9 to 7.4</div>
+<div class="imdb" style="left:742px;top:2120px;width:232px;height:40px;border-radius:5px;background:#FFD84A;color:#1D1600;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.2 to 6.8</div>
+<div class="imdb" style="left:992px;top:2120px;width:232px;height:40px;border-radius:5px;background:#C92A2A;color:#ffffff;font-size:24px;line-height:40px;font-weight:700;text-align:center">★ 6.1 and under</div>
 <div  style="left:90px;top:2175px;font-size:27px;font-weight:700;color:#F3F5F7">Metacritic</div>
-<div class="scale" style="left:242px;top:2170px;width:232px;height:40px;border-radius:5px;background:#00CE7A;color:#06170F;font-size:24px;line-height:40px;font-weight:700;text-align:center">61 and up</div>
-<div class="scale" style="left:492px;top:2170px;width:232px;height:40px;border-radius:5px;background:#FFBD3F;color:#1D1600;font-size:24px;line-height:40px;font-weight:700;text-align:center">40 to 60</div>
-<div class="scale" style="left:742px;top:2170px;width:232px;height:40px;border-radius:5px;background:#FF6874;color:#1E0406;font-size:24px;line-height:40px;font-weight:700;text-align:center">39 and under</div>
+<div class="metacritic" style="left:242px;top:2170px;width:232px;height:40px;border-radius:5px;background:#00CE7A;color:#06170F;font-size:24px;line-height:40px;font-weight:700;text-align:center">61 and up</div>
+<div class="metacritic" style="left:492px;top:2170px;width:232px;height:40px;border-radius:5px;background:#FFBD3F;color:#1D1600;font-size:24px;line-height:40px;font-weight:700;text-align:center">40 to 60</div>
+<div class="metacritic" style="left:742px;top:2170px;width:232px;height:40px;border-radius:5px;background:#FF6874;color:#1E0406;font-size:24px;line-height:40px;font-weight:700;text-align:center">39 and under</div>
 <div  style="left:84px;top:2225px;font-size:21px;font-weight:500;color:#B4BECA">IMDb: user ratings. Metacritic: critic scores out of 100. Both from December 2026. Unofficial fan-made chart.</div>
 <p class="credit" style="left:1308px;top:2246px">Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 </div>
+</div>
 </main>
 <div class="tools">
+<div class="options" id="options">
 <nav aria-label="Charts"><a href="index.html" aria-current=page>MCU</a><a href="star-wars.html">Star Wars</a></nav>
-<div>
 <button type="button" id="main" aria-pressed="false">Main story</button>
 <button type="button" id="style">Simple posters</button>
-<button type="button" id="colors">Hide colors</button>
+<button type="button" class="switch" id="c-imdb" aria-pressed="true">IMDb colors</button>
+<button type="button" class="switch" id="c-mc" aria-pressed="true">Metacritic colors</button>
 </div>
-<div>
+<div class="zoom">
+<button type="button" id="more" aria-expanded="false" aria-controls="options">Options</button>
 <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
-<button type="button" data-z="fit">Fit</button>
+<input type="range" id="slider" min="0" max="1000" aria-label="Zoom">
 <button type="button" data-z="in" aria-label="Zoom in">+</button>
+<button type="button" data-z="fit">Fit</button>
 </div>
 </div>
 <dialog id="info" aria-labelledby="i-title">
@@ -486,15 +509,13 @@ function setStyle() {
 $("style").onclick = () => { simple = !simple; remember("posters", simple ? "simple" : "real"); setStyle(); };
 setStyle();
 
-// ---- Rating colors on or off, for both IMDb and Metacritic.
-let colors = remember("colors") !== "off";
-function setColors() {
-  document.body.classList.toggle("plain", !colors);
-  $("colors").textContent = colors ? "Hide colors" : "Show colors";
-  $("colors").title = "Colors on the IMDb and Metacritic ratings";
+// ---- Rating colors: one switch for IMDb, one for Metacritic.
+for (const id of ["c-imdb", "c-mc"]) {
+  let on = remember(id) !== "off";
+  const set = () => { document.body.classList.toggle("plain-" + id, !on); $(id).setAttribute("aria-pressed", on); };
+  $(id).onclick = () => { on = !on; remember(id, on ? "on" : "off"); set(); };
+  set();
 }
-$("colors").onclick = () => { colors = !colors; remember("colors", colors ? "on" : "off"); setColors(); };
-setColors();
 
 // ---- Highlighting: click a line, a name in the key, a group or Main story to keep it lit.
 const pin = id => id && map.dataset.pin !== id ? map.dataset.pin = id : delete map.dataset.pin;
@@ -510,27 +531,79 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !info.open) pin(nul
 $("main").onclick = () => pin("main");
 new MutationObserver(() => $("main").setAttribute("aria-pressed", map.dataset.pin === "main")).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
-// ---- Zoom: phones fit the height and scroll sideways.
-const W = 6912, H = 2304;
-let zoom = 1, fitted = true;
+// ---- Zoom: pinch, the slider, the buttons, or Ctrl + scroll. Phones start fitted to the height and scroll sideways.
+const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("slider");
+let zoom = 1, fitted = true, move = null;
+const minZoom = () => Math.min(view.clientWidth / W, view.clientHeight / H), MAX = 2;
+const clamp = z => Math.min(MAX, Math.max(minZoom(), z));
 const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / H : view.clientWidth / W;
-function setZoom(next) {
-  next = Math.min(1.5, Math.max(view.clientWidth / W, next));
-  const halfW = view.clientWidth / 2, halfH = view.clientHeight / 2;
-  const cx = (view.scrollLeft + halfW) / zoom, cy = (view.scrollTop + halfH) / zoom;
-  zoom = next;
-  map.style.zoom = zoom;
-  view.scrollTo(cx * zoom - halfW, cy * zoom - halfH);
+const showZoom = z => { slider.value = 1000 * Math.log(z / minZoom()) / Math.log(MAX / minZoom()); };
+// A zoom keeps one point of the chart under one point of the screen (x, y).
+function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
+  move = { x, y, zoom, cx: (view.scrollLeft + x) / zoom, cy: (view.scrollTop + y) / zoom };
 }
-document.querySelector(".tools").addEventListener("click", e => {
+function previewZoom(next, x = move.x, y = move.y) {        // smooth: only stretches the picture
+  Object.assign(move, { x, y, zoom: clamp(next) });
+  const s = move.zoom / zoom;
+  stage.style.transform = `translate(${x + view.scrollLeft - move.cx * move.zoom}px,${y + view.scrollTop - move.cy * move.zoom}px) scale(${s})`;
+  showZoom(move.zoom);
+}
+function endZoom() {                                        // then redraws it sharp at the new size
+  if (!move) return;
+  const { x, y, cx, cy } = move;
+  zoom = move.zoom; move = null; fitted = false;
+  stage.style.transform = "";
+  map.style.zoom = zoom;
+  view.scrollTo(cx * zoom - x, cy * zoom - y);
+  showZoom(zoom);
+}
+const zoomBy = (factor, x, y) => { startZoom(x, y); previewZoom(zoom * factor); endZoom(); };
+function fit() { zoomBy(fitZoom() / zoom); fitted = true; }
+
+document.querySelector(".zoom").addEventListener("click", e => {
   const how = e.target.dataset.z;
-  if (!how) return;
-  fitted = how === "fit";
-  setZoom(fitted ? fitZoom() : zoom * (how === "in" ? 1.35 : 1 / 1.35));
+  if (how === "fit") fit();
+  else if (how) zoomBy(how === "in" ? 1.15 : 1 / 1.15);
 });
-addEventListener("resize", () => fitted && setZoom(fitZoom()));
-setZoom(fitZoom());
+slider.addEventListener("input", () => { if (!move) startZoom(); previewZoom(minZoom() * (MAX / minZoom()) ** (slider.value / 1000)); });
+slider.addEventListener("change", endZoom);
+
+let pinch = null;
+const spread = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+const middle = ([a, b]) => [(a.clientX + b.clientX) / 2 - view.offsetLeft, (a.clientY + b.clientY) / 2 - view.offsetTop];
+view.addEventListener("touchstart", e => {
+  if (e.touches.length !== 2) return;
+  e.preventDefault();
+  startZoom(...middle(e.touches));
+  pinch = { spread: spread(e.touches), zoom };
+}, { passive: false });
+view.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length < 2) return;
+  e.preventDefault();
+  previewZoom(pinch.zoom * spread(e.touches) / pinch.spread, ...middle(e.touches));
+}, { passive: false });
+for (const type of ["touchend", "touchcancel"]) view.addEventListener(type, e => { if (pinch && e.touches.length < 2) { pinch = null; endZoom(); } });
+for (const type of ["gesturestart", "gesturechange"]) view.addEventListener(type, e => e.preventDefault());   // Safari's own page zoom
+
+let wheelTimer;
+view.addEventListener("wheel", e => {                       // trackpad pinch arrives as Ctrl + scroll
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const x = e.clientX - view.offsetLeft, y = e.clientY - view.offsetTop;
+  if (!move) startZoom(x, y);
+  previewZoom(move.zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006));
+  clearTimeout(wheelTimer); wheelTimer = setTimeout(endZoom, 160);
+}, { passive: false });
+
+addEventListener("resize", () => { if (fitted) fit(); else showZoom(zoom); });
+fit();
 view.scrollTo(0, 0);
+
+// On phones the other buttons sit behind Options.
+const tools = document.querySelector(".tools");
+const openOptions = open => { tools.classList.toggle("open", open); $("more").setAttribute("aria-expanded", open); };
+$("more").onclick = () => openOptions(!tools.classList.contains("open"));
+view.addEventListener("pointerdown", () => openOptions(false));
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");

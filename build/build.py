@@ -210,7 +210,7 @@ else: ry, rg = ky+kh-138, 50
 for r, (head, fn, items) in enumerate((('IMDb', band, ((8, '★ 7.5 and up'), (7, '★ 6.9 to 7.4'), (6.5, '★ 6.2 to 6.8'), (5, '★ 6.1 and under'))), ('Metacritic', mc_band, ((70, '61 and up'), (50, '40 to 60'), (30, '39 and under'))))):
     txt(rx, ry+r*rg+5, head, 27, 700)
     for i, (v, lab) in enumerate(items):
-        box(rx+152+i*250, ry+r*rg, 232, 40, f'border-radius:5px;background:{fn(v)[0]};color:{fn(v)[1]};font-size:24px;line-height:40px;font-weight:700;text-align:center', lab, 'class="scale"')
+        box(rx+152+i*250, ry+r*rg, 232, 40, f'border-radius:5px;background:{fn(v)[0]};color:{fn(v)[1]};font-size:24px;line-height:40px;font-weight:700;text-align:center', lab, f'class="{head.lower()}"')
 if WIDE: [txt(rx, ky+134+31*k, t, 23, 500, SUB) for k, t in enumerate(P['note'])]
 else: txt(kx+32, ky+kh-33, P['note'], 21, 500, SUB)
 add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')

@@ -10,9 +10,11 @@ Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film an
 Download the files and open `index.html` in a browser. Nothing needs installing.
 
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
+- **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
+- On a phone, the buttons below are behind **Options**.
 - **Main story** lights up the titles you need for the central plot.
-- **Hide colors** turns the colors on the IMDb and Metacritic labels off, and **Show colors** turns them back on. Metacritic uses its own ranges: 61 and up is green, 40 to 60 is yellow, 39 and under is red.
+- **IMDb colors** and **Metacritic colors** each turn that rating's colors on or off. Metacritic uses its own ranges: 61 and up is green, 40 to 60 is yellow, 39 and under is red.
 - **Simple posters** swaps the real posters for simple artwork. Add `?posters=simple` to the address to start that way.
 
 ### On your phone

@@ -2,10 +2,12 @@
 *{box-sizing:border-box}
 html{color-scheme:dark}
 body{margin:0;background:#11161E;color:#F3F5F7;font-family:"Barlow Condensed","Arial Narrow",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button,a,.card,[data-l]{-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:#8FB4FF}
 :focus-visible{outline:3px solid #F2DE94;outline-offset:3px}
-.view{position:fixed;inset:0;overflow:auto;outline-offset:-3px}
+.view{position:fixed;inset:0;overflow:auto;overscroll-behavior:none;touch-action:pan-x pan-y;outline-offset:-3px}
+.stage{transform-origin:0 0}
 .map{position:relative;width:6912px;height:2304px;overflow:hidden;background:#11161E}
 .map>*{position:absolute;margin:0;line-height:1.1;white-space:nowrap}
 .lines{left:0;top:0;pointer-events:none}
@@ -25,7 +27,7 @@ a{color:#8FB4FF}
 .cap{position:absolute;left:0;top:285px;width:182px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:5px;line-height:1;font-weight:700}
 .mc{position:absolute;left:0;top:334px;width:182px;height:26px;border-radius:5px;background:#2C3847;font-size:17px;line-height:26px;font-weight:500;color:#D5DDE6;white-space:nowrap}
 .mc b{font-weight:700}
-.plain :is(.cap,.mc,.scale,#i-meta b,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
+.plain-c-imdb :is(.cap,.imdb,#i-meta b),.plain-c-mc :is(.mc,.metacritic,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
 .nw{white-space:nowrap}
 .star{width:.92em;height:.92em;vertical-align:-1px;fill:currentColor}
 .ky{display:flex;align-items:center;gap:16px;height:32px;font-size:28px;font-weight:600;cursor:pointer}
@@ -40,7 +42,17 @@ a{color:#8FB4FF}
 .simple .frame img{display:none}
 
 .tools{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;max-width:calc(100vw - 32px);pointer-events:none}
-.tools>*{display:flex;gap:6px;pointer-events:auto}
+.options,.zoom,.tools nav{display:flex;align-items:center;gap:6px}
+.options>*,.zoom{pointer-events:auto}
+.options nav{margin-right:8px}
+.zoom{padding-left:6px;border-radius:8px}
+#more{display:none!important}
+#slider{width:150px;height:46px;margin:0 4px;accent-color:#F2DE94;touch-action:none;cursor:pointer}
+.switch{gap:9px}
+.switch::before{content:"";width:13px;height:13px;border:2px solid #8FA6BF;border-radius:4px}
+.tools .switch[aria-pressed=true]{background:#0B0F15;color:#F3F5F7}
+.tools .switch[aria-pressed=true]:hover{background:#232D3A}
+.switch[aria-pressed=true]::before{border-color:#00CE7A;background:#00CE7A}
 .tools button,.tools a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid #4A5867;border-radius:8px;background:#0B0F15;color:#F3F5F7;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap}
 .tools button:hover,.tools a:hover{background:#232D3A}
 .tools [aria-pressed=true]{background:#F2DE94;color:#11161E}
@@ -109,9 +121,15 @@ dialog{padding:0}
 #i-lines{gap:7px}
 #i-lines button{gap:7px;padding:4px 10px;font-size:17px}#i-lines small{font-size:15px}
 #i-list{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
-.tools{right:10px;bottom:10px;gap:6px}
-.tools>*{gap:4px}
-.tools button,.tools a{min-width:40px;height:42px;padding:0 9px;font-size:17px}
+.view{bottom:calc(60px + env(safe-area-inset-bottom))}
+.tools{inset:auto 0 0;display:block;max-width:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #33445A;background:#0B0F15;pointer-events:auto}
+#more{display:flex!important}
+.zoom{padding:0}
+#slider{flex:1;min-width:0;height:44px;margin:0 2px}
+.tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
+.options{position:absolute;left:0;right:0;bottom:100%;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:12px 10px;border-top:1px solid #33445A;background:#0B0F15}
+.open .options{display:grid}
+.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}}
 @media print{.tools,dialog{display:none}.view{position:static;overflow:visible}.map{zoom:1!important}}
