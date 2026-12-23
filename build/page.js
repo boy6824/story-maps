@@ -31,6 +31,16 @@ function setStyle() {
 $("style").onclick = () => { simple = !simple; remember("posters", simple ? "simple" : "real"); setStyle(); };
 setStyle();
 
+// ---- Rating colors on or off, for both IMDb and Metacritic.
+let colors = remember("colors") !== "off";
+function setColors() {
+  document.body.classList.toggle("plain", !colors);
+  $("colors").textContent = colors ? "Hide colors" : "Show colors";
+  $("colors").title = "Colors on the IMDb and Metacritic ratings";
+}
+$("colors").onclick = () => { colors = !colors; remember("colors", colors ? "on" : "off"); setColors(); };
+setColors();
+
 // ---- Highlighting: click a line, a name in the key, a group or Main story to keep it lit.
 const pin = id => id && map.dataset.pin !== id ? map.dataset.pin = id : delete map.dataset.pin;
 map.addEventListener("click", e => {
@@ -81,6 +91,7 @@ function fill(id) {
   $("i-title").textContent = t.t;
   const rate = el("b", { textContent: "IMDb ★ " + t.rate, title: "IMDb user rating" });
   const critics = el("span", { className: "critics", title: "Metacritic critic score out of 100" }, "Metacritic ", el("strong", { textContent: t.critics ?? "no score" }));
+  if (t.mc) [critics.style.background, critics.style.color] = t.mc;
   [rate.style.background, rate.style.color] = t.band;
   $("i-meta").replaceChildren(rate, critics, ...[t.kind, t.date, t.group].map(s => el("span", { textContent: s })));
   $("i-about").textContent = t.about;

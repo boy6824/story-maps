@@ -20,6 +20,15 @@ TIERS = getattr(m, 'TIERS', None); TY = {n: y for _, t, y in TIERS or () for n i
 X0, X1 = (150, 58) if TIERS else (58, 58); pitch = (WID - X0 - X1 - W) / (len(COL) - 1); XL = [round(X0 + i*pitch) for i in range(len(COL))]
 band = lambda v: ('#137A3A', '#ffffff') if v >= 7.5 else ('#9BE38B', '#0E1A10') if v >= 6.9 else ('#FFD84A', '#1D1600') if v >= 6.2 else ('#C92A2A', '#ffffff')
 
+# Metacritic's own ranges for films and TV: 61 and up is green, 40 to 60 is yellow, 39 and under is red.
+mc_band = lambda v: ('#00CE7A', '#06170F') if v >= 61 else ('#FFBD3F', '#1D1600') if v >= 40 else ('#FF6874', '#1E0406')
+def mc_color(v):
+    if v is None: return None
+    if isinstance(v, int): return mc_band(v)
+    c = [mc_band(int(x)) for x in re.findall(r': (\d+)', v)]; k = 100/len(c)
+    if len(set(c)) == 1: return c[0]
+    return 'linear-gradient(90deg,' + ','.join(f'{x[0]} {i*k:.0f}% {(i+1)*k:.0f}%' for i, x in enumerate(c)) + ')', '#111111'
+
 def released(n):
     d = T[n]['released']
     if d == '2025 and 2026': return datetime(2025, 3, 4)
@@ -159,6 +168,9 @@ def critic(n):
     if v is None: return 'No Metacritic score'
     v = re.sub(r'Season (\d): (\d+)', r'S\1 \2', str(v)).replace(', ', ' · ')
     return 'Metacritic <b>' + re.sub(r'(Jedi|Empire|Underworld): ', '', v) + '</b>'
+def mc_style(n):
+    c = mc_color(m.METACRITIC[n])
+    return f' style="background:{c[0]};color:{c[1]}"' if c else ''
 cards = {}
 assert set(m.METACRITIC) == set(T)
 for n, t in T.items():
@@ -173,7 +185,7 @@ for n, t in T.items():
     fs = 18.5 if longest <= 24 else max(15.5, 18.5*24.4/longest)
     fs = m.SIZES.get(n, fs)
     keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else [])
-    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg></span><span class="cap" style="background:{band(t['rating'])[0]};color:{band(t['rating'])[1]};font-size:{fs:.1f}px"><span>{s} <span class="nw">{STAR} {t['rating']:.1f}</span></span></span><span class="mc">{critic(n)}</span></button>'''
+    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg></span><span class="cap" style="background:{band(t['rating'])[0]};color:{band(t['rating'])[1]};font-size:{fs:.1f}px"><span>{s} <span class="nw">{STAR} {t['rating']:.1f}</span></span></span><span class="mc"{mc_style(n)}>{critic(n)}</span></button>'''
 for c in COL:
     for n in c: add(cards[n])
 # heading and key
@@ -181,7 +193,7 @@ txt(60, 42, P['h1'], 112, 800, tag='h1')
 txt(P['sub_x'], 60, P['sub'][0], 42); txt(P['sub_x'], 112, P['sub'][1], 42, 500, SUB)
 kx = 52; R = P.get('key_rows', 4)
 if WIDE: ky, kw, kh = HEI-300, WID-104, 236; kcol, ktop, rh = 640, 62, 42
-else: ky = KEYTOP+18; kw, kh = XL[KEYC]-46-kx, HEI-46-ky; kcol, ktop, rh = (kw-50)/2, 76, (kh-368)/R
+else: ky = KEYTOP+18; kw, kh = XL[KEYC]-46-kx, HEI-46-ky; kcol, ktop, rh = (kw-50)/2, 76, (kh-384)/R
 box(kx, ky, kw, kh, 'background:#0B0F15;border:2px solid #4A5867;border-radius:6px')
 txt(kx+32, ky+(10 if WIDE else 16), 'Storyline key', 46, 800, tag='h2')
 for i, l in enumerate(L):
@@ -189,16 +201,18 @@ for i, l in enumerate(L):
     core = f'<path d="M0 10H64" stroke="#0B0F15" stroke-width="3"/>' if l == lead else ''
     add(f'<div class="ky" data-l="{lid[l]}" tabindex="0" role="button" style="left:{round(cx)}px;top:{round(cy-16)}px"><svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><path d="M0 10H66" stroke="{c}" stroke-width="{10 if l==lead else 7}"/>{core}<path d="M62 1 L79 10 L62 19Z" fill="{c}"/></svg>{esc(LINES[l][0])}</div>')
 if WIDE: lx, yy, q, ry = kx+32+math.ceil(len(L)/R)*kcol+130, ky+16, 480, ky+126; rx = lx
-else: lx, yy, q, ry = kx+38, ky+kh-256, (kw-64)/3, ky+kh-104; rx = kx+38; box(kx+32, yy-14, kw-64, 2, 'background:#4A5867')
+else: lx, yy, q, ry = kx+38, ky+kh-274, (kw-64)/3, ky+kh-104; rx = kx+38; box(kx+32, yy-14, kw-64, 2, 'background:#4A5867')
 for i, (a, b, cls) in enumerate((('Film', 'No border. Dates are in the pop-ups', ''), (P['series'], 'White bezel', ' tv'), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))):
     attrs = 'class="lg" data-l="main" tabindex="0" role="button"' if cls == ' main' else 'class="lg"'
     add(f'<div {attrs} style="left:{round(lx+i*q)}px;top:{round(yy+10)}px;width:{round(q-22)}px"><i class="sw{cls}"></i><span><b>{a}</b><br>{b}</span></div>')
-if WIDE: rx, ry = lx+3*q+40, ky+34
-txt(rx, ry+8, 'IMDb rating', 27, 700)
-for i, (v, lab) in enumerate(((8, '7.5 and up'), (7, '6.9 to 7.4'), (6.5, '6.2 to 6.8'), (5, '6.1 and under'))):
-    box(rx+152+i*250, ry, 232, 44, f'border-radius:5px;background:{band(v)[0]};color:{band(v)[1]};font-size:25px;line-height:44px;font-weight:700;text-align:center', '★ '+lab, '')
-if WIDE: note = P['note'].split('. '); [txt(rx, ky+94+31*k, ('★ ' if k == 0 else '')+t.rstrip('.')+'.', 23, 500, SUB) for k, t in enumerate(note)]
-else: txt(kx+32, ky+kh-34, '★ '+P['note'], 21, 500, SUB)
+if WIDE: rx, ry, rg = lx+3*q+40, ky+22, 50
+else: ry, rg = ky+kh-138, 50
+for r, (head, fn, items) in enumerate((('IMDb', band, ((8, '★ 7.5 and up'), (7, '★ 6.9 to 7.4'), (6.5, '★ 6.2 to 6.8'), (5, '★ 6.1 and under'))), ('Metacritic', mc_band, ((70, '61 and up'), (50, '40 to 60'), (30, '39 and under'))))):
+    txt(rx, ry+r*rg+5, head, 27, 700)
+    for i, (v, lab) in enumerate(items):
+        box(rx+152+i*250, ry+r*rg, 232, 40, f'border-radius:5px;background:{fn(v)[0]};color:{fn(v)[1]};font-size:24px;line-height:40px;font-weight:700;text-align:center', lab, 'class="scale"')
+if WIDE: [txt(rx, ky+134+31*k, t, 23, 500, SUB) for k, t in enumerate(P['note'])]
+else: txt(kx+32, ky+kh-33, P['note'], 21, 500, SUB)
 add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')
 
 # ---------- highlight rules ----------
@@ -214,7 +228,7 @@ fonts = ''.join("@font-face{font-family:'Barlow Condensed';font-weight:%d;src:ur
 chart = [n for c in COL for n in c]; rel = sorted(chart, key=lambda n: (released(n), chart.index(n)))
 if name == 'mcu': assert rel == chart, [a for a, b in zip(rel, chart) if a != b]
 data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=list(T), release=rel,
-    titles={n: dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], about=t['about'], poster=t['poster']) for n, t in T.items()},
+    titles={n: dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], mc=mc_color(m.METACRITIC[n]), about=t['about'], poster=t['poster']) for n, t in T.items()},
     lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead, titles=nodes[l]) for l in L])
 nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in (('index.html', 'MCU'), ('star-wars.html', 'Star Wars')))
 page = open('page.html').read()

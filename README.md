@@ -12,6 +12,7 @@ Download the files and open `index.html` in a browser. Nothing needs installing.
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
 - **Main story** lights up the titles you need for the central plot.
+- **Hide colors** turns the colors on the IMDb and Metacritic labels off, and **Show colors** turns them back on. Metacritic uses its own ranges: 61 and up is green, 40 to 60 is yellow, 39 and under is red.
 - **Simple posters** swaps the real posters for simple artwork. Add `?posters=simple` to the address to start that way.
 
 ### On your phone
@@ -49,7 +50,7 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 - Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
 - Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
 - Loki seasons share the series rating on IMDb.
-- The gray label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
+- The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
 
 ## Credits
 

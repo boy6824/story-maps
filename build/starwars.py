@@ -4,7 +4,8 @@ PAGE = dict(file='star-wars.html', short='Star Wars', title='Star Wars storyline
     sub=['Every canon film and the main series, in story order and split by era. Series, saga films and spin-offs each have their own row.',
          'Follow a color to follow that storyline. Click a poster for its story and watch order.'],
     lead='SK', height=2330, step=20, gap=46, key='wide', series='Series', count='Star Wars story', order='story', about='Star Wars',
-    note='Stars are IMDb user ratings from 2025 and 2026. Gray labels are Metacritic critic scores out of 100. Dates use BBY and ABY: years before and after A New Hope. Unofficial fan-made chart.')
+    note=['IMDb: user ratings from 2025 and 2026. Metacritic: critic scores out of 100.',
+          'Dates use BBY and ABY: years before and after A New Hope.', 'Unofficial fan-made chart.'])
 
 def _t(title, kind, released, rating, art, poster, about): return dict(title=title, kind=kind, released=released, rating=rating, art=art, poster='/' + poster + '.jpg', about=about)
 

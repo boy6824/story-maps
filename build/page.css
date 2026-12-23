@@ -24,7 +24,8 @@ a{color:#8FB4FF}
 .card.main::before{content:"";position:absolute;inset:-9px;border:5px solid #F2DE94;border-radius:5px;box-shadow:0 0 16px 2px rgba(242,222,148,.32)}
 .cap{position:absolute;left:0;top:285px;width:182px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:5px;line-height:1;font-weight:700}
 .mc{position:absolute;left:0;top:334px;width:182px;height:26px;border-radius:5px;background:#2C3847;font-size:17px;line-height:26px;font-weight:500;color:#D5DDE6;white-space:nowrap}
-.mc b{color:#fff;font-weight:700}
+.mc b{font-weight:700}
+.plain :is(.cap,.mc,.scale,#i-meta b,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
 .nw{white-space:nowrap}
 .star{width:.92em;height:.92em;vertical-align:-1px;fill:currentColor}
 .ky{display:flex;align-items:center;gap:16px;height:32px;font-size:28px;font-weight:600;cursor:pointer}
@@ -43,6 +44,7 @@ a{color:#8FB4FF}
 .tools button,.tools a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid #4A5867;border-radius:8px;background:#0B0F15;color:#F3F5F7;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap}
 .tools button:hover,.tools a:hover{background:#232D3A}
 .tools [aria-pressed=true]{background:#F2DE94;color:#11161E}
+.tools [aria-pressed=true]:hover{background:#FAEFC0}
 .tools [aria-current]{background:#33445A;border-color:#8FA6BF}
 
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:none;color:inherit;overflow:auto}
@@ -63,7 +65,7 @@ dialog.on::backdrop{background:rgba(5,8,12,.82)}
 #i-title{margin:0;font-size:44px;line-height:1.05;font-weight:800;text-wrap:balance}
 #i-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;color:#B4BECA;font-size:21px;font-weight:500}
 #i-meta b{padding:2px 9px;border-radius:5px;font-weight:700}
-#i-meta .critics{padding:2px 9px;border:1px solid #5A6878;border-radius:5px;color:#F3F5F7}
+#i-meta .critics{padding:2px 9px;border-radius:5px;background:#2C3847;color:#F3F5F7}
 #i-about{margin:16px 0 0;max-width:36em;font-size:24px;line-height:1.35;font-weight:500}
 .sheet h3{margin:0;font-size:22px;font-weight:700}
 #i-lines-h{margin:22px 0 10px}

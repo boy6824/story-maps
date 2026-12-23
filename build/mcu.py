@@ -10,7 +10,7 @@ PAGE = {'file': 'index.html',
  'lead': 'AV',
  'key_rows': 11,
  'series': 'Disney+ series',
- 'note': 'IMDb user ratings, December 2026. Gray labels: Metacritic critic scores out of 100. Unofficial fan-made chart.',
+ 'note': 'IMDb: user ratings. Metacritic: critic scores out of 100. Both from December 2026. Unofficial fan-made chart.',
  'count': 'MCU project',
  'order': 'release',
  'about': 'Marvel'}
