@@ -72,6 +72,10 @@ a{color:#8FB4FF}
 .tools [aria-pressed=true]:hover{background:#FAEFC0}
 .tools [aria-current]{background:#33445A;border-color:#8FA6BF}
 
+#strip{display:none}
+#choose{position:fixed;z-index:20;display:grid;gap:4px;width:max-content;max-width:calc(100vw - 16px);padding:6px;border:1px solid #5A6878;border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6)}
+#choose[hidden]{display:none}
+#choose button{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:0;border-radius:8px;background:#1F2935;font-size:18px;font-weight:600}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:none;color:inherit;overflow:auto}
 dialog[open]{display:flex}
 dialog::backdrop{background:rgba(5,8,12,0);transition:background .32s ease}
@@ -98,8 +102,8 @@ dialog.on::backdrop{background:rgba(5,8,12,.82)}
 #i-lines button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px;border:1px solid #3F4D5D;border-radius:8px;background:#1B2430;font-size:20px;font-weight:600}
 #i-lines button:hover{background:#26323F}
 #i-lines button[aria-pressed=true]{border-color:var(--c);background:#26323F;box-shadow:0 0 0 1px var(--c)}
-#i-lines i{width:22px;height:7px;background:var(--c)}
-#i-lines i.dbl{height:9px;background:linear-gradient(var(--c) 33%,#141B25 33% 67%,var(--c) 67%)}
+:is(#i-lines,#strip,#choose) i{flex:none;width:22px;height:7px;background:var(--c)}
+:is(#i-lines,#strip,#choose) i.dbl{height:9px;background:linear-gradient(var(--c) 33%,#141B25 33% 67%,var(--c) 67%)}
 #i-lines small{font-size:17px;font-weight:500;color:#B4BECA}
 #i-row{grid-column:1/-1;margin-top:26px;padding-top:20px;border-top:2px solid var(--c)}
 .rowhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
@@ -140,6 +144,11 @@ dialog{padding:0}
 #more svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s ease}
 #more[aria-expanded=true] svg{transform:none}
 .zoom{padding:0}
+#strip{display:flex;gap:7px;margin:-8px -10px 0;padding:8px 10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+#strip::-webkit-scrollbar{display:none}
+.tools #strip button{flex:none;gap:9px;height:40px;padding:0 12px;border-color:#33445A;font-size:17px}
+.tools #strip button[aria-pressed=true]{border-color:var(--c);background:#2C3847;color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
+#strip button[aria-pressed=true]::after{content:"\00D7";font-size:22px;line-height:1}
 #slider{flex:1;min-width:0;height:44px;margin:0 2px}
 .tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
@@ -150,62 +159,66 @@ dialog{padding:0}
 @media print{.tools,dialog{display:none}.view{position:static;overflow:visible}.map{zoom:1!important}}
 
 @media screen{
-.map:not([data-pin]):has([data-l="l1"]:hover) :is(.card:not([data-n~="l1"]),.ln:not([data-l="l1"]),.lb:not([data-l="l1"]),.ky:not([data-l="l1"])),
 .map[data-pin="l1"] :is(.card:not([data-n~="l1"]),.ln:not([data-l="l1"]),.lb:not([data-l="l1"]),.ky:not([data-l="l1"])),
-.map:not([data-pin]):has([data-l="l2"]:hover) :is(.card:not([data-n~="l2"]),.ln:not([data-l="l2"]),.lb:not([data-l="l2"]),.ky:not([data-l="l2"])),
 .map[data-pin="l2"] :is(.card:not([data-n~="l2"]),.ln:not([data-l="l2"]),.lb:not([data-l="l2"]),.ky:not([data-l="l2"])),
-.map:not([data-pin]):has([data-l="l3"]:hover) :is(.card:not([data-n~="l3"]),.ln:not([data-l="l3"]),.lb:not([data-l="l3"]),.ky:not([data-l="l3"])),
 .map[data-pin="l3"] :is(.card:not([data-n~="l3"]),.ln:not([data-l="l3"]),.lb:not([data-l="l3"]),.ky:not([data-l="l3"])),
-.map:not([data-pin]):has([data-l="l4"]:hover) :is(.card:not([data-n~="l4"]),.ln:not([data-l="l4"]),.lb:not([data-l="l4"]),.ky:not([data-l="l4"])),
 .map[data-pin="l4"] :is(.card:not([data-n~="l4"]),.ln:not([data-l="l4"]),.lb:not([data-l="l4"]),.ky:not([data-l="l4"])),
-.map:not([data-pin]):has([data-l="l5"]:hover) :is(.card:not([data-n~="l5"]),.ln:not([data-l="l5"]),.lb:not([data-l="l5"]),.ky:not([data-l="l5"])),
 .map[data-pin="l5"] :is(.card:not([data-n~="l5"]),.ln:not([data-l="l5"]),.lb:not([data-l="l5"]),.ky:not([data-l="l5"])),
-.map:not([data-pin]):has([data-l="l6"]:hover) :is(.card:not([data-n~="l6"]),.ln:not([data-l="l6"]),.lb:not([data-l="l6"]),.ky:not([data-l="l6"])),
 .map[data-pin="l6"] :is(.card:not([data-n~="l6"]),.ln:not([data-l="l6"]),.lb:not([data-l="l6"]),.ky:not([data-l="l6"])),
-.map:not([data-pin]):has([data-l="l7"]:hover) :is(.card:not([data-n~="l7"]),.ln:not([data-l="l7"]),.lb:not([data-l="l7"]),.ky:not([data-l="l7"])),
 .map[data-pin="l7"] :is(.card:not([data-n~="l7"]),.ln:not([data-l="l7"]),.lb:not([data-l="l7"]),.ky:not([data-l="l7"])),
-.map:not([data-pin]):has([data-l="l8"]:hover) :is(.card:not([data-n~="l8"]),.ln:not([data-l="l8"]),.lb:not([data-l="l8"]),.ky:not([data-l="l8"])),
 .map[data-pin="l8"] :is(.card:not([data-n~="l8"]),.ln:not([data-l="l8"]),.lb:not([data-l="l8"]),.ky:not([data-l="l8"])),
-.map:not([data-pin]):has([data-l="l9"]:hover) :is(.card:not([data-n~="l9"]),.ln:not([data-l="l9"]),.lb:not([data-l="l9"]),.ky:not([data-l="l9"])),
 .map[data-pin="l9"] :is(.card:not([data-n~="l9"]),.ln:not([data-l="l9"]),.lb:not([data-l="l9"]),.ky:not([data-l="l9"])),
-.map:not([data-pin]):has([data-l="l10"]:hover) :is(.card:not([data-n~="l10"]),.ln:not([data-l="l10"]),.lb:not([data-l="l10"]),.ky:not([data-l="l10"])),
 .map[data-pin="l10"] :is(.card:not([data-n~="l10"]),.ln:not([data-l="l10"]),.lb:not([data-l="l10"]),.ky:not([data-l="l10"])),
-.map:not([data-pin]):has([data-l="l11"]:hover) :is(.card:not([data-n~="l11"]),.ln:not([data-l="l11"]),.lb:not([data-l="l11"]),.ky:not([data-l="l11"])),
 .map[data-pin="l11"] :is(.card:not([data-n~="l11"]),.ln:not([data-l="l11"]),.lb:not([data-l="l11"]),.ky:not([data-l="l11"])),
-.map:not([data-pin]):has([data-l="l12"]:hover) :is(.card:not([data-n~="l12"]),.ln:not([data-l="l12"]),.lb:not([data-l="l12"]),.ky:not([data-l="l12"])),
 .map[data-pin="l12"] :is(.card:not([data-n~="l12"]),.ln:not([data-l="l12"]),.lb:not([data-l="l12"]),.ky:not([data-l="l12"])),
-.map:not([data-pin]):has([data-l="l13"]:hover) :is(.card:not([data-n~="l13"]),.ln:not([data-l="l13"]),.lb:not([data-l="l13"]),.ky:not([data-l="l13"])),
 .map[data-pin="l13"] :is(.card:not([data-n~="l13"]),.ln:not([data-l="l13"]),.lb:not([data-l="l13"]),.ky:not([data-l="l13"])),
-.map:not([data-pin]):has([data-l="l14"]:hover) :is(.card:not([data-n~="l14"]),.ln:not([data-l="l14"]),.lb:not([data-l="l14"]),.ky:not([data-l="l14"])),
 .map[data-pin="l14"] :is(.card:not([data-n~="l14"]),.ln:not([data-l="l14"]),.lb:not([data-l="l14"]),.ky:not([data-l="l14"])),
-.map:not([data-pin]):has([data-l="l15"]:hover) :is(.card:not([data-n~="l15"]),.ln:not([data-l="l15"]),.lb:not([data-l="l15"]),.ky:not([data-l="l15"])),
 .map[data-pin="l15"] :is(.card:not([data-n~="l15"]),.ln:not([data-l="l15"]),.lb:not([data-l="l15"]),.ky:not([data-l="l15"])),
-.map:not([data-pin]):has([data-l="l16"]:hover) :is(.card:not([data-n~="l16"]),.ln:not([data-l="l16"]),.lb:not([data-l="l16"]),.ky:not([data-l="l16"])),
 .map[data-pin="l16"] :is(.card:not([data-n~="l16"]),.ln:not([data-l="l16"]),.lb:not([data-l="l16"]),.ky:not([data-l="l16"])),
-.map:not([data-pin]):has([data-l="l17"]:hover) :is(.card:not([data-n~="l17"]),.ln:not([data-l="l17"]),.lb:not([data-l="l17"]),.ky:not([data-l="l17"])),
 .map[data-pin="l17"] :is(.card:not([data-n~="l17"]),.ln:not([data-l="l17"]),.lb:not([data-l="l17"]),.ky:not([data-l="l17"])),
-.map:not([data-pin]):has([data-l="l18"]:hover) :is(.card:not([data-n~="l18"]),.ln:not([data-l="l18"]),.lb:not([data-l="l18"]),.ky:not([data-l="l18"])),
 .map[data-pin="l18"] :is(.card:not([data-n~="l18"]),.ln:not([data-l="l18"]),.lb:not([data-l="l18"]),.ky:not([data-l="l18"])),
-.map:not([data-pin]):has([data-l="l19"]:hover) :is(.card:not([data-n~="l19"]),.ln:not([data-l="l19"]),.lb:not([data-l="l19"]),.ky:not([data-l="l19"])),
 .map[data-pin="l19"] :is(.card:not([data-n~="l19"]),.ln:not([data-l="l19"]),.lb:not([data-l="l19"]),.ky:not([data-l="l19"])),
-.map:not([data-pin]):has([data-l="l20"]:hover) :is(.card:not([data-n~="l20"]),.ln:not([data-l="l20"]),.lb:not([data-l="l20"]),.ky:not([data-l="l20"])),
 .map[data-pin="l20"] :is(.card:not([data-n~="l20"]),.ln:not([data-l="l20"]),.lb:not([data-l="l20"]),.ky:not([data-l="l20"])),
-.map:not([data-pin]):has([data-l="l21"]:hover) :is(.card:not([data-n~="l21"]),.ln:not([data-l="l21"]),.lb:not([data-l="l21"]),.ky:not([data-l="l21"])),
 .map[data-pin="l21"] :is(.card:not([data-n~="l21"]),.ln:not([data-l="l21"]),.lb:not([data-l="l21"]),.ky:not([data-l="l21"])),
-.map:not([data-pin]):has([data-l="p1"]:hover) :is(.card:not([data-n~="p1"]),.ln:not([data-l="p1"]),.lb:not([data-l="p1"]),.ky:not([data-l="p1"]),.ph:not([data-l="p1"])),
 .map[data-pin="p1"] :is(.card:not([data-n~="p1"]),.ln:not([data-l="p1"]),.lb:not([data-l="p1"]),.ky:not([data-l="p1"]),.ph:not([data-l="p1"])),
-.map:not([data-pin]):has([data-l="p2"]:hover) :is(.card:not([data-n~="p2"]),.ln:not([data-l="p2"]),.lb:not([data-l="p2"]),.ky:not([data-l="p2"]),.ph:not([data-l="p2"])),
 .map[data-pin="p2"] :is(.card:not([data-n~="p2"]),.ln:not([data-l="p2"]),.lb:not([data-l="p2"]),.ky:not([data-l="p2"]),.ph:not([data-l="p2"])),
-.map:not([data-pin]):has([data-l="p3"]:hover) :is(.card:not([data-n~="p3"]),.ln:not([data-l="p3"]),.lb:not([data-l="p3"]),.ky:not([data-l="p3"]),.ph:not([data-l="p3"])),
 .map[data-pin="p3"] :is(.card:not([data-n~="p3"]),.ln:not([data-l="p3"]),.lb:not([data-l="p3"]),.ky:not([data-l="p3"]),.ph:not([data-l="p3"])),
-.map:not([data-pin]):has([data-l="p4"]:hover) :is(.card:not([data-n~="p4"]),.ln:not([data-l="p4"]),.lb:not([data-l="p4"]),.ky:not([data-l="p4"]),.ph:not([data-l="p4"])),
 .map[data-pin="p4"] :is(.card:not([data-n~="p4"]),.ln:not([data-l="p4"]),.lb:not([data-l="p4"]),.ky:not([data-l="p4"]),.ph:not([data-l="p4"])),
-.map:not([data-pin]):has([data-l="p5"]:hover) :is(.card:not([data-n~="p5"]),.ln:not([data-l="p5"]),.lb:not([data-l="p5"]),.ky:not([data-l="p5"]),.ph:not([data-l="p5"])),
 .map[data-pin="p5"] :is(.card:not([data-n~="p5"]),.ln:not([data-l="p5"]),.lb:not([data-l="p5"]),.ky:not([data-l="p5"]),.ph:not([data-l="p5"])),
-.map:not([data-pin]):has([data-l="p6"]:hover) :is(.card:not([data-n~="p6"]),.ln:not([data-l="p6"]),.lb:not([data-l="p6"]),.ky:not([data-l="p6"]),.ph:not([data-l="p6"])),
 .map[data-pin="p6"] :is(.card:not([data-n~="p6"]),.ln:not([data-l="p6"]),.lb:not([data-l="p6"]),.ky:not([data-l="p6"]),.ph:not([data-l="p6"])){opacity:.1}
-.map:not([data-pin]):has([data-l="main"]:hover) .card:not(.main),.map[data-pin="main"] .card:not(.main){opacity:.1}
-.map:not([data-pin]):has([data-l="main"]:hover) :is(.ln,.lb,.ky):not([data-l="l1"]),.map[data-pin="main"] :is(.ln,.lb,.ky):not([data-l="l1"]){opacity:.3}
+.map[data-pin="main"] .card:not(.main){opacity:.1}
+.map[data-pin="main"] :is(.ln,.lb,.ky):not([data-l="l1"]){opacity:.3}
+@media (hover:hover){
+.map:not([data-pin]):has([data-l="l1"]:hover) :is(.card:not([data-n~="l1"]),.ln:not([data-l="l1"]),.lb:not([data-l="l1"]),.ky:not([data-l="l1"])),
+.map:not([data-pin]):has([data-l="l2"]:hover) :is(.card:not([data-n~="l2"]),.ln:not([data-l="l2"]),.lb:not([data-l="l2"]),.ky:not([data-l="l2"])),
+.map:not([data-pin]):has([data-l="l3"]:hover) :is(.card:not([data-n~="l3"]),.ln:not([data-l="l3"]),.lb:not([data-l="l3"]),.ky:not([data-l="l3"])),
+.map:not([data-pin]):has([data-l="l4"]:hover) :is(.card:not([data-n~="l4"]),.ln:not([data-l="l4"]),.lb:not([data-l="l4"]),.ky:not([data-l="l4"])),
+.map:not([data-pin]):has([data-l="l5"]:hover) :is(.card:not([data-n~="l5"]),.ln:not([data-l="l5"]),.lb:not([data-l="l5"]),.ky:not([data-l="l5"])),
+.map:not([data-pin]):has([data-l="l6"]:hover) :is(.card:not([data-n~="l6"]),.ln:not([data-l="l6"]),.lb:not([data-l="l6"]),.ky:not([data-l="l6"])),
+.map:not([data-pin]):has([data-l="l7"]:hover) :is(.card:not([data-n~="l7"]),.ln:not([data-l="l7"]),.lb:not([data-l="l7"]),.ky:not([data-l="l7"])),
+.map:not([data-pin]):has([data-l="l8"]:hover) :is(.card:not([data-n~="l8"]),.ln:not([data-l="l8"]),.lb:not([data-l="l8"]),.ky:not([data-l="l8"])),
+.map:not([data-pin]):has([data-l="l9"]:hover) :is(.card:not([data-n~="l9"]),.ln:not([data-l="l9"]),.lb:not([data-l="l9"]),.ky:not([data-l="l9"])),
+.map:not([data-pin]):has([data-l="l10"]:hover) :is(.card:not([data-n~="l10"]),.ln:not([data-l="l10"]),.lb:not([data-l="l10"]),.ky:not([data-l="l10"])),
+.map:not([data-pin]):has([data-l="l11"]:hover) :is(.card:not([data-n~="l11"]),.ln:not([data-l="l11"]),.lb:not([data-l="l11"]),.ky:not([data-l="l11"])),
+.map:not([data-pin]):has([data-l="l12"]:hover) :is(.card:not([data-n~="l12"]),.ln:not([data-l="l12"]),.lb:not([data-l="l12"]),.ky:not([data-l="l12"])),
+.map:not([data-pin]):has([data-l="l13"]:hover) :is(.card:not([data-n~="l13"]),.ln:not([data-l="l13"]),.lb:not([data-l="l13"]),.ky:not([data-l="l13"])),
+.map:not([data-pin]):has([data-l="l14"]:hover) :is(.card:not([data-n~="l14"]),.ln:not([data-l="l14"]),.lb:not([data-l="l14"]),.ky:not([data-l="l14"])),
+.map:not([data-pin]):has([data-l="l15"]:hover) :is(.card:not([data-n~="l15"]),.ln:not([data-l="l15"]),.lb:not([data-l="l15"]),.ky:not([data-l="l15"])),
+.map:not([data-pin]):has([data-l="l16"]:hover) :is(.card:not([data-n~="l16"]),.ln:not([data-l="l16"]),.lb:not([data-l="l16"]),.ky:not([data-l="l16"])),
+.map:not([data-pin]):has([data-l="l17"]:hover) :is(.card:not([data-n~="l17"]),.ln:not([data-l="l17"]),.lb:not([data-l="l17"]),.ky:not([data-l="l17"])),
+.map:not([data-pin]):has([data-l="l18"]:hover) :is(.card:not([data-n~="l18"]),.ln:not([data-l="l18"]),.lb:not([data-l="l18"]),.ky:not([data-l="l18"])),
+.map:not([data-pin]):has([data-l="l19"]:hover) :is(.card:not([data-n~="l19"]),.ln:not([data-l="l19"]),.lb:not([data-l="l19"]),.ky:not([data-l="l19"])),
+.map:not([data-pin]):has([data-l="l20"]:hover) :is(.card:not([data-n~="l20"]),.ln:not([data-l="l20"]),.lb:not([data-l="l20"]),.ky:not([data-l="l20"])),
+.map:not([data-pin]):has([data-l="l21"]:hover) :is(.card:not([data-n~="l21"]),.ln:not([data-l="l21"]),.lb:not([data-l="l21"]),.ky:not([data-l="l21"])),
+.map:not([data-pin]):has([data-l="p1"]:hover) :is(.card:not([data-n~="p1"]),.ln:not([data-l="p1"]),.lb:not([data-l="p1"]),.ky:not([data-l="p1"]),.ph:not([data-l="p1"])),
+.map:not([data-pin]):has([data-l="p2"]:hover) :is(.card:not([data-n~="p2"]),.ln:not([data-l="p2"]),.lb:not([data-l="p2"]),.ky:not([data-l="p2"]),.ph:not([data-l="p2"])),
+.map:not([data-pin]):has([data-l="p3"]:hover) :is(.card:not([data-n~="p3"]),.ln:not([data-l="p3"]),.lb:not([data-l="p3"]),.ky:not([data-l="p3"]),.ph:not([data-l="p3"])),
+.map:not([data-pin]):has([data-l="p4"]:hover) :is(.card:not([data-n~="p4"]),.ln:not([data-l="p4"]),.lb:not([data-l="p4"]),.ky:not([data-l="p4"]),.ph:not([data-l="p4"])),
+.map:not([data-pin]):has([data-l="p5"]:hover) :is(.card:not([data-n~="p5"]),.ln:not([data-l="p5"]),.lb:not([data-l="p5"]),.ky:not([data-l="p5"]),.ph:not([data-l="p5"])),
+.map:not([data-pin]):has([data-l="p6"]:hover) :is(.card:not([data-n~="p6"]),.ln:not([data-l="p6"]),.lb:not([data-l="p6"]),.ky:not([data-l="p6"]),.ph:not([data-l="p6"])){opacity:.1}
+.map:not([data-pin]):has([data-l="main"]:hover) .card:not(.main){opacity:.1}
+.map:not([data-pin]):has([data-l="main"]:hover) :is(.ln,.lb,.ky):not([data-l="l1"]){opacity:.3}
+}
 }
 </style>
 </head>
@@ -444,6 +457,7 @@ dialog{padding:0}
 </div>
 </main>
 <div class="tools">
+<div id="strip" role="group" aria-label="Storylines"></div>
 <div class="options" id="options">
 <nav aria-label="Charts"><a href="index.html" aria-current=page>MCU</a><a href="star-wars.html">Star Wars</a></nav>
 <button type="button" id="main" aria-pressed="false">Main story</button>
@@ -459,6 +473,7 @@ dialog{padding:0}
 <button type="button" data-z="fit">Fit</button>
 </div>
 </div>
+<div id="choose" role="group" aria-label="Storylines here" hidden></div>
 <dialog id="info" aria-labelledby="i-title">
 <div class="sheet">
 <div class="big"></div>
@@ -521,17 +536,72 @@ for (const id of ["c-imdb", "c-mc"]) {
 
 // ---- Highlighting: click a line, a name in the key, a group or Main story to keep it lit.
 const pin = id => id && map.dataset.pin !== id ? map.dataset.pin = id : delete map.dataset.pin;
+let touch = false, finger = { x: 0, y: 0 };
+addEventListener("touchstart", e => { finger = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { capture: true, passive: true });
+addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (!e.target.closest("#choose")) $("choose").hidden = true; }, true);
 map.addEventListener("click", e => {
-  const card = e.target.closest(".card");
-  card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
+  const card = e.target.closest(".card"), label = e.target.closest(".ky,.lb,.ph,.lg");
+  if (!touch) return card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
+  const { x, y } = finger;                                  // phones move a tap onto the closest button, so use the real spot
+  const on = box => { const r = box.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  if (card && [...card.children].some(on)) return openInfo(card.dataset.id);
+  if (label && on(label)) return pin(label.dataset.l);
+  const near = linesNear(x, y);
+  if (!near.length && card) return openInfo(card.dataset.id);
+  near.length > 1 ? choose(near, x, y) : pin(near[0]?.id);
 });
+
+// A finger is wider than a line, so a tap picks any line nearby. If there are several, it asks which one.
+let paths;
+function linesNear(x, y, reach = 20) {
+  paths ??= [...map.querySelectorAll(".hit")].map(p => {
+    const points = [], end = p.getTotalLength();
+    for (let d = 0; d < end; d += 14) { const q = p.getPointAtLength(d); points.push(q.x, q.y); }
+    return { line: lines.find(l => l.id === p.parentElement.dataset.l), points };
+  });
+  const r = view.getBoundingClientRect(), cx = (view.scrollLeft + x - r.left) / zoom, cy = (view.scrollTop + y - r.top) / zoom;
+  return paths.map(({ line, points }) => {
+    let best = Infinity;
+    for (let i = 0; i < points.length; i += 2) best = Math.min(best, Math.hypot(points[i] - cx, points[i + 1] - cy));
+    return { line, far: best * zoom };
+  }).filter(p => p.far <= reach).sort((a, b) => a.far - b.far).map(p => p.line);
+}
+function lineButton(l, onclick) {
+  const b = el("button", { type: "button", onclick }, el("i", { className: l.double ? "dbl" : "" }), l.name);
+  b.style.setProperty("--c", l.color); b.dataset.line = l.id;
+  return b;
+}
+function choose(near, x, y) {
+  const box = $("choose");
+  box.replaceChildren(...near.slice(0, 8).map(l => lineButton(l, () => { box.hidden = true; map.dataset.pin = l.id; })));
+  box.hidden = false;
+  box.style.left = Math.max(8, Math.min(x - box.offsetWidth / 2, innerWidth - box.offsetWidth - 8)) + "px";
+  box.style.top = (y - box.offsetHeight - 16 > 8 ? y - box.offsetHeight - 16 : Math.min(y + 20, innerHeight - box.offsetHeight - 8)) + "px";
+}
+
+// Phones also get every storyline as a row of buttons above Options.
+$("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if (map.dataset.pin) reveal(l); })));
+function reveal(line) {                                     // scroll to the closest title if none is on screen
+  const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
+  const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
+  if (spots.some(s => s.left >= v.left && s.right <= v.right)) return;
+  const s = spots.sort((a, b) => Math.abs(a.left - mid) - Math.abs(b.left - mid))[0];
+  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: calm.matches ? "auto" : "smooth" });
+}
 map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && !info.open) pin(null); });
 $("main").onclick = () => pin("main");
-new MutationObserver(() => $("main").setAttribute("aria-pressed", map.dataset.pin === "main")).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
+new MutationObserver(() => {
+  $("main").setAttribute("aria-pressed", map.dataset.pin === "main");
+  for (const b of $("strip").children) {
+    const on = b.dataset.line === map.dataset.pin;
+    b.setAttribute("aria-pressed", on);
+    if (on) $("strip").scrollTo({ left: b.offsetLeft - ($("strip").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  }
+}).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
 // ---- Zoom: pinch, the slider, the buttons, or Ctrl + scroll. Phones start fitted to the height and scroll sideways.
 const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("slider");

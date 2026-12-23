@@ -62,7 +62,7 @@ LINES = {k: (n, c, t.split()) for k, (n, c, t) in {
 'SK': ('Skywalker saga', '#FFFFFF', 'i ii iii iv v vi vii viii ix'),
 'AN': ('Anakin and Darth Vader', '#F0453E', 'i ii cwf tcw iii maul obi reb ro iv v vi aho'),
 'CW': ('The Clone Wars (the war)', '#5CD0F5', 'ii cwf tcw iii'),
-'CL': ('Clone Wars show legacy', '#A9B4C2', 'cwf tcw tales bb maul reb man aho mag'),
+'CL': ('Clone Wars show legacy', '#A9B4C2', 'cwf tcw tales bb maul reb man bbf aho mag'),
 'AH': ('Ahsoka Tano', '#FFD27F', 'cwf tcw tales reb man bbf aho'),
 'MA': ('Darth Maul', '#FF7F32', 'i tcw maul solo reb'),
 'SI': ('The Sith', '#E052E8', 'aco i ii tcw iii tales maul reb iv v vi ix'),

@@ -216,12 +216,11 @@ else: txt(kx+32, ky+kh-33, P['note'], 21, 500, SUB)
 add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')
 
 # ---------- highlight rules ----------
-sel = []; keep = []
-for k in [lid[l] for l in L] + [f'p{q+1}' for q in range(len(m.GROUPS))]:
-    for o in (f'.map:not([data-pin]):has([data-l="{k}"]:hover)', f'.map[data-pin="{k}"]'):
-        sel.append(f'{o} :is(.card:not([data-n~="{k}"]),.ln:not([data-l="{k}"]),.lb:not([data-l="{k}"]),.ky:not([data-l="{k}"])' + (f',.ph:not([data-l="{k}"])' if k[0] == 'p' else '') + ')')
-on = ('.map:not([data-pin]):has([data-l="main"]:hover)', '.map[data-pin="main"]')
-hl = ',\n'.join(sel) + '{opacity:.1}\n' + ','.join(o+' .card:not(.main)' for o in on) + '{opacity:.1}\n' + ','.join(o+f' :is(.ln,.lb,.ky):not([data-l="{lid[lead]}"])' for o in on) + '{opacity:.3}\n'
+def rules(state):      # state(k) is the selector for "k is lit"
+    dim = ',\n'.join(f'{state(k)} :is(.card:not([data-n~="{k}"]),.ln:not([data-l="{k}"]),.lb:not([data-l="{k}"]),.ky:not([data-l="{k}"])' + (f',.ph:not([data-l="{k}"])' if k[0] == 'p' else '') + ')'
+        for k in [lid[l] for l in L] + [f'p{q+1}' for q in range(len(m.GROUPS))])
+    return f'{dim}{{opacity:.1}}\n{state("main")} .card:not(.main){{opacity:.1}}\n{state("main")} :is(.ln,.lb,.ky):not([data-l="{lid[lead]}"]){{opacity:.3}}\n'
+hl = rules(lambda k: f'.map[data-pin="{k}"]') + '@media (hover:hover){\n' + rules(lambda k: f'.map:not([data-pin]):has([data-l="{k}"]:hover)') + '}\n'
 fonts = ''.join("@font-face{font-family:'Barlow Condensed';font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (w, base64.b64encode(open(f'fonts/barlow-condensed-latin-{w}-normal.woff2', 'rb').read()).decode()) for w in (500, 600, 700, 800))
 
 # ---------- page ----------

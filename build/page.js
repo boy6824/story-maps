@@ -41,17 +41,72 @@ for (const id of ["c-imdb", "c-mc"]) {
 
 // ---- Highlighting: click a line, a name in the key, a group or Main story to keep it lit.
 const pin = id => id && map.dataset.pin !== id ? map.dataset.pin = id : delete map.dataset.pin;
+let touch = false, finger = { x: 0, y: 0 };
+addEventListener("touchstart", e => { finger = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { capture: true, passive: true });
+addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (!e.target.closest("#choose")) $("choose").hidden = true; }, true);
 map.addEventListener("click", e => {
-  const card = e.target.closest(".card");
-  card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
+  const card = e.target.closest(".card"), label = e.target.closest(".ky,.lb,.ph,.lg");
+  if (!touch) return card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
+  const { x, y } = finger;                                  // phones move a tap onto the closest button, so use the real spot
+  const on = box => { const r = box.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  if (card && [...card.children].some(on)) return openInfo(card.dataset.id);
+  if (label && on(label)) return pin(label.dataset.l);
+  const near = linesNear(x, y);
+  if (!near.length && card) return openInfo(card.dataset.id);
+  near.length > 1 ? choose(near, x, y) : pin(near[0]?.id);
 });
+
+// A finger is wider than a line, so a tap picks any line nearby. If there are several, it asks which one.
+let paths;
+function linesNear(x, y, reach = 20) {
+  paths ??= [...map.querySelectorAll(".hit")].map(p => {
+    const points = [], end = p.getTotalLength();
+    for (let d = 0; d < end; d += 14) { const q = p.getPointAtLength(d); points.push(q.x, q.y); }
+    return { line: lines.find(l => l.id === p.parentElement.dataset.l), points };
+  });
+  const r = view.getBoundingClientRect(), cx = (view.scrollLeft + x - r.left) / zoom, cy = (view.scrollTop + y - r.top) / zoom;
+  return paths.map(({ line, points }) => {
+    let best = Infinity;
+    for (let i = 0; i < points.length; i += 2) best = Math.min(best, Math.hypot(points[i] - cx, points[i + 1] - cy));
+    return { line, far: best * zoom };
+  }).filter(p => p.far <= reach).sort((a, b) => a.far - b.far).map(p => p.line);
+}
+function lineButton(l, onclick) {
+  const b = el("button", { type: "button", onclick }, el("i", { className: l.double ? "dbl" : "" }), l.name);
+  b.style.setProperty("--c", l.color); b.dataset.line = l.id;
+  return b;
+}
+function choose(near, x, y) {
+  const box = $("choose");
+  box.replaceChildren(...near.slice(0, 8).map(l => lineButton(l, () => { box.hidden = true; map.dataset.pin = l.id; })));
+  box.hidden = false;
+  box.style.left = Math.max(8, Math.min(x - box.offsetWidth / 2, innerWidth - box.offsetWidth - 8)) + "px";
+  box.style.top = (y - box.offsetHeight - 16 > 8 ? y - box.offsetHeight - 16 : Math.min(y + 20, innerHeight - box.offsetHeight - 8)) + "px";
+}
+
+// Phones also get every storyline as a row of buttons above Options.
+$("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if (map.dataset.pin) reveal(l); })));
+function reveal(line) {                                     // scroll to the closest title if none is on screen
+  const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
+  const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
+  if (spots.some(s => s.left >= v.left && s.right <= v.right)) return;
+  const s = spots.sort((a, b) => Math.abs(a.left - mid) - Math.abs(b.left - mid))[0];
+  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: calm.matches ? "auto" : "smooth" });
+}
 map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
 addEventListener("keydown", e => { if (e.key === "Escape" && !info.open) pin(null); });
 $("main").onclick = () => pin("main");
-new MutationObserver(() => $("main").setAttribute("aria-pressed", map.dataset.pin === "main")).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
+new MutationObserver(() => {
+  $("main").setAttribute("aria-pressed", map.dataset.pin === "main");
+  for (const b of $("strip").children) {
+    const on = b.dataset.line === map.dataset.pin;
+    b.setAttribute("aria-pressed", on);
+    if (on) $("strip").scrollTo({ left: b.offsetLeft - ($("strip").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
+  }
+}).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
 // ---- Zoom: pinch, the slider, the buttons, or Ctrl + scroll. Phones start fitted to the height and scroll sideways.
 const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("slider");
