@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 name = sys.argv[1]; m = importlib.import_module(name)
 L = list(m.LINES); COL = [c for _, c in m.COLUMNS]; col = {n: i for i, c in enumerate(COL) for n in c}
 nodes = {l: m.LINES[l][2] for l in L}
-assert sorted(col) == sorted(m.TITLES), set(m.TITLES) ^ set(col)
+titles = getattr(m, 'MAJOR', m.TITLES)      # stand-alone arcs aren't part of the line layout
+assert sorted(col) == sorted(titles), set(titles) ^ set(col)
 for l in L:
     x = [col[n] for n in nodes[l]]
     assert x == sorted(set(x)), f'{l}: titles must go left to right, one per column'

@@ -4,6 +4,7 @@ Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film an
 
 - `index.html`: the MCU. 54 films and series in release order, 21 storylines.
 - `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with a row each for series, saga films and spin-offs. 11 storylines.
+- `star-wars-arcs.html`: the animated series by story arc. Every episode of *The Clone Wars*, *The Bad Batch* and *Rebels*, with 11 storylines that run on into other films and series. Stories that stand alone are in the rows at the bottom.
 
 ## Use it
 
@@ -12,6 +13,7 @@ Download the files and open `index.html` in a browser. Nothing needs installing.
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
 - **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
+- **Story arcs** on *The Clone Wars*, *The Bad Batch* and *Rebels* opens the arcs chart at that series. **Star Wars timeline** or Escape goes back to where you were.
 - On a phone, tap a storyline in the row of buttons, or tap near a line on the chart. If several lines are close together, it asks which one you mean.
 - On a phone, **Options** hides or shows the buttons below.
 - **Main story** lights up the titles you need for the central plot.
@@ -24,17 +26,18 @@ On a Windows PC, run `Start website.bat` and open the address it shows on a phon
 
 ## Print versions
 
-`print/` has both charts with the simple artwork, as PNG and PDF.
+`print/` has all three charts with the simple artwork, as PNG and PDF.
 
 ## Change it
 
-The titles, dates, ratings, descriptions and storylines are in `build/mcu.py` and `build/starwars.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the two HTML files directly, because they are built from these.
+The titles, dates, ratings, descriptions and storylines are in `build/mcu.py` and `build/starwars.py`. The story arcs and episode lists are in `build/arcs.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
 
 ```
 cd build
 pip install numpy scipy
 python3 build.py mcu
 python3 build.py starwars
+python3 build.py arcs
 ```
 
 If you add or move titles or storylines, find a new layout before you build (about two minutes per chart):
@@ -54,6 +57,8 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 - Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
 - Loki seasons share the series rating on IMDb.
 - The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
+
+- Story arcs: *The Clone Wars* follows the official StarWars.com chronological order. The arc groupings are this project's own. Arc cards use original artwork, not episode images.
 
 ## Credits
 

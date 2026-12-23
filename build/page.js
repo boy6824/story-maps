@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const { page, titles, lines, story, release } = JSON.parse($("data").textContent);
+const { page, titles, lines, story, release, groups } = JSON.parse($("data").textContent);
 const IMAGE = "https://image.tmdb.org/t/p/";
 const map = document.querySelector(".map"), view = document.querySelector(".view");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,7 +32,7 @@ $("style").onclick = () => { simple = !simple; remember("posters", simple ? "sim
 setStyle();
 
 // ---- Rating colors: one switch for IMDb, one for Metacritic.
-for (const id of ["c-imdb", "c-mc"]) {
+for (const id of ["c-imdb", "c-mc"].filter($)) {
   let on = remember(id) !== "off";
   const set = () => { document.body.classList.toggle("plain-" + id, !on); $(id).setAttribute("aria-pressed", on); };
   $(id).onclick = () => { on = !on; remember(id, on ? "on" : "off"); set(); };
@@ -45,6 +45,7 @@ let touch = false, finger = { x: 0, y: 0 };
 addEventListener("touchstart", e => { finger = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { capture: true, passive: true });
 addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (!e.target.closest("#choose")) $("choose").hidden = true; }, true);
 map.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
   const card = e.target.closest(".card"), label = e.target.closest(".ky,.lb,.ph,.lg");
   if (!touch) return card ? openInfo(card.dataset.id) : pin(e.target.closest("[data-l]")?.dataset.l);
   const { x, y } = finger;                                  // phones move a tap onto the closest button, so use the real spot
@@ -97,7 +98,9 @@ map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
-addEventListener("keydown", e => { if (e.key === "Escape" && !info.open) pin(null); });
+addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
+  if (map.dataset.pin) pin(null); else $("back")?.click();
+});
 $("main").onclick = () => pin("main");
 new MutationObserver(() => {
   $("main").setAttribute("aria-pressed", map.dataset.pin === "main");
@@ -185,6 +188,24 @@ setOptions();
 document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
 fit();
 view.scrollTo(0, 0);
+// Moving between charts: come back to the same spot, or start at the title or series named in the address (#reb).
+const PLACE = "place:" + location.pathname.split("/").pop();
+const spotOf = id => { const c = $("c-" + id); return [c.offsetLeft + c.offsetWidth / 2, c.offsetTop + c.offsetHeight / 2]; };
+function goTo(cx, cy, z) { zoomBy(clamp(z) / zoom); view.scrollTo(cx * zoom - view.clientWidth / 2, cy * zoom - view.clientHeight / 2); }
+{
+  const key = location.hash.slice(1); let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(PLACE)); } catch {}
+  if (groups[key]) {
+    const phone = view.clientWidth < 800, g = map.querySelector(`.ph[data-l="${groups[key]}"]`), z = phone ? .4 : Math.max(.42, view.clientHeight / H);
+    goTo(g.offsetLeft + view.clientWidth / 2 / z - 20, phone ? 700 : 170 + view.clientHeight / 2 / z, z);
+  } else if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
+  else if (saved && !saved.fitted) { goTo(saved.cx, saved.cy, saved.zoom); }
+  if (!key && saved?.pin) map.dataset.pin = saved.pin;
+  if (key) history.replaceState(null, "", location.pathname + location.search);
+}
+addEventListener("pagehide", () => {
+  try { sessionStorage.setItem(PLACE, JSON.stringify({ fitted, zoom, pin: map.dataset.pin, cx: (view.scrollLeft + view.clientWidth / 2) / zoom, cy: (view.scrollTop + view.clientHeight / 2) / zoom })); } catch {}
+});
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
   if (fitted) fit(); else showZoom(zoom);
@@ -200,16 +221,27 @@ function fill(id) {
   current = id;
   big.className = "big" + (t.kind === "Series" ? " tv" : "");
   big.replaceChildren(...picture(id, "w780"));
-  $("i-num").textContent = `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
+  $("i-num").textContent = t.place ?? `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
   $("i-title").textContent = t.t;
-  const rate = el("b", { textContent: "IMDb ★ " + t.rate, title: "IMDb user rating" });
-  const critics = el("span", { className: "critics", title: "Metacritic critic score out of 100" }, "Metacritic ", el("strong", { textContent: t.critics ?? "no score" }));
-  if (t.mc) [critics.style.background, critics.style.color] = t.mc;
-  [rate.style.background, rate.style.color] = t.band;
-  $("i-meta").replaceChildren(rate, critics, ...[t.kind, t.date, t.group].map(s => el("span", { textContent: s })));
+  if (t.rate) {
+    const rate = el("b", { textContent: "IMDb ★ " + t.rate, title: "IMDb user rating" });
+    const critics = el("span", { className: "critics", title: "Metacritic critic score out of 100" }, "Metacritic ", el("strong", { textContent: t.critics ?? "no score" }));
+    if (t.mc) [critics.style.background, critics.style.color] = t.mc;
+    [rate.style.background, rate.style.color] = t.band;
+    $("i-meta").replaceChildren(rate, critics, ...[t.kind, t.date, t.group].map(s => el("span", { textContent: s })));
+  } else {
+    const show = el("b", { textContent: t.show ?? t.kind });
+    [show.style.background, show.style.color] = [t.color ?? "#465566", "#fff"];
+    $("i-meta").replaceChildren(show, el("span", { textContent: t.date }));
+  }
   $("i-about").textContent = t.about;
+  $("i-link").hidden = !t.link;
+  if (t.link) { $("i-link").href = t.link.href; $("i-link").textContent = t.link.text + " \u2192"; }
+  $("i-eps").hidden = !t.eps;
+  if (t.eps) $("i-eps").replaceChildren(el("h3", { textContent: t.eps.length > 1 ? `${t.eps.length} episodes` : "1 episode" }),
+    el("ul", {}, ...t.eps.map(([s, e, name]) => el("li", {}, el("span", { textContent: `S${s} E${e}` }), name))));
   const here = lines.filter(l => l.titles.includes(id));
-  $("i-lines-h").textContent = here.length ? "Storylines in this one" : "This one stands on its own";
+  $("i-lines-h").textContent = here.length ? "Storylines in this one" : t.eps ? "Not part of a longer storyline" : "This one stands on its own";
   $("i-lines").replaceChildren(...here.map(l => {
     const swatch = el("i", { className: l.double ? "dbl" : "" }), ids = inOrder(l);
     const b = el("button", { type: "button", onclick: () => { openLine = openLine === l ? null : l; showLine(true); } },
@@ -234,7 +266,7 @@ function showLine(scroll) {
   $("i-list").replaceChildren(...inOrder(l).map((id, i) => {
     const pic = el("span", { className: "pic" }, ...picture(id, "w342"), el("em", { textContent: i + 1 }));
     const b = el("button", { type: "button", onclick: () => { if (id !== current) { swap(id); } } },
-      pic, titles[id].t, el("small", { textContent: titles[id].date }));
+      pic, titles[id].t, el("small", { textContent: [titles[id].show, titles[id].date].filter(Boolean).join(" ") }));
     if (id === current) b.setAttribute("aria-current", "true");
     return el("li", {}, b);
   }));
