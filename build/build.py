@@ -18,7 +18,7 @@ col = {n: i for i, c in enumerate(COL) for n in c}
 lid = {l: f'l{i+1}' for i, l in enumerate(L)}
 TIERS = getattr(m, 'TIERS', None); TY = {n: y for _, t, y in TIERS or () for n in t}
 X0, X1 = (150, 58) if TIERS else (58, 58); pitch = (WID - X0 - X1 - W) / (len(COL) - 1); XL = [round(X0 + i*pitch) for i in range(len(COL))]
-band = lambda v: ('#137A3A', '#ffffff') if v >= 7.5 else ('#9BE38B', '#0E1A10') if v >= 6.9 else ('#FFD84A', '#1D1600') if v >= 6.3 else ('#C92A2A', '#ffffff')
+band = lambda v: ('#137A3A', '#ffffff') if v >= 7.5 else ('#9BE38B', '#0E1A10') if v >= 6.9 else ('#FFD84A', '#1D1600') if v >= 6.2 else ('#C92A2A', '#ffffff')
 
 def released(n):
     d = T[n]['released']
@@ -195,7 +195,7 @@ for i, (a, b, cls) in enumerate((('Film', 'No border. Dates are in the pop-ups',
     add(f'<div {attrs} style="left:{round(lx+i*q)}px;top:{round(yy+10)}px;width:{round(q-22)}px"><i class="sw{cls}"></i><span><b>{a}</b><br>{b}</span></div>')
 if WIDE: rx, ry = lx+3*q+40, ky+34
 txt(rx, ry+8, 'IMDb rating', 27, 700)
-for i, (v, lab) in enumerate(((8, '7.5 and up'), (7, '6.9 to 7.4'), (6.5, '6.3 to 6.8'), (5, '6.2 and under'))):
+for i, (v, lab) in enumerate(((8, '7.5 and up'), (7, '6.9 to 7.4'), (6.5, '6.2 to 6.8'), (5, '6.1 and under'))):
     box(rx+152+i*250, ry, 232, 44, f'border-radius:5px;background:{band(v)[0]};color:{band(v)[1]};font-size:25px;line-height:44px;font-weight:700;text-align:center', '★ '+lab, '')
 if WIDE: note = P['note'].split('. '); [txt(rx, ky+94+31*k, ('★ ' if k == 0 else '')+t.rstrip('.')+'.', 23, 500, SUB) for k, t in enumerate(note)]
 else: txt(kx+32, ky+kh-34, '★ '+P['note'], 21, 500, SUB)
