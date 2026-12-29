@@ -1,11 +1,14 @@
 """The Marvel Cinematic Universe chart. Edit this file, then run: python3 build.py mcu"""
 
+# Lines are dashed after the film named in 'maybe': where they go next isn't confirmed.
 PAGE = {'file': 'index.html',
+ 'width': 7600,
+ 'maybe': 'dd',
  'short': 'MCU',
  'title': 'MCU storyline map',
  'h1': 'The Marvel Cinematic Universe, story by story',
  'sub_x': 2060,
- 'sub': ['Every film and live-action Disney+ series, in release order from Iron Man to Avengers: Doomsday.',
+ 'sub': ['Every film and live-action Disney+ series, in release order from Iron Man to Avengers: Doomsday, plus what may come next.',
          'Follow a color to follow that storyline. Click a poster for its story and watch order.'],
  'lead': 'AV',
  'key_rows': 11,
@@ -441,7 +444,15 @@ TITLES = {'tfa': {'title': 'Captain America: The First Avenger',
         'art': ('fracture', '#3A7D5A', 1),
         'poster': '/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg',
         'about': 'Only a few universes are left, and they are crashing into each other. The Avengers, the New Avengers, the Fantastic Four and the X-Men '
-                 'have to work together to stop it, with help from Victor von Doom.'}}
+                 'have to work together to stop it, with help from Victor von Doom.'},
+ 'sw': {'title': 'Avengers: Secret Wars',
+        'kind': 'film',
+        'released': 'Dec 17, 2027',
+        'rating': None,
+        'art': ('shards', '#5A4A8A', 1),
+        'poster': '/f0YBuh4hyiAheXhh4JnJWoKi9g5.jpg',
+        'about': "The end of the Multiverse Saga, and it isn't out yet. The dashed lines are stories that Doomsday left open. They may carry on here, "
+                 "but most of the cast hasn't been confirmed."}}
 
 # Left to right on the chart: (heading, titles stacked in that column). This is release order.
 COLUMNS = [('2008', ['im', 'tih']),
@@ -458,8 +469,9 @@ COLUMNS = [('2008', ['im', 'tih']),
  ('2019', ['cm']),
  ('2019', ['eg']),
  ('2019', ['ffh']),
- ('2021', ['wv', 'faws', 'lo1']),
- ('2021', ['bw', 'sc', 'et']),
+ ('2021', ['wv', 'faws']),
+ ('2021', ['lo1', 'bw']),
+ ('2021', ['sc', 'et']),
  ('2021', ['hk', 'nwh']),
  ('2022', ['mk', 'mom', 'msm']),
  ('2022', ['lt', 'sh', 'wf']),
@@ -471,7 +483,8 @@ COLUMNS = [('2008', ['im', 'tih']),
  ('2025', ['ff']),
  ('2026', ['wm']),
  ('2026', ['bnd', 'vq']),
- ('2026', ['dd'])]
+ ('2026', ['dd']),
+ ('2027', ['sw'])]
 
 # The colored bar at the top: (name, note, color, titles).
 GROUPS = [('Phase One', 'Infinity Saga', '#6E4FBA', ['im', 'tih', 'im2', 'thor', 'tfa', 'av']),
@@ -479,7 +492,7 @@ GROUPS = [('Phase One', 'Infinity Saga', '#6E4FBA', ['im', 'tih', 'im2', 'thor',
  ('Phase Three', 'Infinity Saga', '#6E4FBA', ['cw', 'ds', 'g2', 'hc', 'rag', 'bp', 'iw', 'amw', 'cm', 'eg', 'ffh']),
  ('Phase Four', 'Multiverse Saga', '#0F6B66', ['wv', 'faws', 'lo1', 'bw', 'sc', 'et', 'hk', 'nwh', 'mk', 'mom', 'msm', 'lt', 'sh', 'wf']),
  ('Phase Five', 'Multiverse Saga', '#17807A', ['qm', 'g3', 'si', 'lo2', 'mv', 'ec', 'dw', 'ag', 'bnw', 'dd1', 'tb', 'ih']),
- ('Phase Six', 'Multiverse Saga', '#0F6B66', ['ff', 'wm', 'bnd', 'vq', 'dd'])]
+ ('Phase Six', 'Multiverse Saga', '#0F6B66', ['ff', 'wm', 'bnd', 'vq', 'dd', 'sw'])]
 
 GROUP_LABEL = {'tfa': 'Phase 1',
  'cm': 'Phase 3',
@@ -534,28 +547,29 @@ GROUP_LABEL = {'tfa': 'Phase 1',
  'wm': 'Phase 6',
  'bnd': 'Phase 6',
  'vq': 'Phase 6',
- 'dd': 'Phase 6'}
+ 'dd': 'Phase 6',
+ 'sw': 'Phase 6'}
 
 # Storylines: key: (name, color, titles from left to right).
-LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw', 'eg', 'bnw', 'tb', 'dd']),
- 'DM': ('Road to Doomsday', '#39FF14', ['eg', 'lo1', 'mom', 'lo2', 'dw', 'bnw', 'tb', 'ff', 'dd']),
- 'IM': ('Iron Man', '#F0453E', ['im', 'im2', 'av', 'im3', 'aou', 'cw', 'hc', 'iw', 'eg', 'ffh']),
- 'CA': ('Captain America', '#4C86FF', ['tfa', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'faws', 'bnw', 'dd']),
+LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw', 'eg', 'bnw', 'tb', 'dd', 'sw']),
+ 'DM': ('Road to Doomsday', '#39FF14', ['eg', 'wv', 'lo1', 'sc', 'mom', 'lo2', 'dw', 'bnw', 'tb', 'ff', 'dd', 'sw']),
+ 'IM': ('Iron Man', '#F0453E', ['im', 'im2', 'av', 'im3', 'aou', 'cw', 'hc', 'iw', 'eg', 'ffh', 'dd', 'sw']),
+ 'CA': ('Captain America', '#4C86FF', ['tfa', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'faws', 'bnw', 'dd', 'sw']),
  'TH': ('Thor', '#5CD0F5', ['thor', 'av', 'tdw', 'aou', 'rag', 'iw', 'eg', 'lt', 'dd']),
  'GG': ('Guardians of the Galaxy', '#BDA0FF', ['gotg', 'g2', 'iw', 'eg', 'lt', 'g3']),
- 'HU': ('Hulk and gamma', '#2C8C46', ['tih', 'av', 'aou', 'rag', 'iw', 'eg', 'sh', 'bnw', 'bnd', 'dd']),
+ 'HU': ('Hulk and gamma', '#2C8C46', ['tih', 'av', 'aou', 'rag', 'iw', 'eg', 'sh', 'bnw', 'bnd', 'sw']),
  'BW': ('Black Widow', '#A9B4C2', ['im2', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'bw']),
- 'NA': ('New Avengers', '#F2EBDD', ['faws', 'bw', 'hk', 'tb', 'dd']),
- 'WK': ('Wakanda', '#8F68F5', ['cw', 'bp', 'iw', 'eg', 'faws', 'wf', 'dd']),
- 'DS': ('Doctor Strange', '#E052E8', ['ds', 'iw', 'eg', 'nwh', 'mom', 'dd']),
- 'WV': ('Wanda and Vision', '#FF9CC6', ['aou', 'cw', 'iw', 'eg', 'wv', 'mom', 'ag', 'vq', 'dd']),
- 'SP': ('Spider-Man', '#FF7F32', ['cw', 'hc', 'iw', 'eg', 'ffh', 'nwh', 'bnd', 'dd']),
+ 'NA': ('New Avengers', '#F2EBDD', ['faws', 'bw', 'hk', 'tb', 'dd', 'sw']),
+ 'WK': ('Wakanda', '#8F68F5', ['cw', 'bp', 'iw', 'eg', 'faws', 'wf', 'dd', 'sw']),
+ 'DS': ('Doctor Strange', '#E052E8', ['ds', 'iw', 'eg', 'nwh', 'mom', 'sw']),
+ 'WV': ('Wanda and Vision', '#FF9CC6', ['aou', 'cw', 'iw', 'eg', 'wv', 'mom', 'ag', 'vq', 'sw']),
+ 'SP': ('Spider-Man', '#FF7F32', ['cw', 'hc', 'iw', 'eg', 'ffh', 'nwh', 'bnd', 'sw']),
  'ST': ('Daredevil and street level', '#C08048', ['hk', 'sh', 'ec', 'dd1', 'bnd']),
  'AM': ('Ant-Man and the quantum realm', '#C6DC3E', ['am', 'cw', 'amw', 'eg', 'qm', 'dd']),
- 'MV': ('Multiverse and the TVA', '#1FD3A8', ['eg', 'lo1', 'nwh', 'mom', 'qm', 'lo2', 'dw', 'ff', 'dd']),
- 'CM': ('Captain Marvel', '#E8A90C', ['cm', 'eg', 'msm', 'mv', 'dd']),
- 'SK': ('Skrulls and Nick Fury', '#8AA04A', ['cm', 'ffh', 'si', 'mv']),
- 'TR': ('Shang-Chi and the Ten Rings', '#7C97BC', ['im', 'im3', 'sc', 'dd']),
+ 'MV': ('Multiverse and the TVA', '#1FD3A8', ['eg', 'lo1', 'nwh', 'mom', 'qm', 'lo2', 'dw', 'ff', 'dd', 'sw']),
+ 'CM': ('Captain Marvel', '#E8A90C', ['cm', 'eg', 'msm', 'mv', 'sw']),
+ 'SK': ('Skrulls and Nick Fury', '#8AA04A', ['cm', 'ffh', 'si', 'mv', 'sw']),
+ 'TR': ('Shang-Chi and the Ten Rings', '#7C97BC', ['im', 'im3', 'sc', 'dd', 'sw']),
  'TS': ('Trevor Slattery', '#DDB48E', ['im3', 'sc', 'wm']),
  'CE': ('Celestials', '#D98E7A', ['et', 'bnw']),
  'IH': ('Ironheart', '#FF8088', ['wf', 'ih'])}
@@ -599,7 +613,8 @@ MAIN = ['im',
  'tb',
  'ff',
  'bnd',
- 'dd']
+ 'dd',
+ 'sw']
 
 # Smaller caption text for long titles.
 SIZES = {'mom': 16.9}
@@ -656,6 +671,7 @@ METACRITIC = {'im': 79,
  'ff': 65,
  'bnd': 66,
  'dd': 38,
+ 'sw': None,
  'wv': 77,
  'faws': 74,
  'lo1': 74,

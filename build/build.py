@@ -152,10 +152,12 @@ for i in range(len(COL)-1):
         grp = sorted([v for v in mv if (v[2]-v[1])*sg > 0], key=lambda v: -v[1]*sg); n = len(grp)
         st = min(15, 50/(n-1)) if TIERS and n > 1 else min(12, 40/(n-1)) if n > 1 else 0
         for q, v in enumerate(grp): OFF[i, v[0]] = (q-(n-1)/2)*st
+MAYBE = col[P['maybe']] if P.get('maybe') else None
 def path(l):
-    ns = nodes[l]; a, b = col[ns[0]], col[ns[-1]]; at = {col[n] for n in ns}; pad = {col[n]: (W-dims(n)[0])//2 for n in ns}; heads = []; d = f'M {XL[a]+W-pad[a]} {LY[a][l]:.1f}'
+    ns = nodes[l]; a, b = col[ns[0]], col[ns[-1]]; at = {col[n] for n in ns}; pad = {col[n]: (W-dims(n)[0])//2 for n in ns}; heads = []; d = f'M {XL[a]+W-pad[a]} {LY[a][l]:.1f}'; sure = None
     for i in range(a, b):
         y1, y2, x1, x2 = LY[i][l], LY[i+1][l], XL[i]+W, XL[i+1]; stops = i+1 in at; stop = x2-(24 if stops else 0); far = stop+pad.get(i+1, 0)
+        if MAYBE is not None and sure is None and i == (MAYBE if MAYBE in at else MAYBE-1): sure, d = ('' if i == a else d), f'M {x1} {y1:.1f}'      # dashed from here
         if i in at and pad[i]: d += f' L {x1} {y1:.1f}'
         if TIERS and abs(y1-y2) > 70:      # long moves between rows: straight up or down with round corners
             v = (x1+stop)/2+OFF.get((i, l), 0); r = min(18, v-x1-1, stop-v); s = 1 if y2 > y1 else -1
@@ -168,12 +170,13 @@ def path(l):
             heads.append((x2+pad[i+1]-10, y2))
             if i+1 < b: d += f' M {x2+W-pad[i+1]} {y2:.1f}'
         else: d += f' L {x2+W} {y2:.1f}'
-    return d, ' '.join(f'M {x-15:.0f} {y-9:.1f} L {x:.0f} {y:.1f} L {x-15:.0f} {y+9:.1f} Z' for x, y in heads)
+    return *((d, '') if sure is None else (sure, d)), ' '.join(f'M {x-15:.0f} {y-9:.1f} L {x:.0f} {y:.1f} L {x-15:.0f} {y+9:.1f} Z' for x, y in heads)
 add(f'<svg class="lines" width="{WID}" height="{HEI}" viewBox="0 0 {WID} {HEI}">')
 for l in L:
-    d, heads = path(l); nm, c, ids = LINES[l]
-    core = f'<path d="{d}" stroke="{BG}" stroke-width="3"/>' if l == lead and not ARCMAP else ''
-    add(f'<g class="ln" data-l="{lid[l]}" role="img" aria-label="{esc(nm)}: {esc(" to ".join(T[n]["title"] for n in ids))}"><path d="{d}" stroke="{c}" stroke-width="{(14 if ARCMAP else 10) if l==lead else 7}"/>{core}<path d="{heads}" style="fill:{c}"/><path class="hit" d="{d}"/></g>')
+    d, may, heads = path(l); nm, c, ids = LINES[l]
+    core = f'<path d="{d} {may}" stroke="{BG}" stroke-width="3"/>' if l == lead and not ARCMAP else ''
+    dash = f'<path d="{may}" stroke="{c}" stroke-width="{10 if l==lead else 7}" stroke-dasharray="16 11"/>' if may else ''
+    add(f'<g class="ln" data-l="{lid[l]}" role="img" aria-label="{esc(nm)}: {esc(" to ".join(T[n]["title"] for n in ids))}"><path d="{d}" stroke="{c}" stroke-width="{(14 if ARCMAP else 10) if l==lead else 7}"/>{dash}{core}<path d="{heads}" style="fill:{c}"/><path class="hit" d="{d} {may}"/></g>')
 add('</svg>')
 # line labels
 for l in L:
@@ -193,6 +196,7 @@ STAR = '<svg class="star" viewBox="0 0 24 24" role="img" aria-label="IMDb rating
 NOWRAP = ('Spider-Man:', 'Ant-Man', 'She-Hulk:', 'Season 1', 'Season 2', 'Vol. 2', 'Vol. 3')
 def critic(n):
     v = m.METACRITIC[n]
+    if T[n]['rating'] is None: return T[n]['released']
     if v is None: return 'No Metacritic score'
     v = re.sub(r'Season (\d): (\d+)', r'S\1 \2', str(v)).replace(', ', ' Â· ')
     return 'Metacritic <b>' + re.sub(r'(Jedi|Empire|Underworld): ', '', v) + '</b>'
@@ -225,7 +229,8 @@ for n, t in () if ARCMAP else T.items():
     fs = 18.5 if longest <= 24 else max(15.5, 18.5*24.4/longest)
     fs = m.SIZES.get(n, fs)
     keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else [])
-    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg></span><span class="cap" style="background:{band(t['rating'])[0]};color:{band(t['rating'])[1]};font-size:{fs:.1f}px"><span>{s} <span class="nw">{STAR} {t['rating']:.1f}</span></span></span><span class="mc"{mc_style(n)}>{critic(n)}</span></button>'''
+    bc, fc = band(t['rating']) if t['rating'] else ('#465566', '#ffffff'); star = f'<span class="nw">{STAR} {t["rating"]:.1f}</span>' if t['rating'] else ''; soon = '' if t['rating'] else '<b class="maybe">Maybe?</b>'
+    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg>{soon}</span><span class="cap" style="background:{bc};color:{fc};font-size:{fs:.1f}px"><span>{s} {star}</span></span><span class="mc"{mc_style(n)}>{critic(n)}</span></button>'''
 for c in COL:
     for n in c: add(cards[n])
 if name == 'starwars':      # a hint on the three posters that open their own timeline
@@ -256,6 +261,7 @@ for r, (head, fn, items) in enumerate(() if ARCMAP else (('IMDb', band, ((8, 'â˜
         box(rx+152+i*250, ry+r*rg, 232, 40, f'border-radius:5px;background:{fn(v)[0]};color:{fn(v)[1]};font-size:24px;line-height:40px;font-weight:700;text-align:center', lab, f'class="{head.lower()}"')
 if WIDE: [txt(rx, ky+(30 if ARCMAP else 134)+31*k, t, 23, 500, SUB) for k, t in enumerate(P['note'])]
 else: txt(kx+32, ky+kh-33, P['note'], 21, 500, SUB)
+if MAYBE is not None: add(f'<div class="dashkey" style="left:{kx+kw+24}px;top:{HEI-100}px"><svg aria-hidden="true" width="92" height="20" viewBox="0 0 92 20"><path d="M0 10H92" stroke="#F3F5F7" stroke-width="7" stroke-dasharray="16 11"/></svg>Dashed: may continue in Secret Wars, not confirmed</div>')
 add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">{'Episode images from <a href="https://www.tvmaze.com">TVmaze</a>. ' if ARCMAP else ''}Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')
 
 # ---------- highlight rules ----------
@@ -275,6 +281,7 @@ def info(n, t):
         nm, c = m.SHOWS[t['show']]; x = t['show'] == 'ext'; k = m.starwars.TITLES[t['main']] if x else None
         d = dict(t=t['title'], about=t['about'], poster=t['poster'], kind={'film': 'Film', 'series': 'Series'}[k['kind']] if x else 'Arc', date=k['released'] if x else episodes(n))
         return d | (dict(link=dict(href='star-wars.html#'+t['main'], text='See it on the Star Wars timeline'), **({'open': SHOWPAGE[t['main']]} if t['main'] in SHOWPAGE else {})) if x else dict(still=True, show=nm, color=c, place=('Stands alone' if n in m.MINOR else 'Carries on' if n in MAIN or sum(n in nodes[l] for l in L) else ''), eps=[[s, e, m.EPISODES[t['show']][s, e].replace('Part ', 'Part\u00a0')] for s, e in t['eps']]))
+    if t['rating'] is None: return dict(t=t['title'], kind='Film', date=t['released'], place='Not out yet', about=t['about'], poster=t['poster'])
     d = dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], mc=mc_color(m.METACRITIC[n]), about=t['about'], poster=t['poster'])
     return d | (dict(link=dict(href=SHOWPAGE[n], text='Open its own timeline'), open=SHOWPAGE[n]) if name == 'starwars' and n in SHOWPAGE else {})
 data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=list(T), release=rel,

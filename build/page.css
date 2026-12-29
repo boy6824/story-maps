@@ -130,6 +130,8 @@ dialog.bare .sheet{grid-template-columns:minmax(0,1fr);width:min(620px,100%)}
 .mini .cap{top:4px;width:300px;height:30px;justify-content:flex-start;padding:0 14px;font-size:23px;font-weight:600;white-space:nowrap}
 .mini .mc{top:32px;width:300px;height:24px;padding:0 14px;background:none;color:#B4BECA;font-size:18px;line-height:24px}
 .sw.arc{width:93px;height:62px;background:#4A6A8E}
+.frame .maybe{inset:112px 14px auto;width:auto;height:48px;border-radius:6px;background:#F2DE94;color:#11161E;font-size:32px;line-height:48px;font-weight:800;text-align:center;z-index:1}
+.dashkey{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;color:#F3F5F7}
 .frame .door{inset:auto 14px 12px;width:auto;height:34px;border-radius:17px;background:#F2DE94;color:#11161E;font-size:18px;line-height:34px;font-weight:700;z-index:1}
 .card:hover .door{background:#FFF1B8}
 .tools .back{gap:10px;margin-right:auto;padding:0 18px;border-color:#F2DE94;background:#F2DE94;color:#11161E;font-weight:700;pointer-events:auto}
