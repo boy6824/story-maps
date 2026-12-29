@@ -9,6 +9,19 @@ const remember = (key, value) => { try { if (value === undefined) return localSt
 // ---- Posters: the simple artwork sits underneath, so it shows if an image is missing.
 let simple = new URLSearchParams(location.search).get("posters") === "simple" || remember("posters") === "simple";
 const imageOf = (id, size) => titles[id].poster.startsWith("https") ? titles[id].poster : IMAGE + size + titles[id].poster;
+const phone = matchMedia("(hover:none)").matches;
+const small = id => phone ? imageOf(id, "w342").replace("original_untouched", "medium_landscape") : imageOf(id, "w500");
+function sharpen() {                                        // on a phone, load bigger images for the cards on screen once they are big enough to need them
+  if (!phone || simple || zoom < .5) return;
+  const v = view.getBoundingClientRect();
+  for (const img of map.querySelectorAll(".frame img:not(.sharp)")) {
+    const r = img.getBoundingClientRect();
+    if (r.right < v.left || r.left > v.right || r.bottom < v.top || r.top > v.bottom) continue;
+    img.classList.add("sharp");
+    const src = imageOf(img.closest(".card").dataset.id, "w500"), next = el("img", { src });
+    next.decode().then(() => { img.src = src; }, () => {});
+  }
+}
 function picture(id, size) {
   const art = $("c-" + id).querySelector(".art").cloneNode(true);
   art.setAttribute("preserveAspectRatio", "xMidYMid slice");
@@ -24,8 +37,9 @@ function setStyle() {
   for (const card of document.querySelectorAll(".card")) {
     const { poster } = titles[card.dataset.id], frame = card.querySelector(".frame");
     if (!poster || frame.querySelector("img")) continue;
-    const img = el("img", { alt: "", src: imageOf(card.dataset.id, "w500") });
-    img.onerror = () => { img.remove(); console.warn("No poster image for", card.dataset.id); };
+    const img = el("img", { alt: "", decoding: "async", src: small(card.dataset.id) });
+    img.onload = () => frame.classList.add("has");           // the artwork underneath is no longer drawn
+    img.onerror = () => { img.remove(); frame.classList.remove("has"); console.warn("No poster image for", card.dataset.id); };
     frame.append(img);
   }
 }
@@ -130,6 +144,7 @@ function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
 function previewZoom(next, x = move.x, y = move.y) {        // smooth: only stretches the picture
   Object.assign(move, { x, y, zoom: clamp(next) });
   const s = move.zoom / zoom;
+  stage.style.willChange = "transform";                     // the phone stretches one picture instead of redrawing the chart
   stage.style.transform = `translate(${x + view.scrollLeft - move.cx * move.zoom}px,${y + view.scrollTop - move.cy * move.zoom}px) scale(${s})`;
   showZoom(move.zoom);
 }
@@ -137,11 +152,14 @@ function endZoom() {                                        // then redraws it s
   if (!move) return;
   const { x, y, cx, cy } = move;
   zoom = move.zoom; move = null; fitted = false;
-  stage.style.transform = "";
-  map.style.zoom = zoom;
+  stage.style.transform = stage.style.willChange = "";
+  view.style.setProperty("--z", zoom);
   view.scrollTo(cx * zoom - x, cy * zoom - y);
-  showZoom(zoom);
+  showZoom(zoom); idle();
 }
+let idleTimer;
+function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(sharpen, 250); }
+view.addEventListener("scroll", idle, { passive: true });
 const zoomBy = (factor, x, y) => { startZoom(x, y); previewZoom(zoom * factor); endZoom(); };
 function fit() { zoomBy(fitZoom() / zoom); fitted = true; }
 
@@ -164,10 +182,11 @@ view.addEventListener("touchstart", e => {
 }, { passive: false });
 view.addEventListener("touchmove", e => {
   if (!pinch || e.touches.length < 2) return;
-  e.preventDefault();
-  previewZoom(pinch.zoom * spread(e.touches) / pinch.spread, ...middle(e.touches));
-}, { passive: false });
-for (const type of ["touchend", "touchcancel"]) view.addEventListener(type, e => { if (pinch && e.touches.length < 2) { pinch = null; endZoom(); } });
+  const next = [pinch.zoom * spread(e.touches) / pinch.spread, ...middle(e.touches)];
+  if (!pinch.next) requestAnimationFrame(() => { if (pinch?.next) { previewZoom(...pinch.next); pinch.next = null; } });   // once per frame
+  pinch.next = next;
+}, { passive: true });                                      // passive, so scrolling never waits for this code
+for (const type of ["touchend", "touchcancel"]) view.addEventListener(type, e => { if (pinch && e.touches.length < 2) { if (pinch.next) previewZoom(...pinch.next); pinch = null; endZoom(); } });
 for (const type of ["gesturestart", "gesturechange"]) view.addEventListener(type, e => e.preventDefault());   // Safari's own page zoom
 
 let wheelTimer;

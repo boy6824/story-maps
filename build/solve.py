@@ -24,7 +24,7 @@ if hasattr(m, 'TIERS'):
     inp += [f'{col[n]} {ty[n]} {tall(n)/2+22} {tall(n)/2+108} {len(k)} ' + ' '.join(map(str, k)) for n in titles for k in [[k for k, l in enumerate(L) if n in nodes[l]]]]
 s = '\n'.join(inp)
 prog = './tiers' if hasattr(m, 'TIERS') else './sa'
-run = lambda seed: subprocess.run([prog, str(seed), '6000000', str(m.PAGE.get('step', 16)), str(m.PAGE.get('gap', 30))], input=s, capture_output=True, text=True).stdout
+run = lambda seed: subprocess.run([prog, str(seed), sys.argv[2] if len(sys.argv) > 2 else '6000000', str(m.PAGE.get('step', 16)), str(m.PAGE.get('gap', 30))], input=s, capture_output=True, text=True).stdout
 with ThreadPoolExecutor() as ex: rs = sorted(ex.map(run, range(1, 17)), key=lambda r: float(r.split()[0]))
 print([r.split('\n')[0] for r in rs][:4])
 json.dump(rs, open(f'sol_{name}.json', 'w'))

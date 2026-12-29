@@ -7,8 +7,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:#8FB4FF}
 :focus-visible{outline:3px solid #F2DE94;outline-offset:3px}
 .view{position:fixed;inset:0;overflow:auto;overscroll-behavior:none;touch-action:pan-x pan-y;outline-offset:-3px}
-.stage{transform-origin:0 0}
-.map{position:relative;width:6912px;height:2304px;overflow:clip;background:#11161E}
+.stage{position:relative;width:calc(6912px*var(--z,1));height:calc(2304px*var(--z,1));overflow:clip;transform-origin:0 0}
+.map{position:absolute;left:0;top:0;width:6912px;height:2304px;contain:strict;transform:scale(var(--z,1));transform-origin:0 0;background:#11161E}
 .map>*{position:absolute;margin:0;line-height:1.1;white-space:nowrap}
 .lines{left:0;top:0;pointer-events:none}
 .ln path{fill:none;stroke-linejoin:round}
@@ -22,6 +22,7 @@ a{color:#8FB4FF}
 .tv .frame>*{left:10px;top:10px;width:162px;height:253px}
 .frame>*{position:absolute;left:0;top:0;width:182px;height:273px}
 .frame img{object-fit:cover}
+body:not(.simple) .has .art{display:none}
 .card:hover .frame{transform:scale(1.03)}
 .card.main::before{content:"";position:absolute;inset:-9px;border:5px solid #F2DE94;border-radius:5px;box-shadow:0 0 16px 2px rgba(242,222,148,.32)}
 .cap{position:absolute;left:0;top:285px;width:182px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:5px;line-height:1;font-weight:700}
@@ -118,7 +119,8 @@ dialog.bare .sheet{grid-template-columns:minmax(0,1fr);width:min(620px,100%)}
 #i-list button:not([aria-current]):hover .pic{outline:2px solid #8FA6BF;outline-offset:2px}
 
 .arc .cap{color:#fff}
-.lane{position:sticky;left:0;display:block;width:78px;height:440px;background:#2C3847;writing-mode:vertical-rl;transform:rotate(180deg);font-size:36px;line-height:78px;font-weight:700;text-align:center}
+.lanes{position:sticky;left:0;z-index:2;width:0;height:0;pointer-events:none}
+.lane{position:absolute;left:0;top:calc(var(--y)*var(--z,1)*1px);width:calc(78px*var(--z,1));height:calc(440px*var(--z,1));background:#2C3847;writing-mode:vertical-rl;transform:rotate(180deg);font-size:calc(36px*var(--z,1));line-height:calc(78px*var(--z,1));font-weight:700;text-align:center;white-space:nowrap}
 .tools:has(.back)~dialog .order{display:none}
 .still{width:300px;height:169px}
 .still .frame>*{width:300px;height:169px}
@@ -150,6 +152,11 @@ dialog.bare .sheet{grid-template-columns:minmax(0,1fr);width:min(620px,100%)}
 @keyframes leave{to{opacity:0;transform:scale(1.03)}}
 @keyframes arrive{from{opacity:0;transform:scale(.985)}}
 
+@media (hover:none){
+.card,.ln,.lb,.ky,.ph,.frame{transition:none}
+.card.main::before,.sw.main{box-shadow:none}
+.hit{visibility:hidden}
+}
 @media (max-width:760px){
 dialog{padding:0}
 .sheet{grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-content:start;min-height:100dvh;padding:16px;border:0;border-radius:0}
@@ -187,4 +194,4 @@ dialog.bare .sheet{width:100%}
 .options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
-@media print{.tools,.back,dialog{display:none}.view{position:static;overflow:visible}.map{zoom:1!important}}
+@media print{.tools,.back,dialog{display:none}.view{position:static;overflow:visible}.view,.stage{--z:1!important}}

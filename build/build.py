@@ -123,11 +123,12 @@ for q, (h, a, b) in enumerate(spans):
 for q, (h, a, b) in enumerate(spans):
     box(edge(a), AY, edge(b+1)-edge(a), 58, f'background:{"#2C3847" if q%2==0 else "#232D3A"};font-size:{42 if len(h)<=6 or b>a else 34}px;line-height:58px;font-weight:700;text-align:center', esc(h), '')
 # rows
+lanes = []
 for q, (t, ids, y) in enumerate(TIERS or ()):
     if not ARCMAP: box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
     if ARCMAP: box(24, y-H/2-46, WID-48, 440, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
     if ARCMAP:      # the row's name stays in view while the chart scrolls
-        box(24, y-H/2-46, WID-48, 440, 'z-index:2;pointer-events:none', f'<span class="lane">{esc(t)}</span>', '')
+        lanes.append(f'<span class="lane" style="--y:{round(y-H/2-46)}">{esc(t)}</span>')
         continue
     box(24, y-H/2-34, 74, H+CAPH+44, 'background:#26323F;writing-mode:vertical-rl;transform:rotate(180deg);font-size:38px;line-height:74px!important;font-weight:700;text-align:center', esc(t), '')
 # eras or phases
@@ -290,5 +291,5 @@ data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=list(T), 
 nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('star-wars.html', 'Star Wars'))))
 page = open('page.html').read()
 if ARCMAP: page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('<div class="tools">', '<div class="tools">\n<a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>')
-for k, v in dict(TITLE=P['title'], ABOUT=esc(P['sub'][0]), FONTS=fonts, CSS=open('page.css').read().replace('height:2304px', f'height:{HEI}px').replace('width:6912px', f'width:{WID}px').replace('72in 24in', f'{WID/96:g}in {HEI/96:g}in'), HIGHLIGHT=hl, MAP='\n'.join(out), NAV=nav, DATA=json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), JS=open('page.js').read().replace('W = 6912, H = 2304', f'W = {WID}, H = {HEI}')).items(): page = page.replace('{{'+k+'}}', v)
+for k, v in dict(LANES=f'<div class="lanes">{"".join(lanes)}</div>' if lanes else '', TITLE=P['title'], ABOUT=esc(P['sub'][0]), FONTS=fonts, CSS=open('page.css').read().replace('2304px', f'{HEI}px').replace('6912px', f'{WID}px').replace('72in 24in', f'{WID/96:g}in {HEI/96:g}in'), HIGHLIGHT=hl, MAP='\n'.join(out), NAV=nav, DATA=json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), JS=open('page.js').read().replace('W = 6912, H = 2304', f'W = {WID}, H = {HEI}')).items(): page = page.replace('{{'+k+'}}', v)
 open(f'../{P["file"]}', 'w').write(page); print(P['file'], len(page)//1024, 'KB')
