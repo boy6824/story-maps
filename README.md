@@ -2,7 +2,7 @@
 
 Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film and series is linked to the storylines that run through it.
 
-- `index.html`: the MCU. 54 films and series in release order, 21 storylines.
+- `index.html`: the MCU. 54 films and series in release order, 22 storylines.
 - `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with a row each for series, saga films and spin-offs. 11 storylines.
 - `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Columns are seasons, rows are kinds of story, and the white line is the main story. A storyline you have lit stays lit when you move to another show. Click the show's poster on the Star Wars chart to open it.
 

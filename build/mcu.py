@@ -198,7 +198,7 @@ TITLES = {'tfa': {'title': 'Captain America: The First Avenger',
         'rating': 8.4,
         'art': ('dawn', '#A5673F', 1),
         'poster': '/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg',
-        'about': 'The surviving Avengers find one last way to undo what Thanos did. It takes them back through their own history.'},
+        'about': 'The surviving Avengers find one last way to undo what Thanos did. It takes them back through their own history. The 2026 Encore version adds scenes that lead into Doomsday.'},
  'lo1': {'title': 'Loki Season 1',
          'kind': 'series',
          'released': 'Jun 9, 2021',
@@ -437,10 +437,11 @@ TITLES = {'tfa': {'title': 'Captain America: The First Avenger',
  'dd': {'title': 'Avengers: Doomsday',
         'kind': 'film',
         'released': 'Dec 18, 2026',
-        'rating': 6.7,
+        'rating': 6.6,
         'art': ('fracture', '#3A7D5A', 1),
         'poster': '/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg',
-        'about': 'Heroes from several universes are brought together by a threat bigger than any of them has faced: Doctor Doom.'}}
+        'about': 'Only a few universes are left, and they are crashing into each other. The Avengers, the New Avengers, the Fantastic Four and the X-Men '
+                 'have to work together to stop it, with help from Victor von Doom.'}}
 
 # Left to right on the chart: (heading, titles stacked in that column). This is release order.
 COLUMNS = [('2008', ['im', 'tih']),
@@ -466,7 +467,8 @@ COLUMNS = [('2008', ['im', 'tih']),
  ('2023', ['lo2', 'mv']),
  ('2024', ['ec', 'dw', 'ag']),
  ('2025', ['bnw', 'dd1']),
- ('2025', ['tb', 'ih', 'ff']),
+ ('2025', ['tb', 'ih']),
+ ('2025', ['ff']),
  ('2026', ['wm']),
  ('2026', ['bnd', 'vq']),
  ('2026', ['dd'])]
@@ -536,6 +538,7 @@ GROUP_LABEL = {'tfa': 'Phase 1',
 
 # Storylines: key: (name, color, titles from left to right).
 LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw', 'eg', 'bnw', 'tb', 'dd']),
+ 'DM': ('Road to Doomsday', '#FF3D8B', ['eg', 'lo1', 'mom', 'lo2', 'dw', 'bnw', 'tb', 'ff', 'dd']),
  'IM': ('Iron Man', '#F0453E', ['im', 'im2', 'av', 'im3', 'aou', 'cw', 'hc', 'iw', 'eg', 'ffh']),
  'CA': ('Captain America', '#4C86FF', ['tfa', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'faws', 'bnw', 'dd']),
  'TH': ('Thor', '#5CD0F5', ['thor', 'av', 'tdw', 'aou', 'rag', 'iw', 'eg', 'lt', 'dd']),
