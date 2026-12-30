@@ -18,7 +18,7 @@ globals().update(arcs.chart('bb',
         ('The clones', 'iii chip cross consp cx ro'),
     ],
     lines={
-        'MS': ('Main story: Omega and the squad', '#FFFFFF', 'tcw iii bb1 bbb chip kam meta pabu tanA esc cx last reb'),
+        'MS': ('Main story: Omega and the squad', '#FFFFFF', 'tcw iii bb1 bbb chip kam cross consp meta pabu tanA esc cx harb last reb'),
         'CL': ('What happens to the clones', '#4C86FF', 'tcw iii bb1 chip kam consp cross tanA esc cx last reb'),
         'CR': ('Crosshair', '#B9C6D6', 'bb1 chip kam cross esc cx last'),
         'RX': ('Captain Rex', '#5CD0F5', 'tcw chip consp cx reb'),

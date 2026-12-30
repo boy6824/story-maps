@@ -11,12 +11,12 @@ let simple = new URLSearchParams(location.search).get("posters") === "simple" ||
 const imageOf = (id, size) => titles[id].poster.startsWith("https") ? titles[id].poster : IMAGE + size + titles[id].poster;
 const phone = matchMedia("(hover:none)").matches;
 const small = id => phone ? imageOf(id, "w342").replace("original_untouched", "medium_landscape") : imageOf(id, "w500");
-function sharpen() {                                        // on a phone, load bigger images for the cards on screen once they are big enough to need them
-  if (!phone || simple || zoom < .5) return;
+function sharpen() {                                        // on a phone, load bigger images for the cards on screen, only when the small ones would look blurry
+  if (!phone || simple) return;
   const v = view.getBoundingClientRect();
   for (const img of map.querySelectorAll(".frame img:not(.sharp)")) {
     const r = img.getBoundingClientRect();
-    if (r.right < v.left || r.left > v.right || r.bottom < v.top || r.top > v.bottom) continue;
+    if (r.right < v.left || r.left > v.right || r.bottom < v.top || r.top > v.bottom || !img.naturalWidth || r.width * devicePixelRatio < img.naturalWidth * 1.4) continue;
     img.classList.add("sharp");
     const src = imageOf(img.closest(".card").dataset.id, "w500"), next = el("img", { src });
     next.decode().then(() => { img.src = src; }, () => {});
@@ -130,12 +130,34 @@ new MutationObserver(() => {
   }
 }).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
+// ---- The summary: whenever a storyline is lit, a panel says what it's about. It starts small and opens for the rest.
+let storyOpen = false;
+function setStory() {
+  const id = map.dataset.pin, l = lines.find(x => x.id === id), text = l?.story ?? (id === "main" ? page.main : null);
+  $("story").hidden = !text;
+  if (!text) { storyOpen = false; return; }
+  $("story").style.setProperty("--c", l?.color ?? "#F2DE94");
+  $("s-name").textContent = l?.name ?? "Main story";
+  const first = text.match(/^.*?[.!?](?= |$)/)[0];
+  $("s-tease").textContent = first.replace(/[.]$/, "") + " \u2026";
+  $("s-text").textContent = text;
+  const stops = l ? story.filter(t => l.titles.includes(t)) : [];
+  $("s-stops-h").textContent = stops.length ? `${stops.length} stops, in story order` : "";
+  $("s-stops").replaceChildren(...stops.map((t, i) => el("li", {}, el("button", { type: "button", onclick: () => openInfo(t) }, el("em", { textContent: i + 1 }), titles[t].t))));
+  $("s-head").setAttribute("aria-expanded", storyOpen);
+  $("s-more").firstChild.textContent = storyOpen ? "Minimize" : "Read the story";
+  $("s-body").hidden = !storyOpen;
+}
+$("s-head").onclick = () => { storyOpen = !storyOpen; setStory(); if (storyOpen) $("s-body").scrollTop = 0; };
+new MutationObserver(setStory).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
+
 // ---- Zoom: pinch, the slider, the buttons, or Ctrl + scroll. Phones start fitted to the height and scroll sideways.
 const W = 6912, H = 2304, stage = document.querySelector(".stage"), slider = $("slider");
 let zoom = 1, fitted = true, move = null;
 const minZoom = () => Math.min(view.clientWidth / W, view.clientHeight / H), MAX = 2;
 const clamp = z => Math.min(MAX, Math.max(minZoom(), z));
-const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / H : $("back") ? Math.max(view.clientWidth / W, (view.clientHeight - 78) / H) : view.clientWidth / W;
+const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / page.fit :       // the shows' key and extra episodes are a scroll away on phones
+   $("back") ? Math.max(view.clientWidth / W, (view.clientHeight - 78) / H) : view.clientWidth / W;
 const showZoom = z => { slider.value = 1000 * Math.log(z / minZoom()) / Math.log(MAX / minZoom()); };
 // A zoom keeps one point of the chart under one point of the screen (x, y).
 function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
@@ -298,7 +320,7 @@ function showLine(scroll) {
   }
   if (!l) return;
   row.style.setProperty("--c", l.color);
-  $("i-row-h").textContent = l.name;
+  $("i-row-h").textContent = l.name; $("i-row-about").textContent = l.story;
   for (const b of row.querySelectorAll("[data-order]")) b.setAttribute("aria-pressed", b.dataset.order === order);
   $("i-list").replaceChildren(...inOrder(l).map((id, i) => {
     const pic = el("span", { className: "pic" }, ...picture(id, "w342"), el("em", { textContent: i + 1 }));

@@ -35,6 +35,7 @@ def _ext(key, about=None):            # films and series that already have a car
 
 # Major arcs in story order. The art value is (motif, color, figure).
 MAJOR = {
+'chr': _arc('tcw', 'Battle of Christophsis', '2x16 1x16', ('city', '#4F6F8F', 1), "The Clone Wars film picks up straight after these two. Anakin tries out a stealth ship to break a blockade, then Rex and Cody look for a traitor among their own men while Ventress waits. Watch them first, even though they aired later."),
 'film': _ext('cwf', "Anakin is given a Padawan he didn't ask for: Ahsoka Tano. Her story starts here and runs through three animated shows and into live action."),
 'malev': _arc('tcw', 'Hunt for the Malevolence', '1x2-4', ('planets', '#4A5F8F', 0), "The Jedi hunt General Grievous and his giant warship. It's the start of a chase that runs until Revenge of the Sith."),
 'lair': _arc('tcw', 'The lair of Grievous', '1x6-7,10', ('columns', '#5F6F5A', 1), "Grievous gets hold of R2-D2 and his secrets, and Anakin and Ahsoka go to get him back. Then Kit Fisto walks into the general's own home."),
@@ -87,6 +88,9 @@ MAJOR = {
 'last': _arc('bb', 'The last stand at Tantiss', '3x10-15', ('burst', '#8A3A4A', 1), "The Empire comes for Omega again, and the squad goes to Mount Tantiss to end it. What happens there settles the fate of the clones still held inside."),
 'solo': _ext('solo', "Han Solo's first big job is for the crime syndicate Crimson Dawn. The one who secretly runs it is a familiar face from The Clone Wars."),
 'r1': _arc('reb', 'Ezra joins the Ghost', '1x1-2,5,10', ('planets', '#C8703A', 1), "Street thief Ezra Bridger falls in with the crew of the Ghost and finds out he can use the Force. Kanan, a Jedi in hiding, agrees to teach him."),
+'par': _arc('reb', "Ezra's parents", '1x8-9 2x11', ('fracture', '#A86A4A', 1), "Ezra was seven when the Empire took his parents. An old family friend brings back that day. A season later, a vision sends him home to Lothal to find out what happened to them. It shapes the choice he has to make at the end of the show."),
+'hope': _arc('reb', 'Vision of Hope', '1x12', ('tv', '#8A7A9C', 0), "Ezra has a vision about Senator Trayvis, the one voice speaking out against the Empire, and the crew sets out to meet him. It teaches Ezra that a vision can be true and still be read wrong, and leads into the end of the season."),
+'call': _arc('reb', 'The Call of the purrgil', '2x15', ('planets', '#6A5FA8', 0), "Ezra connects with the purrgil, giant creatures that travel through hyperspace. The episode is called The Call. It looks like a side trip, but the finale and Ahsoka make little sense without it."),
 'r1fin': _arc('reb', 'The rescue of Kanan', '1x13-15', ('burst', '#B0502E', 1), "Kanan is captured and Tarkin wants answers. The crew risks everything to get him back, and finally meets the secret agent called Fulcrum."),
 'and': _ext('and', "Cassian Andor goes from thief to rebel. Saw Gerrera is here too, running his own hard-line fight, on the way to Rogue One."),
 'sieL': _arc('reb', 'The siege of Lothal', '2x1-2', ('eclipse', '#7A3A3A', 1), "Darth Vader comes to Lothal and drives the crew off. When Ahsoka reaches out to him through the Force, she senses something she doesn't want to believe."),
@@ -115,7 +119,6 @@ MAJOR = {
 }
 # Stories that stand alone, in story order.
 MINOR = {
-'m1': _arc('tcw', 'Battle of Christophsis', '2x16 1x16', ('city', '#4F6F8F', 1), "Two prequels to the Clone Wars film: Anakin tries out a stealth ship, and the clones find a traitor in their ranks."),
 'm2': _arc('tcw', 'Ambush', '1x1', ('forest', '#5F8A5A', 1), "Yoda and three clones take on a droid army to win over the king of Toydaria."),
 'm5': _arc('tcw', 'Bombad Jedi', '1x8', ('forest', '#7A8A4C', 1), "Jar Jar Binks is mistaken for a Jedi while trying to save Padmé."),
 'm6': _arc('tcw', 'Cloak of Darkness', '1x9', ('beams', '#5A5F9C', 1), "Ventress goes to free a captured Separatist leader from a Republic ship, and Ahsoka is one of the guards."),
@@ -139,16 +142,13 @@ MINOR = {
 'o2': _arc('reb', 'Fighter Flight', '1x4', ('aurora', '#C07A4A', 1), "Ezra and Zeb get on each other's nerves and steal a TIE fighter."),
 'o3': _arc('reb', 'Undercover cadet', '1x6', ('hex', '#8A8A8A', 1), "Ezra goes undercover at the Imperial Academy."),
 'o4': _arc('reb', 'Out of Darkness', '1x7', ('void', '#7A6A9C', 1), "Hera and Sabine are stranded with creatures that hate the light."),
-'o5': _arc('reb', "Ezra's parents", '1x8-9 2x11', ('fracture', '#A86A4A', 1), "Ezra learns what happened to his parents, in two parts a season apart."),
 'o6': _arc('reb', "Idiot's Array", '1x11', ('stage', '#A8803A', 1), "Lando Calrissian wins the crew's help in a card game."),
-'o7': _arc('reb', 'Vision of Hope', '1x12', ('tv', '#8A7A9C', 0), "The crew tries to save a senator who speaks out against the Empire."),
 'o8': _arc('reb', 'Brothers of the Broken Horn', '2x6', ('road', '#9C7A4A', 1), "Ezra gets mixed up with the pirate Hondo Ohnaka."),
 'o9': _arc('reb', 'Wings of the Master', '2x7', ('dawn', '#6A8FB0', 0), "Hera test-flies the first B-wing."),
 'o10': _arc('reb', 'Blood Sisters', '2x8', ('fracture', '#9C4A6A', 1), "Sabine runs into Ketsu Onyo, an old friend who is now a bounty hunter."),
 'o11': _arc('reb', 'Stealth Strike', '2x9', ('beams', '#6A7A8A', 1), "Kanan and Rex have to work together to rescue Ezra."),
 'o12': _arc('reb', 'A Princess on Lothal', '2x12', ('grass', '#9CA86A', 1), "Young Princess Leia brings ships to the rebels under the Empire's nose."),
 'o13': _arc('reb', "Zeb's people", '2x14,17', ('snow', '#8A7AB0', 1), "Zeb learns that his people may have a future, then gets stranded with Agent Kallus, which changes them both."),
-'o14': _arc('reb', 'The Call', '2x15', ('planets', '#6A5FA8', 0), "Ezra connects with the purrgil, whales that travel through space. They matter later."),
 'o15': _arc('reb', 'The Forgotten Droid', '2x19', ('retro', '#C0703A', 0), "Chopper goes looking for a new leg and makes a friend."),
 'o16': _arc('reb', 'Chopper Base', '2x20', ('dunes', '#A0703A', 1), "The rebels set up a base, and giant spiders object."),
 'o17': _arc('reb', 'Wedge Antilles defects', '3x4', ('aurora', '#5F7FB0', 1), "Sabine goes undercover to help Imperial pilots switch sides. One of them is Wedge."),
@@ -159,7 +159,7 @@ MINOR = {
 'o22': _arc('reb', 'Double Agent Droid', '3x19', ('circuit', '#6A8F8F', 0), "Chopper is taken over by the Empire, and AP-5 saves the day."),
 }
 # One frame from each arc, from TVmaze (https://www.tvmaze.com/api allows linking to its images).
-STILLS = {'dom': '348/871467', 'ryl': '348/871481', 'geo': '348/870003', 'mandp': '348/870010', 'boba': '348/870018', 'night': '203/508669', 'mortis': '203/508672', 'cit': '203/508675', 'umb': '203/508686', 'rako': '203/508696', 'maulret': '346/866171', 'ond': '34/85608', 'coll': '34/85620', 'trial': '34/85623', 'fives': '34/85596', 'yoda': '34/85595', 'mart': '247/619378', 'bbarc': '351/878514', 'siege': '252/631397', 'bb1': '447/1118478', 'bbb': '447/1118489', 'bbr': '447/1118492', 'kam': '447/1118495', 'consp': '446/1115074', 'tanA': '453/1133046', 'harb': '510/1276037', 'r1': '78/196239', 'r1fin': '78/196255', 'sieL': '25/63953', 'rclo': '25/63955', 'rryl': '45/113301', 'twi': '52/131859', 'thr': '78/196323', 'gog': '92/232374', 'dark': '95/237565', 'sun': '88/222157', 'jn': '148/372201', 'wbw': '149/374275', 'fin': '149/374302', 'malev': '348/871465', 'lair': '348/871472', 'holo': '347/869999', 'chase': '348/870007', 'learn': '348/870009', 'ziro': '348/871484', 'plost': '203/508678', 'shad': '203/508683', 'zyg': '203/508690', 'lux': '203/508694', 'gath': '34/85612', 'dsq': '34/85618', 'chip': '447/1118487', 'cross': '447/1118474', 'pabu': '452/1130888', 'esc': '505/1262812', 'cx': '507/1268439', 'hunt': '509/1273691', 'last': '511/1279846', 'meta': '449/1124533', 'conc': '42/105453', 'hom': '132/331743'}
+STILLS = {'dom': '348/871467', 'ryl': '348/871481', 'geo': '348/870003', 'mandp': '348/870010', 'boba': '348/870018', 'night': '203/508669', 'mortis': '203/508672', 'cit': '203/508675', 'umb': '203/508686', 'rako': '203/508696', 'maulret': '346/866171', 'ond': '34/85608', 'coll': '34/85620', 'trial': '34/85623', 'fives': '34/85596', 'yoda': '34/85595', 'mart': '247/619378', 'bbarc': '351/878514', 'siege': '252/631397', 'bb1': '447/1118478', 'bbb': '447/1118489', 'bbr': '447/1118492', 'kam': '447/1118495', 'consp': '446/1115074', 'tanA': '453/1133046', 'harb': '510/1276037', 'r1': '78/196239', 'r1fin': '78/196255', 'sieL': '25/63953', 'rclo': '25/63955', 'rryl': '45/113301', 'twi': '52/131859', 'thr': '78/196323', 'gog': '92/232374', 'dark': '95/237565', 'sun': '88/222157', 'jn': '148/372201', 'wbw': '149/374275', 'fin': '149/374302', 'malev': '348/871465', 'lair': '348/871472', 'holo': '347/869999', 'chase': '348/870007', 'learn': '348/870009', 'ziro': '348/871484', 'plost': '203/508678', 'shad': '203/508683', 'zyg': '203/508690', 'lux': '203/508694', 'gath': '34/85612', 'dsq': '34/85618', 'chip': '447/1118487', 'cross': '447/1118474', 'pabu': '452/1130888', 'esc': '505/1262812', 'cx': '507/1268439', 'hunt': '509/1273691', 'last': '511/1279846', 'meta': '449/1124533', 'conc': '42/105453', 'hom': '132/331743', 'chr': '348/871478', 'par': '78/196242', 'hope': '78/196252', 'call': '44/110699'}
 for _k, _v in STILLS.items(): MAJOR[_k]['poster'] = 'https://static.tvmaze.com/uploads/images/original_untouched/%s.jpg' % _v
 assert set(STILLS) == {k for k, t in MAJOR.items() if t['show'] != 'ext'}
 TITLES = {**MAJOR, **MINOR}
@@ -170,7 +170,7 @@ for show, eps in EPISODES.items():        # every episode is on the chart exactl
 
 ROW, GAP = 480, 560        # distance between rows, and the middle of the first one
 # The same storyline has the same key on every chart, so it stays lit when you move between them.
-KEYS = dict(MS=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore'], CL=['clones', 'rex'], RX=['rex', 'clones'], VE=['ventress'], SG=['saw'], CB=['bane'], BF=['boba'], GR=['grievous'], SY=['syndulla'], FO=['force'], CN=['cloning'], CR=['crosshair'], KJ=['kanan'], TH=['thrawn'])
+KEYS = dict(MS=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore'], CL=['clones', 'rex'], RX=['rex', 'clones'], VE=['ventress'], SG=['saw'], CB=['bane'], BF=['boba'], GR=['grievous'], SY=['syndulla'], FO=['force'], CN=['cloning'], CR=['crosshair'], KJ=['kanan'], EZ=['ezra'], TH=['thrawn'])
 
 def chart(show, before, after, rows, lines, labels, **page):
     """Everything build.py needs for one show's chart.
@@ -179,7 +179,7 @@ def chart(show, before, after, rows, lines, labels, **page):
     row = {n: q for q, (_, ids) in enumerate(rows) for n in ids.split()}
     lines = {k: (n, c, t.split()) for k, (n, c, t) in lines.items()}
     cols = [(h, c.split()) for h, c in before]; at = {n: i for i, (_, c) in enumerate(cols) for n in c}
-    mine = sorted((n for n in row if MAJOR[n]['show'] == show), key=lambda n: MAJOR[n]['eps'][0])
+    mine = sorted((n for n in row if MAJOR[n]['show'] == show and n not in at), key=lambda n: MAJOR[n]['eps'][0])
     first = i = len(cols); season = None
     for n in mine:
         s = MAJOR[n]['eps'][0][0]
@@ -196,5 +196,5 @@ def chart(show, before, after, rows, lines, labels, **page):
     pick = lambda a, b: [n for _, c in cols[a:b] for n in c]
     groups = [g for g in (('Where it comes from', '', '#465566', pick(0, first)), (SHOWS[show][0], page['short_note'], SHOWS[show][1], pick(first, last)), ('Where the stories go next', '', '#0F6B66', pick(last, len(cols)))) if g[3]]
     tiers = [(n, ids.split(), GAP+q*ROW) for q, (n, ids) in enumerate(rows)]; bottom = tiers[-1][2]+136+98+50
-    return dict(PAGE=dict(show=show, key='wide', step=16, gap=33, lead='MS', series='', count='Story', order='story', about='Star Wars', width=390*len(cols)+180, bottom=bottom, height=bottom+page.pop('extra'), **page), EPISODES=EPISODES, SHOWS=SHOWS, MAJOR=major, MINOR=minor,
+    return dict(PAGE=dict(show=show, key='wide', step=16, gap=33, lead='MS', series='', count='Story', order='story', about='Star Wars', width=510*len(cols)+180, bottom=bottom, height=bottom+page.pop('extra'), **page), EPISODES=EPISODES, SHOWS=SHOWS, MAJOR=major, MINOR=minor,
         TITLES={**major, **minor}, COLUMNS=cols, GROUPS=groups, TIERS=tiers, LINES=lines, KEYS=KEYS, SHORT={k: v for k, v in labels.items() if k in lines}, MAIN=lines['MS'][2], SIZES={}, BREAKS={}, starwars=starwars)

@@ -12,6 +12,7 @@ Interactive charts of the Marvel Cinematic Universe, the X-Men and Spider-Man mu
 Download the files and open `index.html` in a browser. Nothing needs installing.
 
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
+- **Read the story**: when a storyline is lit, a panel shows what it's about. Open it for a short summary and its stops in order, or minimize it to one line.
 - **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
 - On the Star Wars chart, the posters of *The Clone Wars*, *The Bad Batch* and *Rebels* open that show's own timeline. Click the name or rating under them for the pop-up. **Star Wars timeline** or Escape goes back to where you were.
@@ -31,7 +32,7 @@ On a Windows PC, run `Start website.bat` and open the address it shows on a phon
 
 ## Change it
 
-The titles, dates, ratings, descriptions and storylines are in `build/mcu.py`, `build/multiverse.py` and `build/starwars.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
+The titles, dates, ratings, descriptions and storylines are in `build/mcu.py`, `build/multiverse.py` and `build/starwars.py`. The storyline summaries are in `build/stories.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
 
 ```
 cd build

@@ -11,9 +11,9 @@ WID, HEI = P.get('width', 6912), P.get('height', 2304); WIDE = P.get('key') == '
 BG, INK, SUB = '#11161E', '#F3F5F7', '#B4BECA'
 W, H, CAPH, LP, PASS = 182, 273, 98, P.get('step', 16), P.get('gap', 33)      # poster size, caption height, line spacing
 ARCMAP = hasattr(m, 'EPISODES')      # one show's own chart: cards are story arcs, with episodes instead of ratings
-if ARCMAP: W = 300                   # arcs are wide pictures, other films and series keep their posters
-dims = lambda n: (W, H) if not ARCMAP else (182, 273) if m.TITLES[n]['show'] == 'ext' else (300, 169)
-LBS, LBW, LBY = (24, 10.6, 30) if ARCMAP else (19, 8.6, 24)      # line label size, width per letter, height above the line
+if ARCMAP: W = 420                   # arcs are wide pictures, other films and series keep their posters
+dims = lambda n: (W, H) if not ARCMAP else (182, 273) if m.TITLES[n]['show'] == 'ext' else (420, 236)
+LBS, LBW, LBY = (30, 13.2, 37) if ARCMAP else (19, 8.6, 24)      # line label size, width per letter, height above the line
 TOP, BOT, KEYC, KEYTOP = (352, P.get('bottom', HEI-330), 0, 0) if WIDE else (352, 2262, 5, 1480)
 esc = html.escape
 T = m.TITLES; COL = [c for _, c in m.COLUMNS]; HEAD = [h for h, _ in m.COLUMNS]
@@ -213,7 +213,7 @@ def mc_style(n):
 cards = {}
 def arc_card(n, t):
     ext = t['show'] == 'ext'; tv = ext and m.starwars.TITLES[t['main']]['kind'] == 'series'; w, h = dims(n); bz = 10 if tv else 0; mot, pal, fig = t['art']
-    keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else []); fs = m.SIZES.get(n, 20 if ext else 27)
+    keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else []); fs = m.SIZES.get(n, 20 if ext else round(min(34, 402/(.45*len(t['title']))), 1))
     return f'''<button type="button" class="card arc {'ext' if ext else 'still'}{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{XL[col[n]]+(W-w)//2}px;top:{round(pos[n]-h/2)}px"><span class="frame"><svg class="art" aria-hidden="true" width="{w-2*bz}" height="{h-2*bz}" viewBox="0 0 {w-2*bz} {h-2*bz}">{poster(n, mot, pal, w-2*bz, h-2*bz, fig if ext else 0)}</svg></span><span class="cap" style="background:{m.SHOWS[t['show']][1]};font-size:{fs}px"><span>{m.BREAKS.get(n, esc(t['title']).replace('Season ', 'Season&nbsp;').replace('Seasons 1 and 2', 'Seasons&nbsp;1&nbsp;and&nbsp;2'))}</span></span><span class="mc">{('Series' if tv else 'Film') if ext else episodes(n)}</span></button>'''
 if ARCMAP:
     MY = P['bottom']+34; MW, MH = 312, 70; per = (WID-120)//MW
@@ -294,9 +294,12 @@ def info(n, t):
     if t['rating'] is None: return dict(t=t['title'], kind='Film', date=t['released'], place='Not out yet', about=t['about'], poster=t['poster']) | also
     d = dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], mc=mc_color(m.METACRITIC[n]), about=t['about'], poster=t['poster'])
     return d | also | (dict(link=dict(href=SHOWPAGE[n], text='Open its own timeline'), open=SHOWPAGE[n]) if name == 'starwars' and n in SHOWPAGE else {})
-data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=chart if name == 'multiverse' else list(T), release=rel,
+from stories import STORIES
+def story(l):
+    s = STORIES.get(name, {}).get(l) or (STORIES['shows'].get(l) if ARCMAP else None); assert s, f'stories.py has no summary for {name} {l}'; return s
+data = dict(page={k: P[k] for k in ('short', 'count', 'order')} | dict(main=None if ARCMAP else story('main'), fit=P['bottom'] if ARCMAP else HEI), story=chart if name == 'multiverse' else list(T), release=rel,
     titles={n: info(n, t) for n, t in T.items()},
-    lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, keys=(m.KEYS if hasattr(m, 'KEYS') else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l]) for l in L])
+    lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, story=story(l), keys=(m.KEYS if hasattr(m, 'KEYS') else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l]) for l in L])
 nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('marvel-multiverse.html', 'X-Men &amp; Spider-Man'), ('star-wars.html', 'Star Wars'))))
 page = open('page.html').read()
 if ARCMAP: page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('<div class="tools">', '<div class="tools">\n<a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>')
