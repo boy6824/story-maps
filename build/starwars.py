@@ -1,9 +1,9 @@
 """The Star Wars chart. Edit this file, then run: python3 build.py starwars"""
 
 PAGE = dict(file='star-wars.html', short='Star Wars', title='Star Wars storyline map', h1='Star Wars, story by story', sub_x=1290,
-    sub=['Every canon film and the main series, in story order and split by era. Series, saga films and spin-offs each have their own row.',
+    sub=['Every canon film and the main series, in story order and split by era. Series are on top, and every film is on one row below.',
          'Follow a color to follow that storyline. Click a poster for its story and watch order.'],
-    lead='SK', height=2330, step=20, gap=46, key='wide', series='Series', count='Star Wars story', order='story', about='Star Wars',
+    lead='SK', height=1870, step=20, gap=46, key='wide', series='Series', count='Star Wars story', order='story', about='Star Wars',
     note=['IMDb: user ratings from 2025 and 2026. Metacritic: critic scores out of 100.',
           'Dates use BBY and ABY: years before and after A New Hope.', 'Unofficial fan-made chart.'])
 
@@ -48,8 +48,7 @@ COLUMNS = [('132 BBY', ['aco']), ('32 BBY', ['i']), ('22 BBY', ['ii']), ('22 BBY
 
 # Rows, top to bottom: (name, titles, height of the row's middle on the chart).
 TIERS = [('TV series', [n for n, t in TITLES.items() if t['kind'] == 'series'], 660),
-    ('Skywalker saga', 'i ii iii iv v vi vii viii ix'.split(), 1215),
-    ('Spin-off films', ['cwf', 'solo', 'ro', 'mag'], 1755)]
+    ('Films', [n for n, t in TITLES.items() if t['kind'] == 'film'], 1280)]
 
 # The colored bar at the top: (name, note, color, titles).
 GROUPS = [('High Republic', '', '#8A6A1F', ['aco']), ('Fall of the Jedi', 'the prequels and the Clone Wars', '#2F5F9E', ['i', 'ii', 'cwf', 'tcw', 'iii']),
@@ -59,7 +58,7 @@ GROUP_LABEL = {n: g[0] for g in GROUPS for n in g[3]}
 
 # Storylines: key: (name, color, titles from left to right).
 LINES = {k: (n, c, t.split()) for k, (n, c, t) in {
-'SK': ('Skywalker saga', '#FFFFFF', 'i ii iii iv v vi vii viii ix'),
+'SK': ('The films in story order', '#FFFFFF', 'i ii cwf iii solo ro iv v vi mag vii viii ix'),
 'AN': ('Anakin and Darth Vader', '#F0453E', 'i ii cwf tcw iii maul obi reb ro iv v vi aho'),
 'CW': ('The Clone Wars (the war)', '#5CD0F5', 'ii cwf tcw iii'),
 'CL': ('Clone Wars show legacy', '#A9B4C2', 'cwf tcw tales bb maul reb man bbf aho mag'),
@@ -73,7 +72,7 @@ LINES = {k: (n, c, t.split()) for k, (n, c, t) in {
 }.items()}
 
 # Shorter names for the labels on the lines.
-SHORT = {'AN': 'Anakin and Vader', 'CW': 'The Clone Wars', 'CL': 'Clone Wars legacy', 'MD': 'Mandalorian era'}
+SHORT = {'SK': 'The films', 'AN': 'Anakin and Vader', 'CW': 'The Clone Wars', 'CL': 'Clone Wars legacy', 'MD': 'Mandalorian era'}
 
 # Main story titles: these get the yellow outline.
 MAIN = 'i ii tcw iii obi and reb ro iv v vi vii viii ix'.split()
