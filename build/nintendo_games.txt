@@ -1,0 +1,157 @@
+dk|Donkey Kong|1981|Arcade|1/14/Donkey_Kong_flier.jpg|A carpenter climbs a building site to save Pauline from a giant ape. It starts two series at once: the ape's, and the carpenter's, who is later named Mario.
+dkjr|Donkey Kong Jr.|1982|Arcade|2/2c/Donkey_Kong_Jr._arcade_promotional_flier.jpg|The roles are swapped. Mario has caged Donkey Kong, and his son has to climb the vines to free him.
+mb|Mario Bros.|1983|Arcade|4/4e/Mariobrothers.png|Mario and Luigi clear pests out of the sewers. It's Luigi's first game.
+smb|Super Mario Bros.|1985|NES|0/03/Super_Mario_Bros._box.png|Mario runs and jumps through the Mushroom Kingdom to rescue Princess Peach from Bowser. Most platform games since owe it something.
+zel|The Legend of Zelda|1987|NES|4/41/Legend_of_zelda_cover_%28with_cartridge%29_gold.png|Link explores Hyrule in any order he likes to gather the Triforce of Wisdom and save Zelda from Ganon.
+met|Metroid|1987|NES|5/5d/Metroid_boxart.jpg|Bounty hunter Samus Aran goes alone into the Space Pirates' base on planet Zebes. New gear opens up old areas.
+smb2|Super Mario Bros. 2|1988|NES|7/78/Super_Mario_Bros._2_box_art.png|Pick from Mario, Luigi, Peach or Toad, and throw vegetables instead of stomping. It was adapted from a different Japanese game.
+zel2|Zelda II: The Adventure of Link|1988|NES|f/fd/Zelda_II_The_Adventure_of_Link_box.jpg|A side-view Zelda with experience points and tough sword fights. Link has to wake a sleeping princess.
+sml|Super Mario Land|1989|Game Boy|2/22/Super-mario-land-gameboy-boxart.png|Mario's first game on a handheld, set in Sarasaland. It introduces Princess Daisy.
+smb3|Super Mario Bros. 3|1990|NES|a/a5/Super_Mario_Bros._3_coverart.png|World maps, flying with a raccoon tail, and Bowser's seven kids. It's one of the most loved games in the series.
+fe1|Fire Emblem: Shadow Dragon and the Blade of Light|1990|Famicom, Japan only|3/39/Fe1box.jpg|Prince Marth leads a small army in turn-based battles. Units who fall in battle are gone for good.
+smw|Super Mario World|1991|SNES|3/32/Super_Mario_World_Coverart.png|Mario explores Dinosaur Land and meets Yoshi. Yoshi's own series and Mario Kart both branch off from here.
+met2|Metroid II: Return of Samus|1991|Game Boy|9/93/Metroid2_boxart.jpg|Samus is sent to wipe out the Metroids on their home world, and finds one she can't kill.
+alttp|Zelda: A Link to the Past|1992|SNES|2/21/The_Legend_of_Zelda_A_Link_to_the_Past_SNES_Game_Cover.jpg|Link moves between Hyrule and a dark version of it. It set the pattern that most Zelda games followed.
+smk|Super Mario Kart|1992|SNES|3/38/Supermariokart_box.JPG|Eight characters race go-karts and throw things at each other. It started the kart racing genre.
+sml2|Super Mario Land 2: 6 Golden Coins|1992|Game Boy|0/0d/Super_Mario_Land_2_box_art.jpg|Mario has to take his castle back from a greedy double called Wario, who makes his first appearance.
+kdl|Kirby's Dream Land|1992|Game Boy|6/6a/Kirbys-dream-land-gameboy-boxart.png|A small round hero floats and inhales his way to King Dedede's castle to get everyone's food back.
+la|Zelda: Link's Awakening|1993|Game Boy|c/c1/Link%27s_Awakening.png|Link is shipwrecked on Koholint Island. To leave, he has to wake the Wind Fish.
+sf|Star Fox|1993|SNES|5/52/Star_Fox_SNES.jpg|Fox McCloud's team flies through space in one of the first 3D games on a Nintendo console.
+ka|Kirby's Adventure|1993|NES|a/ae/Kirby%27s_Adventure_Coverart.png|Kirby can now copy the powers of enemies he swallows. It's also Meta Knight's first appearance.
+sm|Super Metroid|1994|SNES|e/e4/Smetroidbox.jpg|Samus returns to Zebes to rescue the last Metroid. Its huge connected map is still copied today.
+dkc|Donkey Kong Country|1994|SNES|1/1a/Donkey_Kong_Country_SNES_cover.png|Donkey Kong becomes the hero. He and Diddy want their bananas back from King K. Rool.
+wl|Wario Land: Super Mario Land 3|1994|Game Boy|b/b8/Wario_Land_Super_Mario_Land_3_cover.png|Wario takes over the series and hunts for enough treasure to buy a castle.
+fe3|Fire Emblem: Mystery of the Emblem|1994|Super Famicom, Japan only|4/4b/Fire_Emblem_Mystery_of_the_Emblem_cover.png|A retelling of Marth's first war, and then the one that follows it.
+yi|Super Mario World 2: Yoshi's Island|1995|SNES|9/9a/Yoshi%27s_Island_%28Super_Mario_World_2%29_box_art.jpg|A prequel where a group of Yoshis carry Baby Mario to safety. It turns Yoshi into a star of his own.
+dkc2|Donkey Kong Country 2: Diddy's Kong Quest|1995|SNES|c/c3/DK_Country_2.jpg|Donkey Kong has been taken, so Diddy and Dixie go to get him back.
+kdl2|Kirby's Dream Land 2|1995|Game Boy|1/1b/Kirbys-dream-land-2-gameboy-boxart.png|Kirby teams up with a hamster, an owl and a fish, who change how his powers work.
+sm64|Super Mario 64|1996|N64|e/e9/Super_Mario_64.png|Mario in 3D for the first time, collecting stars in Peach's castle. The 3D games branch off from here.
+dkc3|Donkey Kong Country 3: Dixie Kong's Double Trouble!|1996|SNES|c/cc/Dkc3_snes_boxart.jpg|Both Donkey Kong and Diddy are missing. Dixie looks for them with her huge baby cousin, Kiddy.
+kss|Kirby Super Star|1996|SNES|3/3a/Kirby_Super_Star_Coverart.png|Several short Kirby games in one, with a helper for a second player.
+fe4|Fire Emblem: Genealogy of the Holy War|1996|Super Famicom, Japan only|8/87/Seisen_no_Keifu.jpg|A war told over two generations. Who marries whom decides the children you lead later.
+mk64|Mario Kart 64|1997|N64|a/a1/Mario_Kart_64.jpg|Kart racing moves to 3D tracks and four players. It introduces the blue shell.
+sf64|Star Fox 64|1997|N64|6/63/StarFox64_N64_Game_Box.jpg|A new version of the first story, with branching routes and a team that never stops talking.
+kdl3|Kirby's Dream Land 3|1997|SNES|5/56/Kdl3.png|A slower Kirby game that looks like a crayon drawing, with his animal friends back again.
+oot|Zelda: Ocarina of Time|1998|N64|5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg|Link travels seven years into the future to stop Ganondorf. In the official story, the timeline splits three ways here.
+ys|Yoshi's Story|1998|N64|4/4b/Yoshi%27s_Story.jpg|Baby Yoshis eat their way through a pop-up book to get the Super Happy Tree back.
+wl2|Wario Land II|1998|Game Boy|a/a5/Wario_Land_II_NA_Box_Art.jpg|Wario can't die. Getting burned, squashed or fattened up is how he solves puzzles.
+rb|Pokémon Red and Blue|1998|Game Boy|a/af/Pok%C3%A9mon_Red_and_Blue_cover_art.webp|Catch, train and trade 151 creatures on the way to becoming Champion. It started everything.
+dk64|Donkey Kong 64|1999|N64|a/ae/DonkeyKong64CoverArt.jpg|Five Kongs explore big 3D worlds, and there is an enormous amount to collect.
+s64|Super Smash Bros.|1999|N64|4/42/Supersmashbox.jpg|Nintendo's heroes meet and fight for the first time. There are 12 fighters, and the aim is to knock the others off the stage.
+mm|Zelda: Majora's Mask|2000|N64|6/60/The_Legend_of_Zelda_-_Majora%27s_Mask_Box_Art.jpg|The moon will fall in three days, and Link keeps living those days again to stop it.
+wl3|Wario Land 3|2000|Game Boy Color|c/cb/Warioland3.jpg|Wario is trapped inside a music box and has to find five smaller ones to get out.
+k64|Kirby 64: The Crystal Shards|2000|N64|c/c1/Kirby64_box.jpg|Kirby can mix two powers together, and helps a fairy put a crystal back in one piece.
+gs|Pokémon Gold and Silver|2000|Game Boy Color|4/4c/Pok%C3%A9mon_box_art_-_Gold_Version.png|The Johto region, with 100 new Pokémon, day and night, and breeding. Afterward you can go back to Kanto.
+oos|Zelda: Oracle of Seasons and Oracle of Ages|2001|Game Boy Color|4/47/The_Legend_of_Zelda_Oracle_of_Seasons_and_Oracle_of_Ages_Game_Cover.png|Two linked games made with Capcom. One changes the seasons, the other travels in time.
+mksc|Mario Kart: Super Circuit|2001|GBA|9/90/Super_Circuit.jpg|The first Mario Kart on a handheld. It also has every track from the SNES game.
+wl4|Wario Land 4|2001|GBA|9/9a/Wario_Land_4_NA_Box_Art.png|Wario robs a pyramid, and has to run back to the exit of each level before time runs out.
+ssbm|Super Smash Bros. Melee|2001|GameCube|7/75/Super_Smash_Bros_Melee_box_art.png|Faster, with 26 fighters. Marth and Roy introduced Fire Emblem to players outside Japan. People still compete in it today.
+sun|Super Mario Sunshine|2002|GameCube|0/05/Super_Mario_Sunshine_Box_Art.png|Mario is framed for making a mess of a holiday island, and cleans it up with a water pack.
+sfa|Star Fox Adventures|2002|GameCube|3/31/Star_Fox_Adventures_GCN_Game_Box.jpg|Fox explores a planet of dinosaurs on foot, in the style of Zelda. It introduces Krystal.
+fus|Metroid Fusion|2002|GBA|4/45/Metroid_Fusion_box.jpg|Samus is infected by a parasite that copies her, and it hunts her through a space station.
+mp|Metroid Prime|2002|GameCube|b/ba/MetroidPrimebox.jpg|Metroid from inside Samus's helmet. It branches into a separate first-person series set between the first two games.
+ac|Animal Crossing|2002|GameCube|8/82/Animal_Crossing_Coverart.png|Move to a village of animals, pay off your house and do as you please. The game runs on the real clock.
+fe6|Fire Emblem: The Binding Blade|2002|GBA, Japan only|7/77/Fuuin_no_Tsurugi.jpg|Roy leads the defense against an invading kingdom. He was in Smash Bros. before his own game came out.
+ww|Zelda: The Wind Waker|2003|GameCube|7/79/The_Legend_of_Zelda_The_Wind_Waker.jpg|Hyrule is under the sea, and Link sails between islands to rescue his sister. It looks like a cartoon.
+mkdd|Mario Kart: Double Dash|2003|GameCube|7/78/Mario_Kart_Double_Dash.jpg|Two characters ride in each kart, one driving and one throwing items.
+kar|Kirby Air Ride|2003|GameCube|b/ba/Karbox.jpg|A one-button racing game. City Trial, where you upgrade your ride against the clock, is the part everyone remembers.
+rs|Pokémon Ruby and Sapphire|2003|GBA|b/be/PokemonRubySapphireBox.jpg|The Hoenn region, with double battles and abilities. Two teams want more land or more sea.
+fe7|Fire Emblem|2003|GBA|e/e2/GBA_Fire_Emblem_Box.jpg|The first one released outside Japan. It follows Lyn, Eliwood and Hector, before the events of The Binding Blade.
+wwi|WarioWare, Inc.: Mega Microgames!|2003|GBA|8/84/Warioware1box.jpg|Wario makes games to get rich quick, and each one lasts about five seconds. It became his main series.
+fsa|Zelda: Four Swords Adventures|2004|GameCube|5/56/The_Legend_of_Zelda_Four_Swords_Adventures_Game_Cover.jpg|Link is split into four, and up to four players work together to stop Vaati.
+zm|Metroid: Zero Mission|2004|GBA|7/7d/Metroid_--_Zero_Mission_%28box_art%29.jpg|A full remake of the first Metroid, with a new last section where Samus loses her suit.
+mp2|Metroid Prime 2: Echoes|2004|GameCube|6/6e/Echoesboxart_%28Large%29.jpg|A planet has a light and a dark version, and the air in the dark one hurts. Samus also meets a dark copy of herself.
+kam|Kirby & the Amazing Mirror|2004|GBA|0/0b/Kirby_%26_the_Amazing_Mirror.jpg|Kirby is split into four and explores one big maze. It's the closest he gets to Metroid.
+mc|Zelda: The Minish Cap|2005|GBA|0/0a/TLOZ-_Minish_Cap_NA_Box_art.png|A talking hat lets Link shrink to the size of a thumb. It tells where Vaati came from.
+mkds|Mario Kart DS|2005|DS|8/86/Mario_Kart_DS_cover.jpg|The first one with online races. It also began the habit of bringing back old tracks.
+djb|Donkey Kong Jungle Beat|2005|GameCube|8/8e/Donkey_Kong_Jungle_Beat_Coverart.jpg|A platform game played with a pair of bongo drums. The team went on to make Super Mario Galaxy.
+wwt|WarioWare: Touched!|2005|DS|3/37/WarioWare_Touched.PNG|Tiny games played with the touch screen and the microphone.
+sfas|Star Fox: Assault|2005|GameCube|c/c2/Assaultbox.jpg|Fox's team fights an insect army in the air, in tanks and on foot.
+acww|Animal Crossing: Wild World|2005|DS|5/51/Animal_Crossing_Wild_World_cover.png|A town in your pocket, and you can visit friends online for the first time.
+fe8|Fire Emblem: The Sacred Stones|2005|GBA|1/1e/Fire_Emblem_The_Sacred_Stones.JPG|Royal twins Eirika and Ephraim take different roads to save their kingdom from an old friend.
+fe9|Fire Emblem: Path of Radiance|2005|GameCube|a/a5/Fire_Emblem_PoR_Boxart.JPG|Ike, a mercenary with no noble blood, ends up leading a war to restore a fallen country.
+nsmb|New Super Mario Bros.|2006|DS|d/db/NewSuperMarioBrothers.jpg|A return to side-view Mario after more than a decade. It sold over 30 million copies.
+tp|Zelda: Twilight Princess|2006|Wii|0/0e/The_Legend_of_Zelda_Twilight_Princess_Game_Cover.jpg|A darker Zelda where Link turns into a wolf and works with Midna to push back the twilight.
+yids|Yoshi's Island DS|2006|DS|2/28/Yoshi%27sIslandDScover.PNG|The Yoshis carry several babies this time, and each one gives them a different ability.
+ksq|Kirby: Squeak Squad|2006|DS|9/99/Kirby_-_Squeak_Squad_Coverart.png|Somebody stole Kirby's strawberry shortcake. He blames King Dedede, then a gang of mice.
+sfc|Star Fox Command|2006|DS|6/64/Sfcboxart.jpg|You draw flight paths on a map, then fight the battles. It has nine different endings.
+gal|Super Mario Galaxy|2007|Wii|7/76/SuperMarioGalaxy.jpg|Mario runs around tiny planets with their own gravity. It introduces Rosalina and has a full orchestra.
+ph|Zelda: Phantom Hourglass|2007|DS|5/5e/The_Legend_of_Zelda_Phantom_Hourglass_Game_Cover.jpg|A direct sequel to The Wind Waker, played with the stylus. Link looks for a ghost ship.
+mp3|Metroid Prime 3: Corruption|2007|Wii|7/75/Metroid_Prime_3_Packaging.jpg|The end of the first Prime trilogy. The Phazon that makes Samus stronger is also killing her.
+wsm|WarioWare: Smooth Moves|2007|Wii|c/c9/WarioWare_Smooth_Moves_NA_Cover.jpg|You hold the Wii Remote like a sword, a phone or an elephant's trunk.
+dp|Pokémon Diamond and Pearl|2007|DS|2/2e/PokemonDiamondPearlBoxArt.jpg|The Sinnoh region, where a team wants to remake the universe. Battles and trades go online.
+fe10|Fire Emblem: Radiant Dawn|2007|Wii|d/d4/Fire_Emblem_Radiant_Dawn_Box_Art.jpg|A direct sequel to Path of Radiance, seen from several sides of a new war.
+mkw|Mario Kart Wii|2008|Wii|d/d6/Mario_Kart_Wii.png|Twelve racers, motorbikes and a plastic steering wheel. It was the second-best-selling game on the Wii.
+accf|Animal Crossing: City Folk|2008|Wii|8/89/Cityfolkbox.jpg|The town now has a bus to the city, with shops and shows.
+wls|Wario Land: Shake It!|2008|Wii|3/3a/Wario_Land_Shake_It%21_Box_Art.png|The last Wario Land so far, drawn like an anime. You shake the controller to empty bags of coins.
+ssbb|Super Smash Bros. Brawl|2008|Wii|f/f3/SSBB_Cover.jpg|It has 39 fighters, including Wario, and the first guests from other companies, Solid Snake and Sonic. The story mode puts everyone in one adventure.
+nsmbw|New Super Mario Bros. Wii|2009|Wii|8/8f/NewSuperMarioBrosWiiBoxart.png|Four people can play at the same time, and mostly get in each other's way.
+st|Zelda: Spirit Tracks|2009|DS|9/91/The_Legend_of_Zelda_Spirit_Tracks_box_art.jpg|A hundred years after Phantom Hourglass, Link drives a train and Zelda comes along as a ghost.
+gal2|Super Mario Galaxy 2|2010|Wii|6/65/Super_Mario_Galaxy_2_Box_Art.jpg|More planets, harder levels, and Yoshi to ride.
+dkcr|Donkey Kong Country Returns|2010|Wii|1/1f/Donkeykongcountryreturns.jpg|The first new Country game in 14 years, made by the studio behind Metroid Prime.
+mom|Metroid: Other M|2010|Wii|6/6f/Metroid_Other_M_Cover.jpg|Set between Super Metroid and Fusion, with a lot more talking. Fans still argue about it.
+key|Kirby's Epic Yarn|2010|Wii|e/e3/Kirby%27s_Epic_Yarn_Title.png|Everything is made of yarn and fabric, and Kirby can't lose.
+hgss|Pokémon HeartGold and SoulSilver|2010|DS|c/cb/PokemonHGSSBox.jpg|Remakes of Gold and Silver where your Pokémon walks behind you.
+m3dl|Super Mario 3D Land|2011|3DS|4/42/Super-Mario-3D-Land-Logo.jpg|Short 3D levels built like the side-view games, with a flagpole at the end.
+mk7|Mario Kart 7|2011|3DS|2/2a/Mario_Kart_7_box_art.jpg|Karts can glide and drive underwater, and you build them from parts.
+ss|Zelda: Skyward Sword|2011|Wii|9/99/Legend_of_Zelda_Skyward_Sword_boxart.png|First in the whole Zelda story. It shows how the Master Sword was made, with motion-controlled fights.
+krdl|Kirby's Return to Dream Land|2011|Wii|d/d4/Kirbys_return_to_dreamland_boxart.jpg|Up to four players help a traveler named Magolor fix his ship.
+bw|Pokémon Black and White|2011|DS|e/e1/Pokemon_Black_Box_Artwork.jpg|The Unova region starts over with only new Pokémon, and asks whether catching them is right.
+nsmb2|New Super Mario Bros. 2|2012|3DS|3/35/New_Super_Mario_Bros._2_box_artwork.png|Mario is obsessed with coins. The goal is to collect a million.
+nsmbu|New Super Mario Bros. U|2012|Wii U|0/03/New_Super_Mario_Bros._U_box_art.png|One big connected map and a flying squirrel suit. It was a launch game for the Wii U.
+bw2|Pokémon Black 2 and White 2|2012|DS|d/dd/Pokemon_White_2.png|A direct sequel set two years later in the same region, which was new for the series.
+m3dw|Super Mario 3D World|2013|Wii U|5/5e/Super_Mario_3D_World_box_art.jpg|Four players in 3D levels, and a suit that turns you into a cat.
+albw|Zelda: A Link Between Worlds|2013|3DS|1/1b/The_Legend_of_Zelda_A_Link_Between_Worlds_NA_cover.jpg|Returns to the world of A Link to the Past. Link can become a painting and walk along walls.
+xy|Pokémon X and Y|2013|3DS|d/dc/Pokemon_X_and_Y_box_art.jpg|The first main Pokémon games in full 3D, set in a region like France. It adds Mega Evolution.
+fea|Fire Emblem Awakening|2013|3DS|4/44/Fire_Emblem_Awakening_box_art.png|Made as if it might be the last one. It sold so well that it saved the series.
+acnl|Animal Crossing: New Leaf|2013|3DS|0/04/AnimalCrossingNewLeafNABoxart.jpg|You're the mayor now. It introduces Isabelle.
+mk8|Mario Kart 8|2014|Wii U|b/b5/MarioKart8Boxart.jpg|Karts drive on walls and ceilings. The Deluxe version from 2017 is the best-selling game on the Switch.
+dktf|Donkey Kong Country: Tropical Freeze|2014|Wii U|f/fb/DKC5_box_art.jpg|Vikings freeze the island and throw the Kongs out, and they have to fight their way home.
+yni|Yoshi's New Island|2014|3DS|8/81/Yoshinewislandboxart3ds.jpg|Picks up right after the first Yoshi's Island, with enormous eggs that smash the scenery.
+ktd|Kirby: Triple Deluxe|2014|3DS|1/1d/Kirbytstest.jpg|A giant plant lifts Kirby's house into the sky. He moves between the front and back of each level.
+ssb4|Super Smash Bros. for Nintendo 3DS and Wii U|2014|3DS and Wii U|c/c1/Super_Smash_Bros._for_Nintendo_3DS_and_Wii_U.png|Two versions, one for home and one for your pocket. The Villager brings Animal Crossing into the fight.
+smm|Super Mario Maker|2015|Wii U|d/da/Super_Mario_Maker_Artwork.jpg|Build your own Mario levels and share them online.
+tfh|Zelda: Tri Force Heroes|2015|3DS|d/db/The_Legend_of_Zelda_Tri_Force_Heroes_Boxart.jpg|Three Links stand on each other's shoulders to solve puzzles, in a kingdom obsessed with fashion.
+yww|Yoshi's Woolly World|2015|Wii U|b/b9/UK_box_art_of_Yoshi%27s_Woolly_World.jpg|Yoshi and his world are knitted. You unravel things and throw balls of wool.
+spl|Splatoon|2015|Wii U|b/bb/Splatoon.jpg|Squid kids fight over who can cover more of the floor in ink. It was a brand-new series and a hit.
+kpr|Kirby: Planet Robobot|2016|3DS|d/d6/Robobotboxart.png|A company turns Kirby's planet into machinery, and he answers with a robot suit.
+sfz|Star Fox Zero|2016|Wii U|0/0a/Star_Fox_Zero.jpg|Another retelling of the first story, with aiming on the second screen.
+psm|Pokémon Sun and Moon|2016|3DS|b/ba/Pokemon_Sun_Boxart.jpg|The Alola islands replace gyms with trials, and some old Pokémon have new regional forms.
+fef|Fire Emblem Fates|2016|3DS|1/1c/Fire_Emblem_Fates_special_edition_cover_art.jpg|Choose between the family you were born into and the one that raised you. Each choice is its own game.
+ody|Super Mario Odyssey|2017|Switch|8/8d/Super_Mario_Odyssey.jpg|Mario throws his hat to take control of enemies and objects as he chases Bowser around the world.
+botw|Zelda: Breath of the Wild|2017|Switch and Wii U|c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg|Link wakes after 100 years into a huge open Hyrule, and can go anywhere from the start.
+msr|Metroid: Samus Returns|2017|3DS|1/16/Metroid_Samus_Returns.jpg|A remake of Metroid II, and the first Metroid by MercurySteam, who made Dread next.
+fee|Fire Emblem Echoes: Shadows of Valentia|2017|3DS|9/98/Fire_Emblem_Echoes_cover.png|A remake of the second game in the series. Childhood friends Alm and Celica lead two armies.
+spl2|Splatoon 2|2017|Switch|4/49/Splatoon_2.jpg|More ink battles and a co-op mode called Salmon Run. A vote between Pearl and Marina decided the next game's setting.
+ksa|Kirby Star Allies|2018|Switch|6/65/Kirby_Star_Allies.jpg|Throw a heart at an enemy and it joins your team, for up to four players.
+lgp|Pokémon: Let's Go, Pikachu! and Eevee!|2018|Switch|4/47/Pok%C3%A9mon_Let%27s_Go%2C_Pikachu%21_and_Let%27s_Go%2C_Eevee%21.jpg|A simpler version of the first adventure, with catching borrowed from Pokémon Go.
+wwg|WarioWare Gold|2018|3DS|0/04/WarioWare_Gold_Cover.jpg|About 300 of the best tiny games from the series in one place.
+ssbu|Super Smash Bros. Ultimate|2018|Switch|5/50/Super_Smash_Bros._Ultimate.jpg|Every fighter from every earlier game is back, and it grew to 89 with extras. Splatoon's Inklings join. No new Smash Bros. has followed it yet.
+smm2|Super Mario Maker 2|2019|Switch|c/c7/Super_Mario_Maker_2.jpg|More tools, slopes, and a story mode about rebuilding Peach's castle.
+ycw|Yoshi's Crafted World|2019|Switch|3/38/Yoshi%27s_Crafted_World.jpg|Levels made from cardboard and paper cups. You can flip them over and play from behind.
+swsh|Pokémon Sword and Shield|2019|Switch|f/fa/Pok%C3%A9mon_Sword_and_Shield.jpg|The Galar region, based on Britain. Pokémon grow to the size of buildings in stadium battles.
+feth|Fire Emblem: Three Houses|2019|Switch|1/16/Fire_Emblem_Three_Houses.jpg|Teach at an academy and pick one of three classes. Five years later they're at war with each other.
+acnh|Animal Crossing: New Horizons|2020|Switch|1/1f/Animal_Crossing_New_Horizons.jpg|Build up a desert island from nothing. It came out as the world went into lockdown and became huge.
+mdr|Metroid Dread|2021|Switch|f/f7/Metroid_Dread_Banner.png|The first new 2D story in 19 years. Samus is stalked by robots she can't hurt.
+wwgt|WarioWare: Get It Together!|2021|Switch|c/c5/WarioWare_Get_it_Together_icon.png|Wario and his crew are pulled into their own game, and each one controls differently.
+kfl|Kirby and the Forgotten Land|2022|Switch|e/e7/Kirby_and_The_Forgotten_Land_Icon.jpg|Kirby's first full 3D adventure, set in the ruins of a world like ours. He can swallow a car.
+pla|Pokémon Legends: Arceus|2022|Switch|9/9c/Pokemon_Legends_Arceus_cover.jpg|Set long ago in Sinnoh, when people were still afraid of Pokémon. You catch them out in the open.
+psv|Pokémon Scarlet and Violet|2022|Switch|0/00/Pok%C3%A9mon_Scarlet_and_Violet_banner.png|The first fully open world, with three stories to do in any order.
+spl3|Splatoon 3|2022|Switch|4/4f/Splatoon.3.jpg|Moves to a city in the desert, with new gear and a bigger story about where the mammals went.
+smbw|Super Mario Bros. Wonder|2023|Switch|a/a3/Mariowonder.png|Wonder Flowers make every level do something strange. It gave the side-view games a new look.
+totk|Zelda: Tears of the Kingdom|2023|Switch|f/fb/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg|A direct sequel to Breath of the Wild. Link can stick anything together, and there are islands above and caves below.
+wwmi|WarioWare: Move It!|2023|Switch|7/75/WarioWare_Move_It%21_cover_artwork.webp|Hold a silly pose, then act fast. It picks up where Smooth Moves left off.
+feeg|Fire Emblem Engage|2023|Switch|f/f6/Fire_Emblem_Engage.jpg|Rings summon heroes from the earlier games, including Marth, Ike and Lyn.
+eow|Zelda: Echoes of Wisdom|2024|Switch|1/1e/The_Legend_of_Zelda_%E2%80%93_Echoes_of_Wisdom.jpg|Zelda is the hero at last. She copies objects and monsters to solve problems her own way.
+mkwd|Mario Kart World|2025|Switch 2|6/65/Mario_Kart_World_Cover_Artwork.png|The tracks are joined into one open world, with races of up to 24. It launched with the Switch 2.
+dkb|Donkey Kong Bananza|2025|Switch 2|0/01/Donkey_Kong_Bananza_updated_box_art.png|Donkey Kong punches through almost anything as he digs down with a young Pauline on his back.
+mp4|Metroid Prime 4: Beyond|2025|Switch and Switch 2|4/48/Metroid_Prime_4_Beyond_cover_art.png|The first Prime in 18 years. Samus is stranded on Viewros and gains psychic powers.
+kars|Kirby Air Riders|2025|Switch 2|b/bc/AirRidersKey.jpg|A sequel to Air Ride after 22 years, directed by Masahiro Sakurai, who made Kirby and Smash Bros.
+plza|Pokémon Legends: Z-A|2025|Switch and Switch 2|2/2d/Pokemon_Legends_Z-A_Key_Art_Logo.png|Set entirely in Lumiose City, some years after X and Y. Battles happen in real time.
+ymb|Yoshi and the Mysterious Book|2026|Switch 2|4/47/Yoshi_Book.png|Yoshi and a talking book travel through illustrated worlds full of odd creatures.
+sf26|Star Fox|2026|Switch 2|0/03/StarFox2026Cover.jpg|A new version of the classic story, and the first new Star Fox game in ten years.
+splr|Splatoon Raiders|2026|Switch 2|b/ba/SplatoonRaidersCoverArt.jpg|A spin-off about exploring islands alone or with friends, not fighting other teams.
+fefw|Fire Emblem: Fortune's Weave|2026|Switch 2|a/af/Fire_Emblem_Fortune%27s_Weave_cover.jpg|The first Fire Emblem made for the Switch 2.
+mrav|Metroid Ravenous|2027|Switch 2|9/93/MetroidRavenous.jpeg|Not out yet. Samus is stranded on an unknown planet with three hunters after her, and can use her enemies' powers. It's due January 28, 2027.
+pww|Pokémon Winds and Waves|2027|Switch 2||Not out yet. The next main Pokémon games, planned for 2027.
+fs|Zelda: Four Swords|2002|GBA|8/83/The_Legend_of_Zelda_A_Link_to_the_Past_%26_Four_Swords_Game_Cover.jpg|A multiplayer game that came with A Link to the Past on the GBA. Link splits into four to stop Vaati.

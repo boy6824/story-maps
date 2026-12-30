@@ -90,3 +90,28 @@ STORIES = {
     'FO': "A door to every moment in time is hidden under a Jedi temple. The Clone Wars introduced a family who are the Force itself. Here, Ezra finds a place connected to them where the past can be reached. The Emperor wants it too, and Ahsoka carries on from there.",
 },
 }
+STORIES['nintendo'] = {
+    'SB': "This is where every other line on the chart meets. The first Smash Bros. put twelve Nintendo heroes in one fight, and each new game invited more series in. Fire Emblem joined in Melee, Wario in Brawl, Animal Crossing in the 3DS and Wii U games, and Splatoon in Ultimate.",
+    'SM': "Mario starts as the carpenter in Donkey Kong and ends up as the most famous character in games. This line follows the side-view games. Along the way, other series split off: Mario Kart, Yoshi, Wario and the 3D games.",
+    'M3': "What happened when Mario could suddenly run in any direction. Super Mario 64 worked out how a 3D platform game should feel. The later ones took it to an island, into space and around the world.",
+    'MK': "Mario's friends and enemies stop fighting and race karts. It grew out of the Super Nintendo games, and nearly every console since has had one. Mario Kart 8 Deluxe is the best-selling game on the Switch.",
+    'DK': "The ape was the villain first. Donkey Kong began as Mario's enemy, then came back as a hero in Donkey Kong Country. He went quiet for years, and has had two comebacks since, in 2010 and 2025.",
+    'YO': "Mario's dinosaur friend gets games of his own. They're gentler than Mario's, and nearly all of them look handmade: crayon, yarn, cardboard or a storybook.",
+    'WA': "Mario's greedy double starts as a villain and takes over the series he came from. First he hunts for treasure in Wario Land. Then he starts a game company, and WarioWare's five-second games become his main job.",
+    'ZE': "A boy named Link, a princess named Zelda and a fight over the Triforce, told again and again in different ages. The games came out in a different order from the story, and the story splits into three timelines. Open any Zelda game for a link to the story timeline.",
+    'PK': "Catch creatures, train them and become the Champion, in a new region every few years. The games usually come in pairs, with some Pokémon only in one of them, so you have to trade.",
+    'KB': "A small pink hero eats his enemies and takes their powers. The games are easy to start and hide a surprising amount. Kirby's creator, Masahiro Sakurai, also made Smash Bros.",
+    'SF': "A fox and his team fly fighter ships against a mad scientist. The series has never quite settled. It has tried walking, tanks and strategy, and has gone back to retell its first story three times.",
+    'MT': "Samus Aran explores hostile planets alone, and every new tool opens another door. The side-view games tell one continuous story about her, the Metroids and the people who raised her. The next chapter is Ravenous, in January 2027.",
+    'MP': "Metroid seen from inside the helmet. These games branched off in 2002 and fit into the story between the first two Metroid games. The fourth took 18 years to arrive.",
+    'FE': "Chess-like battles with people you get attached to, who can die for good. Most games have their own world and heroes. The series stayed in Japan until Marth and Roy appeared in Smash Bros. Melee and people asked who they were.",
+    'AC': "Nothing to win and nobody to beat. You move to a village of animals, decorate, fish and pay off your house. The games follow the real clock and calendar.",
+    'SP': "Squid kids fight over territory with paint. It's Nintendo's newest big series. Between the matches, there's a bigger story about what happened to humans.",
+}
+STORIES['zelda'] = {
+    'ST': "One story leads up to the moment where everything splits. Skyward Sword shows how the fight between Link, Zelda and evil began. Three games later, in Ocarina of Time, Link faces Ganondorf, and that fight can end three ways.",
+    'DF': "In this timeline, Link loses the last fight in Ocarina of Time. Ganon is sealed away at a terrible price, and Hyrule slowly fades. It holds most of the older games, including the very first two, which come last.",
+    'CH': "Link wins, and is sent back to live out his childhood. He warns Zelda about Ganondorf before anything happens. Then he leaves Hyrule and ends up in Majora's Mask, and the consequences show in Twilight Princess.",
+    'AD': "Link wins and disappears from the future he saved. When Ganon comes back, there's no hero to stop him, so the gods flood the kingdom. These are the games about sailing, and later about a new land.",
+    'FU': "Two games set so far in the future that nobody can say which timeline they follow. Nintendo places them apart from the rest. Tears of the Kingdom carries straight on from Breath of the Wild.",
+}

@@ -8,7 +8,7 @@ double colCost(int c){double s=0;for(int i=0;i<LN;i++){if(c<a[i]||c>b[i]||at[i][
   for(int j=i+1;j<LN;j++)if(c>=a[j]&&c<=b[j]&&at[j][c]<0){double d=fabs(p-y[j][c]);if(d<G-.01)s+=2500+60*(G-d);}
   for(auto&n:nd)if(n.c==c){double hi=n.y-n.up-G/2,lo=n.y+n.dn+G/2;if(p>hi+.01&&p<lo-.01)s+=2500+20*min(p-hi,lo-p);}
   if(p<TOP+G/2-8)s+=3000;if(p>BOT-G/2)s+=3000;}return s;}
-double gap(int c){double s=0;static double u[32],v[32];int k=0;for(int i=0;i<LN;i++)if(a[i]<=c&&c+1<=b[i]){u[k]=y[i][c];v[k]=y[i][c+1];double d=fabs(u[k]-v[k]);s+=d+(d>1?70:0);k++;}
+double gap(int c){double s=0;static double u[128],v[128];int k=0;for(int i=0;i<LN;i++)if(a[i]<=c&&c+1<=b[i]){u[k]=y[i][c];v[k]=y[i][c+1];double d=fabs(u[k]-v[k]);s+=d+(d>1?70:0);k++;}
   for(int i=0;i<k;i++)for(int j=i+1;j<k;j++)if((u[i]-u[j])*(v[i]-v[j])<0)s+=260;return s;}
 int crossings(){int s=0;for(int c=0;c+1<C;c++)for(int i=0;i<LN;i++)for(int j=i+1;j<LN;j++)if(a[i]<=c&&c<b[i]&&a[j]<=c&&c<b[j]&&(y[i][c]-y[j][c])*(y[i][c+1]-y[j][c+1])<0)s++;return s;}
 void ports(Node&n){int k=n.l.size();for(int q=0;q<k;q++)y[n.l[q]][n.c]=n.y+(q-(k-1)/2.0)*LP;}

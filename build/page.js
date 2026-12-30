@@ -32,7 +32,7 @@ function picture(id, size) {
 }
 function setStyle() {
   document.body.classList.toggle("simple", simple);
-  $("style").textContent = simple ? "Real posters" : "Simple posters";
+  $("style").textContent = page.plain === "game" ? (simple ? "Box art" : "Simple art") : simple ? "Real posters" : "Simple posters";
   if (simple) return;
   for (const card of document.querySelectorAll(".card")) {
     const { poster } = titles[card.dataset.id], frame = card.querySelector(".frame");
@@ -108,7 +108,8 @@ $("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if
 function reveal(line, now) {                                     // scroll to the closest title if none is on screen
   const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
   const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
-  if (spots.some(s => s.left >= v.left && s.right <= v.right)) return;
+  const floor = page.plain ? $("story").getBoundingClientRect().top || v.bottom : Infinity;      // these charts scroll up and down too
+  if (spots.some(s => s.left >= v.left && s.right <= v.right && (!page.plain || s.top >= v.top && s.bottom <= floor))) return;
   const s = spots.sort((a, b) => Math.abs(a.left - mid) - Math.abs(b.left - mid))[0];
   view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: now || calm.matches ? "auto" : "smooth" });
 }
@@ -119,7 +120,7 @@ map.addEventListener("keydown", e => {
 addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
-const MAIN = $("back") ? lines.find(l => l.keys.includes("main")).id : "main";       // a show's timeline has a line for its main story
+const MAIN = lines.find(l => $("back") && l.keys.includes("main"))?.id ?? "main";       // a show's timeline has a line for its main story
 $("main").onclick = () => pin(MAIN);
 new MutationObserver(() => {
   $("main").setAttribute("aria-pressed", map.dataset.pin === MAIN);
@@ -142,10 +143,10 @@ function setStory() {
   $("s-tease").textContent = first.replace(/[.]$/, "") + " \u2026";
   $("s-text").textContent = text;
   const stops = l ? story.filter(t => l.titles.includes(t)) : [];
-  $("s-stops-h").textContent = stops.length ? `${stops.length} stops, in story order` : "";
+  $("s-stops-h").textContent = stops.length ? page.plain ? `${stops.length} ${page.plain}s, in order` : `${stops.length} stops, in story order` : "";
   $("s-stops").replaceChildren(...stops.map((t, i) => el("li", {}, el("button", { type: "button", onclick: () => openInfo(t) }, el("em", { textContent: i + 1 }), titles[t].t))));
   $("s-head").setAttribute("aria-expanded", storyOpen);
-  $("s-more").firstChild.textContent = storyOpen ? "Minimize" : "Read the story";
+  $("s-more").firstChild.textContent = storyOpen ? "Minimize" : page.plain ? "Read more" : "Read the story";
   $("s-body").hidden = !storyOpen;
 }
 $("s-head").onclick = () => { storyOpen = !storyOpen; setStory(); if (storyOpen) $("s-body").scrollTop = 0; };
@@ -157,7 +158,7 @@ let zoom = 1, fitted = true, move = null;
 const minZoom = () => Math.min(view.clientWidth / W, view.clientHeight / H), MAX = 2;
 const clamp = z => Math.min(MAX, Math.max(minZoom(), z));
 const fitZoom = () => view.clientWidth < 800 ? view.clientHeight / page.fit :       // the shows' key and extra episodes are a scroll away on phones
-   $("back") ? Math.max(view.clientWidth / W, (view.clientHeight - 78) / H) : view.clientWidth / W;
+   page.tall ? Math.max(view.clientWidth / W, (view.clientHeight - 78) / (page.plain ? page.fit : H)) : view.clientWidth / W;
 const showZoom = z => { slider.value = 1000 * Math.log(z / minZoom()) / Math.log(MAX / minZoom()); };
 // A zoom keeps one point of the chart under one point of the screen (x, y).
 function startZoom(x = view.clientWidth / 2, y = view.clientHeight / 2) {
@@ -242,7 +243,7 @@ function goTo(cx, cy, z) { zoomBy(clamp(z) / zoom); view.scrollTo(cx * zoom - vi
 function carry() {
   let keys = [];
   try { keys = JSON.parse(sessionStorage.getItem("storyline")) ?? []; } catch {}
-  const line = keys.map(k => lines.find(l => l.keys.includes(k))).find(Boolean), to = keys.includes("main") ? MAIN : line?.id;
+  const line = keys.map(k => lines.find(l => l.keys.includes(k))).find(Boolean), to = keys.includes("main") && !page.plain ? MAIN : line?.id;
   to ? map.dataset.pin = to : delete map.dataset.pin;
   return lines.find(l => l.id === to);
 }
@@ -300,7 +301,7 @@ function fill(id) {
   if (t.eps) $("i-eps").replaceChildren(el("h3", { textContent: t.eps.length > 1 ? `${t.eps.length} episodes` : "1 episode" }),
     el("ul", {}, ...t.eps.map(([s, e, name]) => el("li", {}, el("span", { textContent: `S${s} E${e}` }), name))));
   const here = lines.filter(l => l.titles.includes(id));
-  $("i-lines-h").textContent = here.length ? "Storylines in this one" : t.eps ? "Not part of a longer storyline" : "This one stands on its own";
+  $("i-lines-h").textContent = here.length ? page.plain ? "Series" : "Storylines in this one" : t.eps ? "Not part of a longer storyline" : "This one stands on its own";
   $("i-lines").replaceChildren(...here.map(l => {
     const swatch = el("i", { className: l.double ? "dbl" : "" }), ids = inOrder(l);
     const b = el("button", { type: "button", onclick: () => { openLine = openLine === l ? null : l; showLine(true); } },

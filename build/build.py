@@ -11,9 +11,11 @@ WID, HEI = P.get('width', 6912), P.get('height', 2304); WIDE = P.get('key') == '
 BG, INK, SUB = '#11161E', '#F3F5F7', '#B4BECA'
 W, H, CAPH, LP, PASS = 182, 273, 98, P.get('step', 16), P.get('gap', 33)      # poster size, caption height, line spacing
 ARCMAP = hasattr(m, 'EPISODES')      # one show's own chart: cards are story arcs, with episodes instead of ratings
+PLAIN = P.get('plain')               # games or film series: a name and a year under each picture, no ratings
+if PLAIN: W, H = P.get('card', (W, H))
 if ARCMAP: W = 420                   # arcs are wide pictures, other films and series keep their posters
 dims = lambda n: (W, H) if not ARCMAP else (182, 273) if m.TITLES[n]['show'] == 'ext' else (420, 236)
-LBS, LBW, LBY = (30, 13.2, 37) if ARCMAP else (19, 8.6, 24)      # line label size, width per letter, height above the line
+LBS, LBW, LBY = (30, 13.2, 37) if ARCMAP else (24, 10.8, 30) if PLAIN else (19, 8.6, 24)      # line label size, width per letter, height above the line
 TOP, BOT, KEYC, KEYTOP = (352, P.get('bottom', HEI-330), 0, 0) if WIDE else (352, 2262, 5, 1480)
 esc = html.escape
 T = m.TITLES; COL = [c for _, c in m.COLUMNS]; HEAD = [h for h, _ in m.COLUMNS]
@@ -21,7 +23,8 @@ LINES = m.LINES; L = list(LINES); nodes = {l: LINES[l][2] for l in L}; MAIN = se
 col = {n: i for i, c in enumerate(COL) for n in c}
 lid = {l: f'l{i+1}' for i, l in enumerate(L)}
 TIERS = getattr(m, 'TIERS', None); TY = {n: y for _, t, y in TIERS or () for n in t}
-X0, X1 = (150, 58) if TIERS else (58, 58); pitch = (WID - X0 - X1 - W) / (len(COL) - 1); XL = [round(X0 + i*pitch) for i in range(len(COL))]
+X0, X1 = (150, 58) if TIERS else (58, 58); SPACE = [max([P.get('wide', {}).get(n, 0) for k in (i-1, i) for n in COL[k]]) if i else 0 for i in range(len(COL))]      # extra room before and after some titles
+pitch = (WID - X0 - X1 - W - sum(SPACE)) / (len(COL) - 1); XL = [round(X0 + i*pitch + sum(SPACE[:i+1])) for i in range(len(COL))]
 band = lambda v: ('#137A3A', '#ffffff') if v >= 7.5 else ('#9BE38B', '#0E1A10') if v >= 6.9 else ('#FFD84A', '#1D1600') if v >= 6.2 else ('#C92A2A', '#ffffff')
 
 # Metacritic's own ranges for films and TV: 61 and up is green, 40 to 60 is yellow, 39 and under is red.
@@ -52,6 +55,7 @@ def arc_released(n):
     s, e = min(t['eps']); return (AIRED[t['show']][s], e)
 
 def released(n):
+    if PLAIN: return T[n]['year']
     if ARCMAP: return arc_released(n)
     d = T[n]['released']
     if d == '2025 and 2026': return datetime(2025, 3, 4)
@@ -82,8 +86,10 @@ def lay(cols):
             else:
                 for q, l in enumerate(ls): ly[i][l] = (idx[i, j], (q - (len(ls)-1)/2)*LP)
     links = [(ly[i][l], ly[i+1][l]) for i in range(len(cols)-1) for l in ly[i] if l in ly[i+1]]
+    if P.get('lanes'): straight = 0      # one clean turn looks better than several small steps
+    else: straight = 1.2
     n0, k = len(idx), len(links); nv = n0 + 2*k
-    c = np.zeros(nv); c[n0:n0+k] = 1; c[n0+k:] = 1.2; rows, rhs = [], []
+    c = np.zeros(nv); c[n0:n0+k] = 1; c[n0+k:] = straight; rows, rhs = [], []
     for q, ((a, oa), (b, ob)) in enumerate(links):
         rows += [{a: 1, b: -1, n0+q: -1}, {a: -1, b: 1, n0+q: -1}, {n0+q: 1, n0+k+q: -1}]; rhs += [ob-oa, oa-ob, 160]
     ext = lambda b: (PASS/2, PASS/2) if b[0] == 'P' else (dims(b[1])[1]/2+22, dims(b[1])[1]/2+CAPH+10)
@@ -92,8 +98,10 @@ def lay(cols):
         for j, b in enumerate(cc):
             up, dn = ext(b)
             if TIERS and b[0] == 'N': bnd[idx[i, j]] = (TY[b[1]], TY[b[1]])
+            elif hasattr(m, 'PASS'): bnd[idx[i, j]] = (m.PASS[b[1], i],)*2
+            elif hasattr(m, 'OWN_ROW'): bnd[idx[i, j]] = (m.OWN_ROW[b[1]],)*2
             else: bnd[idx[i, j]] = (TOP+up-8, (KEYTOP if i < KEYC else BOT)-dn+8)
-            if j: rows.append({idx[i, j-1]: 1, idx[i, j]: -1}); rhs.append(-(ext(cc[j-1])[1]+up))
+            if j and not hasattr(m, 'PASS'): rows.append({idx[i, j-1]: 1, idx[i, j]: -1}); rhs.append(-(ext(cc[j-1])[1]+up))
     A = lil_matrix((len(rows), nv))
     for r, d in enumerate(rows):
         for a, v in d.items(): A[r, a] = v
@@ -101,7 +109,14 @@ def lay(cols):
     if s.status: return 1e9, None, None
     y = s.x
     return s.fun, {k: y[v] for k, v in idx.items()}, [{l: y[a]+o for l, (a, o) in d.items()} for d in ly]
-RS = json.load(open(f'sol_{name}.json')); sols = [parse(r) for r in RS]
+def own_rows():      # every line stays in its own row, so the layout needs no search
+    y, out = getattr(m, 'OWN_ROW', None) or {l: 0 for l in L}, ['0 0']
+    for i, c in enumerate(COL):
+        bl = [(TY[n], [99] + sorted((L.index(l) for l in L if n in nodes[l]), key=lambda k: y[L[k]])) for n in c]
+        bl += [(m.PASS[l, i] if hasattr(m, 'PASS') else y[l], [L.index(l)]) for l in L if not any(n in nodes[l] for n in c) and col[nodes[l][0]] < i < col[nodes[l][-1]]]
+        out += [str(len(bl))] + [f'{len(b)} ' + ' '.join(map(str, b)) for _, b in sorted(bl)]
+    return ['\n'.join(out)]
+RS = own_rows() if hasattr(m, 'OWN_ROW') or hasattr(m, 'PASS') else json.load(open(f'sol_{name}.json')); sols = [parse(r) for r in RS]
 cost, best = min((lay(c)[0] + 150*int(RS[i].split()[1]), i) for i, c in enumerate(sols))
 assert cost < 1e8, 'no layout fits'
 cols = sols[best]; _, by, LY = lay(cols)
@@ -113,7 +128,7 @@ out = []; add = out.append
 def box(x, y, w, h, style, inner='', attrs='aria-hidden="true"'): add(f'<div {attrs} style="left:{round(x)}px;top:{round(y)}px;width:{round(w)}px;height:{round(h)}px;{style}">{inner}</div>')
 def txt(x, y, s, size, weight=600, color=INK, attrs='', tag='div'): add(f'<{tag} {attrs} style="left:{round(x)}px;top:{round(y)}px;font-size:{size}px;font-weight:{weight};color:{color}">{esc(s)}</{tag}>')
 g = (pitch - W)/2
-edge = lambda i: 24 if i == 0 else WID-24 if i == len(COL) else round(XL[i] - g)
+edge = lambda i: 24 if i == 0 else WID-24 if i == len(COL) else round((XL[i-1] + W + XL[i])/2)
 AY = 254; spans = []
 for i, h in enumerate(HEAD):
     if spans and spans[-1][0] == h: spans[-1][2] = i
@@ -126,6 +141,10 @@ for q, (h, a, b) in enumerate(spans):
 lanes = []
 for q, (t, ids, y) in enumerate(TIERS or ()):
     if not t: continue
+    if P.get('lanes'):
+        box(24, y-H/2-40, WID-48, H+CAPH+56, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
+        lanes.append(f'<span class="lane" style="--y:{round(y-H/2-40)};--h:{H+CAPH+56}">{esc(t)}</span>')
+        continue
     if not ARCMAP: box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
     if ARCMAP: box(24, y-H/2-46, WID-48, 440, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
     if ARCMAP:      # the row's name stays in view while the chart scrolls
@@ -156,8 +175,8 @@ for i in range(len(COL)-1):
     mv = [(l, LY[i][l], LY[i+1][l]) for l in LY[i] if l in LY[i+1] and abs(LY[i][l]-LY[i+1][l]) > 70]
     for sg in (1, -1):
         grp = sorted([v for v in mv if (v[2]-v[1])*sg > 0], key=lambda v: -v[1]*sg); n = len(grp)
-        st = min(15, 50/(n-1)) if TIERS and n > 1 else min(12, 40/(n-1)) if n > 1 else 0
-        for q, v in enumerate(grp): OFF[i, v[0]] = (q-(n-1)/2)*st
+        st = min(15, max(50, XL[i+1]-XL[i]-W-50)/(n-1)) if TIERS and n > 1 else min(12, 40/(n-1)) if n > 1 else 0
+        for q, v in enumerate(grp): OFF[i, v[0]] = (q-(n-1)/2)*st if not hasattr(m, 'PASS') else sg*9
 MAYBE = col[P['maybe']] if P.get('maybe') else None      # only lines that end at Secret Wars are dashed
 def path(l):
     MB = MAYBE if nodes[l][-1] == 'sw' else None
@@ -223,8 +242,16 @@ if ARCMAP:
         add(f'''<button type="button" class="card mini" id="c-{n}" data-id="{n}" data-n="" style="left:{60+k%per*MW}px;top:{MY+48+k//per*MH}px"><span class="frame"><svg class="art" aria-hidden="true" width="162" height="91" viewBox="0 0 162 91">{poster(n, mot, pal, 162, 91, 0)}</svg></span><span class="cap"><span>{esc(t['title'])}</span></span><span class="mc">{episodes(n)}</span></button>''')
     print('stand-alone rows end at', MY+48+(len(m.MINOR)-1)//per*MH+60, 'key starts at', HEI-300)
     cards = {n: arc_card(n, t) for n, t in m.MAJOR.items()}
-else: assert set(m.METACRITIC) == set(T)
-for n, t in () if ARCMAP else T.items():
+elif not PLAIN: assert set(m.METACRITIC) == set(T)
+def plain_card(n, t):
+    s = m.BREAKS.get(n) or esc(t['title']); lum = sum(int(t['color'][k:k+2], 16)*w for k, w in ((1, .3), (3, .59), (5, .11))); keys = [lid[l] for l in L if n in nodes[l]] + group[n]
+    if '<br>' not in s and ': ' in s and len(s) > (24 if W > 200 else 17): s = s.replace(': ', ':<br>', 1)
+    longest = max(len(re.sub('<[^>]*>|&[a-z#0-9]+;', '', q)) for q in s.split('<br>')); room = (W-10)/.45
+    fs = m.SIZES.get(n) or max(min(21 if '<br>' in s or longest > 22 else 28, room/longest), 17 if longest*17*.45 > W-10 else 0)
+    soon = f'<b class="maybe">{t["tag"]}</b>' if t.get('tag') else ''; mot, pal, fig = t['art']; short = {'Straight to video': 'Video'}.get(t['note'], t['note'])
+    return f'''<button type="button" class="card" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{XL[col[n]]}px;top:{round(pos[n]-H/2)}px"><span class="frame"><svg class="art" aria-hidden="true" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{poster(n, mot, pal, W, H, fig)}</svg>{soon}</span><span class="cap" style="background:{t['color']};color:{'#0E131A' if lum > 115 else '#fff'};font-size:{fs:.1f}px"><span>{s}</span></span><span class="mc">{t['year']} · {esc(short)}</span></button>'''
+if PLAIN: cards = {n: plain_card(n, t) for n, t in T.items()}
+for n, t in () if ARCMAP or PLAIN else T.items():
     x, y = XL[col[n]], round(pos[n]-H/2); tv = t['kind'] == 'series'; bz = 10 if tv else 0; aw, ah = W-2*bz, H-2*bz; mot, pal, fig = t['art']
     s = m.BREAKS.get(n)
     if not s:
@@ -246,7 +273,7 @@ if name == 'starwars':      # a hint on the three posters that open their own ti
 txt(60, 42, P['h1'], 112, 800, tag='h1')
 txt(P['sub_x'], 60, P['sub'][0], 42); txt(P['sub_x'], 112, P['sub'][1], 42, 500, SUB)
 kx = 52; R = P.get('key_rows', 4)
-if WIDE: ky, kw, kh = HEI-300, WID-104, 236; kcol, ktop, rh = 640, 62, 42
+if WIDE: kh = P.get('keyh', 236); ky, kw = HEI-64-kh, WID-104; kcol, ktop, rh = P.get('key_cols', 640), 62, 42
 else: ky = KEYTOP+18; kw, kh = XL[KEYC]-46-kx, HEI-46-ky; kcol, ktop, rh = (kw-50)/2, 76, (kh-384)/R
 box(kx, ky, kw, kh, 'background:#0B0F15;border:2px solid #4A5867;border-radius:6px')
 txt(kx+32, ky+(10 if WIDE else 16), 'Storyline key', 46, 800, tag='h2')
@@ -256,25 +283,26 @@ for i, l in enumerate(L):
     add(f'<div class="ky" data-l="{lid[l]}" tabindex="0" role="button" style="left:{round(cx)}px;top:{round(cy-16)}px"><svg aria-hidden="true" width="80" height="20" viewBox="0 0 80 20"><path d="M0 10H66" stroke="{c}" stroke-width="{(14 if ARCMAP else 10) if l==lead else 7}"/>{core}<path d="M62 1 L79 10 L62 19Z" fill="{c}"/></svg>{esc(LINES[l][0])}</div>')
 if WIDE: lx, yy, q, ry = kx+32+math.ceil(len(L)/R)*kcol+130, ky+16, 480, ky+126; rx = lx
 else: lx, yy, q, ry = kx+38, ky+kh-274, (kw-64)/3, ky+kh-104; rx = kx+38; box(kx+32, yy-14, kw-64, 2, 'background:#4A5867')
-LEGEND = (('Story arc', 'Click for its episodes', ' arc'), ('Other film or series', 'White bezel for series', ' tv'), ('Main story', 'White line and yellow outlines', ' main')) if ARCMAP else (('Film', 'No border. Dates are in the pop-ups', ''), *([(P['series'], 'White bezel', ' tv')] if any(t.get('kind') == 'series' for t in T.values()) else []), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))
+LEGEND = () if PLAIN else (('Story arc', 'Click for its episodes', ' arc'), ('Other film or series', 'White bezel for series', ' tv'), ('Main story', 'White line and yellow outlines', ' main')) if ARCMAP else (('Film', 'No border. Dates are in the pop-ups', ''), *([(P['series'], 'White bezel', ' tv')] if any(t.get('kind') == 'series' for t in T.values()) else []), ('Main story', 'Yellow outline: needed to follow the central plot', ' main'))
 for i, (a, b, cls) in enumerate(LEGEND):
     attrs = f'class="lg" data-l="{lid["MS"] if ARCMAP else "main"}" tabindex="0" role="button"' if cls == ' main' else 'class="lg"'
     add(f'<div {attrs} style="left:{round(lx+i*q)}px;top:{round(yy+10)}px;width:{round(q-22)}px"><i class="sw{cls}"></i><span><b>{a}</b><br>{b}</span></div>')
 if WIDE: rx, ry, rg = lx+len(LEGEND)*q+40, ky+22, 50
 else: ry, rg = ky+kh-138, 50
-for r, (head, fn, items) in enumerate(() if ARCMAP else (('IMDb', band, ((8, '★ 7.5 and up'), (7, '★ 6.9 to 7.4'), (6.5, '★ 6.2 to 6.8'), (5, '★ 6.1 and under'))), ('Metacritic', mc_band, ((70, '61 and up'), (50, '40 to 60'), (30, '39 and under'))))):
+for r, (head, fn, items) in enumerate(() if ARCMAP or PLAIN else (('IMDb', band, ((8, '★ 7.5 and up'), (7, '★ 6.9 to 7.4'), (6.5, '★ 6.2 to 6.8'), (5, '★ 6.1 and under'))), ('Metacritic', mc_band, ((70, '61 and up'), (50, '40 to 60'), (30, '39 and under'))))):
     txt(rx, ry+r*rg+5, head, 27, 700)
     for i, (v, lab) in enumerate(items):
         box(rx+152+i*250, ry+r*rg, 232, 40, f'border-radius:5px;background:{fn(v)[0]};color:{fn(v)[1]};font-size:24px;line-height:40px;font-weight:700;text-align:center', lab, f'class="{head.lower()}"')
-if WIDE: [txt(rx, ky+(30 if ARCMAP else 134)+31*k, t, 23, 500, SUB) for k, t in enumerate(P['note'])]
+if WIDE: [txt(rx, ky+(30 if ARCMAP or PLAIN else 134)+31*k, t, 23, 500, SUB) for k, t in enumerate(P['note'])]
 else: txt(kx+32, ky+kh-33, P['note'], 21, 500, SUB)
 if MAYBE is not None: add(f'<div class="dashkey" style="left:{kx+kw+24 if not WIDE else WID-900}px;top:{HEI-(100 if not WIDE else 52)}px"><svg aria-hidden="true" width="92" height="20" viewBox="0 0 92 20"><path d="M0 10H92" stroke="#F3F5F7" stroke-width="7" stroke-dasharray="16 11"/></svg>Dashed: may continue in Secret Wars, not confirmed</div>')
-add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">{'Episode images from <a href="https://www.tvmaze.com">TVmaze</a>. ' if ARCMAP else ''}Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>')
+add(f'<p class="credit" style="left:{kx if WIDE else kx+kw+24}px;top:{HEI-(46 if WIDE else 58)}px">{P['credit'] if PLAIN else ''}{'Episode images from <a href="https://www.tvmaze.com">TVmaze</a>. ' if ARCMAP else ''}{'' if PLAIN else 'Poster images from <a href="https://www.themoviedb.org">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.'}</p>')
 
 # ---------- highlight rules ----------
 def rules(state):      # state(k) is the selector for "k is lit"
     dim = ',\n'.join(f'{state(k)} :is(.card:not([data-n~="{k}"]),.ln:not([data-l="{k}"]),.lb:not([data-l="{k}"]),.ky:not([data-l="{k}"])' + (f',.ph:not([data-l="{k}"])' if k[0] == 'p' else '') + ')'
         for k in [lid[l] for l in L] + [f'p{q+1}' for q in range(len(m.GROUPS))])
+    if PLAIN: return f'{dim}{{opacity:.1}}\n'
     return f'{dim}{{opacity:.1}}\n{state("main")} .card:not(.main){{opacity:.1}}\n{state("main")} :is(.ln,.lb,.ky):not([data-l="{lid[lead]}"]){{opacity:.3}}\n'
 hl = rules(lambda k: f'.map[data-pin="{k}"]') + '@media (hover:hover){\n' + rules(lambda k: f'.map:not([data-pin]):has([data-l="{k}"]:hover)') + '}\n'
 fonts = ''.join("@font-face{font-family:'Barlow Condensed';font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (w, base64.b64encode(open(f'fonts/barlow-condensed-latin-{w}-normal.woff2', 'rb').read()).decode()) for w in (500, 600, 700, 800))
@@ -286,6 +314,9 @@ ALSO = {'mcu': ('marvel-multiverse.html', 'See the X-Men and Spider-Man multiver
 if name in ALSO: SHARED = importlib.import_module('multiverse').MCU
 SHOWPAGE = {'tcw': 'star-wars-clone-wars.html', 'bb': 'star-wars-bad-batch.html', 'reb': 'star-wars-rebels.html'}
 def info(n, t):
+    if PLAIN:
+        a = m.ALSO.get(n) if hasattr(m, 'ALSO') else None
+        return dict(t=t['title'], about=t['about'], poster=t['poster'], kind='Film', show=t['show'], color=t['color'] if t['color'] != '#FFFFFF' else '#465566', date=f"{t['year']}, {t['note']}") | (dict(link=dict(href=a[0], text=a[1])) if a else {})
     if ARCMAP:
         nm, c = m.SHOWS[t['show']]; x = t['show'] == 'ext'; k = m.starwars.TITLES[t['main']] if x else None
         d = dict(t=t['title'], about=t['about'], poster=t['poster'], kind={'film': 'Film', 'series': 'Series'}[k['kind']] if x else 'Arc', date=k['released'] if x else episodes(n))
@@ -296,12 +327,17 @@ def info(n, t):
     return d | also | (dict(link=dict(href=SHOWPAGE[n], text='Open its own timeline'), open=SHOWPAGE[n]) if name == 'starwars' and n in SHOWPAGE else {})
 from stories import STORIES
 def story(l):
-    s = STORIES.get(name, {}).get(l) or (STORIES['shows'].get(l) if ARCMAP else None); assert s, f'stories.py has no summary for {name} {l}'; return s
-data = dict(page={k: P[k] for k in ('short', 'count', 'order')} | dict(main=None if ARCMAP else story('main'), fit=P['bottom'] if ARCMAP else HEI), story=chart if name == 'multiverse' else list(T), release=rel,
+    s = getattr(m, 'STORIES', {}).get(l) or STORIES.get(name, {}).get(l) or (STORIES['shows'].get(l) if ARCMAP else None); assert s, f'stories.py has no summary for {name} {l}'; return s
+data = dict(page={k: P[k] for k in ('short', 'count', 'order')} | dict(main=None if ARCMAP or PLAIN else story('main'), fit=P.get('fit') or (P['bottom'] if ARCMAP else HEI), tall=ARCMAP or 'fit' in P, plain=PLAIN), story=chart if name == 'multiverse' else list(T), release=rel,
     titles={n: info(n, t) for n, t in T.items()},
     lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, story=story(l), keys=(m.KEYS if hasattr(m, 'KEYS') else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l]) for l in L])
-nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('marvel-multiverse.html', 'X-Men &amp; Spider-Man'), ('star-wars.html', 'Star Wars'))))
+nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('marvel-multiverse.html', 'X-Men &amp; Spider-Man'), ('star-wars.html', 'Star Wars'), ('nintendo.html', 'Nintendo'), ('disney.html', 'Disney &amp; Pixar'))))
 page = open('page.html').read()
 if ARCMAP: page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('<div class="tools">', '<div class="tools">\n<a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>')
-for k, v in dict(LANES=f'<div class="lanes">{"".join(lanes)}</div>' if lanes else '', TITLE=P['title'], ABOUT=esc(P['sub'][0]), FONTS=fonts, CSS=open('page.css').read().replace('2304px', f'{HEI}px').replace('6912px', f'{WID}px').replace('72in 24in', f'{WID/96:g}in {HEI/96:g}in'), HIGHLIGHT=hl, MAP='\n'.join(out), NAV=nav, DATA=json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), JS=open('page.js').read().replace('W = 6912, H = 2304', f'W = {WID}, H = {HEI}')).items(): page = page.replace('{{'+k+'}}', v)
+if PLAIN:
+    page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('id="main"', 'id="main" hidden').replace('<body>', f'<body class="{PLAIN}">')
+    if 'back' in P: page = page.replace('<div class="tools">', f'<div class="tools">\n<a class="back" id="back" href="{P["back"][0]}" title="Or press Escape"><span aria-hidden="true">&larr;</span> {P["back"][1]}</a>')
+heads = ''.join(f'<span style="--x:{edge(a)};--w:{edge(b+1)-edge(a)};background:{"#2C3847" if q%2==0 else "#232D3A"}">{esc(h)}</span>' for q, (h, a, b) in enumerate(spans)) if P.get('lanes') else ''
+CARDCSS = f'.card{{width:{W}px;height:{H}px}}.frame>*{{width:{W}px;height:{H}px}}.cap{{top:{H+12}px;width:{W}px}}.mc{{top:{H+61}px;width:{W}px}}' if PLAIN else ''
+for k, v in dict(LANES=(f'<div class="heads">{heads}</div>' if heads else '') + (f'<div class="lanes">{"".join(lanes)}</div>' if lanes else ''), TITLE=P['title'], ABOUT=esc(P['sub'][0]), FONTS=fonts, CSS=open('page.css').read().replace('2304px', f'{HEI}px').replace('6912px', f'{WID}px').replace('72in 24in', f'{WID/96:g}in {HEI/96:g}in'), HIGHLIGHT=CARDCSS + hl, MAP='\n'.join(out), NAV=nav, DATA=json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), JS=open('page.js').read().replace('W = 6912, H = 2304', f'W = {WID}, H = {HEI}')).items(): page = page.replace('{{'+k+'}}', v)
 open(f'../{P["file"]}', 'w').write(page); print(P['file'], len(page)//1024, 'KB')
