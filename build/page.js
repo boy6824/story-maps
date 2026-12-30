@@ -105,12 +105,12 @@ function choose(near, x, y) {
 
 // Phones also get every storyline as a row of buttons above Options.
 $("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if (map.dataset.pin) reveal(l); })));
-function reveal(line) {                                     // scroll to the closest title if none is on screen
+function reveal(line, now) {                                     // scroll to the closest title if none is on screen
   const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
   const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
   if (spots.some(s => s.left >= v.left && s.right <= v.right)) return;
   const s = spots.sort((a, b) => Math.abs(a.left - mid) - Math.abs(b.left - mid))[0];
-  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: calm.matches ? "auto" : "smooth" });
+  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: now || calm.matches ? "auto" : "smooth" });
 }
 map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
@@ -230,7 +230,7 @@ function carry() {
   const line = carry();
   if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
   else if (saved && !saved.fitted && !(arrived && $("back"))) goTo(saved.cx, saved.cy, saved.zoom);
-  else if (line) reveal(line);
+  else if (line) reveal(line, true);
   if (key) history.replaceState(null, "", location.pathname + location.search);
 }
 addEventListener("pageshow", e => { if (e.persisted) carry(); });

@@ -204,7 +204,7 @@ dialog.bare .sheet{width:100%}
 .tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
 .open .options{display:grid}
-.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
+.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1 1 auto;padding-inline:6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media print{.tools,.back,dialog{display:none}.view{position:static;overflow:visible}.view,.stage{--z:1!important}}
@@ -404,7 +404,7 @@ dialog.bare .sheet{width:100%}
 <div class="tools">
 <div id="strip" role="group" aria-label="Storylines"></div>
 <div class="options" id="options">
-<nav aria-label="Charts"><a href="index.html">MCU</a><a href="star-wars.html" aria-current=page>Star Wars</a></nav>
+<nav aria-label="Charts"><a href="index.html">MCU</a><a href="marvel-multiverse.html">X-Men &amp; Spider-Man</a><a href="star-wars.html" aria-current=page>Star Wars</a></nav>
 <button type="button" id="main" aria-pressed="false">Main story</button>
 <button type="button" id="style">Simple posters</button>
 <button type="button" class="switch" id="c-imdb" aria-pressed="true">IMDb colors</button>
@@ -547,12 +547,12 @@ function choose(near, x, y) {
 
 // Phones also get every storyline as a row of buttons above Options.
 $("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if (map.dataset.pin) reveal(l); })));
-function reveal(line) {                                     // scroll to the closest title if none is on screen
+function reveal(line, now) {                                     // scroll to the closest title if none is on screen
   const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
   const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
   if (spots.some(s => s.left >= v.left && s.right <= v.right)) return;
   const s = spots.sort((a, b) => Math.abs(a.left - mid) - Math.abs(b.left - mid))[0];
-  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: calm.matches ? "auto" : "smooth" });
+  view.scrollBy({ left: s.left + s.width / 2 - mid, top: s.top + s.height / 2 - v.top - v.height / 2, behavior: now || calm.matches ? "auto" : "smooth" });
 }
 map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
@@ -672,7 +672,7 @@ function carry() {
   const line = carry();
   if (titles[key]) { goTo(...spotOf(key), .5); if (lines.some(l => l.titles.includes(key))) $("c-" + key).focus({ preventScroll: true }); }
   else if (saved && !saved.fitted && !(arrived && $("back"))) goTo(saved.cx, saved.cy, saved.zoom);
-  else if (line) reveal(line);
+  else if (line) reveal(line, true);
   if (key) history.replaceState(null, "", location.pathname + location.search);
 }
 addEventListener("pageshow", e => { if (e.persisted) carry(); });

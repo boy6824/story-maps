@@ -191,7 +191,7 @@ dialog.bare .sheet{width:100%}
 .tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
 .open .options{display:grid}
-.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1}
+.options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1 1 auto;padding-inline:6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media print{.tools,.back,dialog{display:none}.view{position:static;overflow:visible}.view,.stage{--z:1!important}}

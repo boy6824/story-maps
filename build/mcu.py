@@ -428,7 +428,8 @@ TITLES = {'tfa': {'title': 'Captain America: The First Avenger',
          'rating': 7.8,
          'art': ('skyline', '#4A6FB8', 0),
          'poster': '/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg',
-         'about': 'Nobody remembers Peter Parker, and he has given himself fully to being Spider-Man. A new threat in New York shows him the cost.'},
+         'about': 'Nobody remembers Peter Parker, and he has given himself fully to being Spider-Man. A new threat in New York shows him the cost. '
+                  'The extended version adds a scene with Doctor Strange that leads into Doomsday.'},
  'vq': {'title': 'VisionQuest',
         'kind': 'series',
         'released': 'Oct 13, 2026',
@@ -552,7 +553,7 @@ GROUP_LABEL = {'tfa': 'Phase 1',
 
 # Storylines: key: (name, color, titles from left to right).
 LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw', 'eg', 'bnw', 'tb', 'dd', 'sw']),
- 'DM': ('Road to Doomsday', '#39FF14', ['eg', 'wv', 'lo1', 'sc', 'mom', 'lo2', 'dw', 'bnw', 'tb', 'ff', 'dd', 'sw']),
+ 'DM': ('Road to Doomsday', '#39FF14', ['eg', 'wv', 'lo1', 'sc', 'mom', 'wf', 'lo2', 'dw', 'bnw', 'tb', 'ff', 'dd', 'sw']),
  'IM': ('Iron Man', '#F0453E', ['im', 'im2', 'av', 'im3', 'aou', 'cw', 'hc', 'iw', 'eg', 'ffh', 'dd', 'sw']),
  'CA': ('Captain America', '#4C86FF', ['tfa', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'faws', 'bnw', 'dd', 'sw']),
  'TH': ('Thor', '#5CD0F5', ['thor', 'av', 'tdw', 'aou', 'rag', 'iw', 'eg', 'lt', 'dd']),
@@ -562,7 +563,7 @@ LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw'
  'BW': ('Black Widow', '#A9B4C2', ['im2', 'av', 'tws', 'aou', 'cw', 'iw', 'eg', 'bw']),
  'NA': ('New Avengers', '#F2EBDD', ['faws', 'bw', 'hk', 'tb', 'dd', 'sw']),
  'WK': ('Wakanda', '#8F68F5', ['cw', 'bp', 'iw', 'eg', 'faws', 'wf', 'dd', 'sw']),
- 'DS': ('Doctor Strange', '#E052E8', ['ds', 'iw', 'eg', 'nwh', 'mom', 'sw']),
+ 'DS': ('Doctor Strange', '#E052E8', ['ds', 'iw', 'eg', 'nwh', 'mom', 'bnd', 'sw']),
  'WV': ('Wanda and Vision', '#FF9CC6', ['aou', 'cw', 'iw', 'eg', 'wv', 'mom', 'ag', 'vq', 'sw']),
  'SP': ('Spider-Man', '#FF7F32', ['cw', 'hc', 'iw', 'eg', 'ffh', 'nwh', 'bnd', 'sw']),
  'ST': ('Daredevil and street level', '#C08048', ['hk', 'sh', 'ec', 'dd1', 'bnd']),
@@ -574,6 +575,9 @@ LINES = {'AV': ('The Avengers', '#FFFFFF', ['im', 'im2', 'av', 'aou', 'cw', 'iw'
  'TS': ('Trevor Slattery', '#DDB48E', ['im3', 'sc', 'wm']),
  'CE': ('Celestials', '#D98E7A', ['et', 'bnw']),
  'IH': ('Ironheart', '#FF8088', ['wf', 'ih'])}
+
+# A storyline you have lit stays lit on the X-Men and Spider-Man chart.
+KEYS = {'MV': ['multiverse', 'doomsday'], 'DM': ['doomsday', 'multiverse'], 'SP': ['spiderman']}
 
 # Shorter names for the labels on the lines.
 SHORT = {'AM': 'Ant-Man', 'MV': 'Multiverse and TVA', 'ST': 'Daredevil'}

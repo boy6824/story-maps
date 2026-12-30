@@ -1,8 +1,9 @@
 # Story maps
 
-Interactive charts of the Marvel Cinematic Universe and Star Wars. Every film and series is linked to the storylines that run through it.
+Interactive charts of the Marvel Cinematic Universe, the X-Men and Spider-Man multiverse, and Star Wars. Every film and series is linked to the storylines that run through it.
 
 - `index.html`: the MCU. 55 films and series in release order, 23 storylines. Lines are dashed where they may carry on into *Avengers: Secret Wars*, which isn't confirmed.
+- `marvel-multiverse.html`: the X-Men, Deadpool and Spider-Man films from outside the MCU, and how they lead into *No Way Home*, *Deadpool & Wolverine* and *Avengers: Doomsday*. 34 films in release order, 11 storylines.
 - `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with series on one row and every film on the other. 11 storylines.
 - `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Columns are seasons, rows are kinds of story, and the white line is the main story. A storyline you have lit stays lit when you move to another show. Click the show's poster on the Star Wars chart to open it.
 
@@ -30,12 +31,13 @@ On a Windows PC, run `Start website.bat` and open the address it shows on a phon
 
 ## Change it
 
-The titles, dates, ratings, descriptions and storylines are in `build/mcu.py` and `build/starwars.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
+The titles, dates, ratings, descriptions and storylines are in `build/mcu.py`, `build/multiverse.py` and `build/starwars.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
 
 ```
 cd build
 pip install numpy scipy
 python3 build.py mcu
+python3 build.py multiverse
 python3 build.py starwars
 python3 build.py clone_wars
 python3 build.py bad_batch
@@ -55,6 +57,7 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 ## What's included
 
 - MCU: every film, plus the live-action Disney+ series. Loki is split by season.
+- X-Men and Spider-Man multiverse: every X-Men and Deadpool film, the Spider-Man films, *Venom* and *Morbius*. *Madame Web*, *Kraven the Hunter*, the older *Fantastic Four* films, *Blade*, *Daredevil* and *Elektra* are left out.
 - Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
 - Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
 - Loki seasons share the series rating on IMDb.
