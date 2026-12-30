@@ -74,7 +74,7 @@ body:not(.simple) .has .art{display:none}
 .tools [aria-current]{background:#33445A;border-color:#8FA6BF}
 
 #strip{display:none}
-#story{position:fixed;z-index:11;right:16px;bottom:78px;width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
+#story{position:fixed;z-index:11;right:16px;bottom:calc(var(--bar,46px) + 34px);width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
 #story[hidden]{display:none}
 #s-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;padding:10px 12px 11px 14px;border:0;background:none;text-align:left}
 #s-head:hover{background:#1B2430}
@@ -84,7 +84,7 @@ body:not(.simple) .has .art{display:none}
 [aria-expanded=true]>#s-more svg{transform:none}
 #s-tease{grid-column:1/-1;color:#C9D2DC;font-size:18px;line-height:1.25;font-weight:500}
 [aria-expanded=true]>#s-tease{display:none}
-#s-body{max-height:min(52vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:0 14px 14px}
+#s-body{max-height:min(460px,calc(100dvh - var(--bar,46px) - 110px));overflow-y:auto;overscroll-behavior:contain;padding:0 14px 14px}
 #s-body p{margin:0;font-size:20px;line-height:1.35;font-weight:500}
 #s-body h3{margin:14px 0 6px;font-size:18px;font-weight:700;color:#B4BECA}
 #s-stops{display:grid;gap:4px;margin:0;padding:0;list-style:none}
@@ -213,9 +213,9 @@ dialog.bare .sheet{width:100%}
 #more svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s ease}
 #more[aria-expanded=true] svg{transform:none}
 .zoom{padding:0}
-body:has(#story:not([hidden])) .view::after{content:"";display:block;height:118px}
-#story{left:8px;right:8px;bottom:calc(var(--bar,60px) + 8px);width:auto}
-#s-body{max-height:calc(100dvh - var(--bar,60px) - 130px)}
+body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130px}
+#story{left:8px;right:8px;bottom:calc(var(--bar,60px) + 20px);width:auto}
+#s-body{max-height:calc(100dvh - var(--bar,60px) - 142px)}
 #strip{display:flex;gap:7px;margin:-8px -10px 0;padding:8px 10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 #strip::-webkit-scrollbar{display:none}
 .tools #strip button{flex:none;gap:9px;height:40px;padding:0 12px;border-color:#33445A;font-size:17px}
@@ -758,7 +758,7 @@ addEventListener("pagehide", () => {
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
   if (fitted) fit(); else showZoom(zoom);
-}).observe(tools);
+}).observe(tools, { box: "border-box" });
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");

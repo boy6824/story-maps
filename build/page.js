@@ -266,7 +266,7 @@ addEventListener("pagehide", () => {
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
   if (fitted) fit(); else showZoom(zoom);
-}).observe(tools);
+}).observe(tools, { box: "border-box" });
 
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
 const info = $("info"), big = info.querySelector(".big");
