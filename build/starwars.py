@@ -34,7 +34,6 @@ TITLES = {
 'aho': _t('Ahsoka', 'series', 'Aug 22, 2023', 7.4, ('ripples', '#A8B0BC', 1), 'eiJeWeCAEZAmRppnXHiTWDcCd3Q', "Ahsoka Tano and Sabine Wren race to stop the return of Grand Admiral Thrawn and to find their lost friend Ezra. It continues Rebels. Season 2 is due January 20, 2027."),
 'sc': _t('Skeleton Crew', 'series', 'Dec 2, 2024', 7.0, ('retro', '#3F8FA8', 0), 'srQbJhLRKoAwRrNN5ga7webPHbC', "Four kids find an old starship buried near home and get lost in the galaxy. Getting back means trusting a man who may or may not be a Jedi."),
 'mag': _t('The Mandalorian and Grogu', 'film', 'May 22, 2026', 6.7, ('arena', '#6E8A4E', 1), 'uwMKWjcNID0D9jjplsjkQS2OrB4', "Working for the New Republic, Din Djarin and Grogu are sent to rescue Rotta the Hutt, Jabba's son, in exchange for information about an Imperial warlord."),
-'res': _t('Resistance', 'series', '2018 to 2020', 5.3, ('comic', '#C05A3A', 1), 'xul6SG8rar3wkHPY8YusUtxcdlZ', "Pilot Kazuda Xiono goes undercover at a refueling station to spy on the First Order. It starts before The Force Awakens and runs past The Last Jedi."),
 'vii': _t('Episode VII: The Force Awakens', 'film', 'Dec 18, 2015', 7.7, ('burst', '#B0622E', 1), 'wqnLdwVXoBjKibFRR5U3y0aDUhs', "Thirty years on, Luke Skywalker is missing and the First Order is rising. A scavenger called Rey and a runaway stormtrooper are pulled into the search for him."),
 'viii': _t('Episode VIII: The Last Jedi', 'film', 'Dec 15, 2017', 6.8, ('fracture', '#A8322E', 1), 'kOVEVeg59E0wsnXmF9nrh6OmWII', "Rey finds Luke, who wants nothing more to do with the Jedi. The Resistance runs for its life, and Rey and Kylo Ren find they have a connection."),
 'ix': _t('Episode IX: The Rise of Skywalker', 'film', 'Dec 20, 2019', 6.3, ('dawn', '#4A5F9C', 1), 'db32LaOibwEliAmSL2jjDF6oDdj', "An old enemy returns, and the Resistance makes its last stand. Rey learns where she comes from and has to choose who she wants to be."),
@@ -44,7 +43,7 @@ TITLES = {
 COLUMNS = [('132 BBY', ['aco']), ('32 BBY', ['i']), ('22 BBY', ['ii']), ('22 BBY', ['cwf']), ('22 to 19 BBY', ['tcw']), ('19 BBY', ['iii']),
     ('Many years', ['tales']), ('19 BBY', ['bb']), ('About 18 BBY', ['maul']), ('13 to 9 BBY', ['solo', 'obi']), ('5 to 0 BBY', ['and']), ('5 to 0 BBY', ['reb']),
     ('0 BBY', ['ro']), ('0 BBY', ['iv']), ('3 ABY', ['v']), ('4 ABY', ['vi']), ('9 ABY', ['man']), ('9 ABY', ['bbf']), ('After 9 ABY', ['man3']), ('After 9 ABY', ['aho']),
-    ('After 9 ABY', ['sc']), ('After 9 ABY', ['mag']), ('34 ABY', ['res', 'vii']), ('34 ABY', ['viii']), ('35 ABY', ['ix'])]
+    ('After 9 ABY', ['sc']), ('After 9 ABY', ['mag']), ('34 ABY', ['vii']), ('34 ABY', ['viii']), ('35 ABY', ['ix'])]
 
 # Rows, top to bottom: (name, titles, height of the row's middle on the chart).
 TIERS = [('TV series', [n for n, t in TITLES.items() if t['kind'] == 'series'], 660),
@@ -53,7 +52,7 @@ TIERS = [('TV series', [n for n, t in TITLES.items() if t['kind'] == 'series'], 
 # The colored bar at the top: (name, note, color, titles).
 GROUPS = [('High Republic', '', '#8A6A1F', ['aco']), ('Fall of the Jedi', 'the prequels and the Clone Wars', '#2F5F9E', ['i', 'ii', 'cwf', 'tcw', 'iii']),
     ('Reign of the Empire', 'the dark years', '#8E2F33', ['tales', 'bb', 'maul', 'solo', 'obi']), ('Age of Rebellion', 'the original trilogy', '#A3521F', ['and', 'reb', 'ro', 'iv', 'v', 'vi']),
-    ('The New Republic', 'the Mandalorian era', '#0F6B66', ['man', 'bbf', 'man3', 'aho', 'sc', 'mag']), ('Rise of the First Order', 'the sequels', '#5B3FA0', ['res', 'vii', 'viii', 'ix'])]
+    ('The New Republic', 'the Mandalorian era', '#0F6B66', ['man', 'bbf', 'man3', 'aho', 'sc', 'mag']), ('Rise of the First Order', 'the sequels', '#5B3FA0', ['vii', 'viii', 'ix'])]
 GROUP_LABEL = {n: g[0] for g in GROUPS for n in g[3]}
 
 # Storylines: key: (name, color, titles from left to right).
@@ -106,7 +105,6 @@ METACRITIC = {'aco': 67,
  'aho': 68,
  'sc': 72,
  'mag': 53,
- 'res': None,
  'vii': 80,
  'viii': 84,
  'ix': 53,

@@ -4,7 +4,7 @@ Interactive charts of the Marvel Cinematic Universe, the X-Men and Spider-Man mu
 
 - `index.html`: the MCU. 55 films and series in release order, 23 storylines. Lines are dashed where they may carry on into *Avengers: Secret Wars*, which isn't confirmed.
 - `marvel-multiverse.html`: how the X-Men, Deadpool and Spider-Man films from outside the MCU lead into *No Way Home*, *Deadpool & Wolverine* and *Avengers: Doomsday*. 26 films, 9 storylines. The two X-Men casts have a row each and join at *Days of Future Past*. Films are in release order, except *Logan*, which is set last.
-- `star-wars.html`: Star Wars. 27 films and series in story order, split by era, with series on one row and every film on the other. 11 storylines.
+- `star-wars.html`: Star Wars. 26 films and series in story order, split by era, with series on one row and every film on the other. 11 storylines.
 - `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Columns are seasons, rows are kinds of story, and the white line is the main story. A storyline you have lit stays lit when you move to another show. Click the show's poster on the Star Wars chart to open it.
 
 ## Use it
@@ -58,7 +58,7 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 
 - MCU: every film, plus the live-action Disney+ series. Loki is split by season.
 - X-Men and Spider-Man multiverse: the X-Men, Deadpool and live-action Spider-Man films. *The New Mutants*, the *Venom* films, *Morbius*, *Madame Web*, *Kraven the Hunter*, the *Spider-Verse* films, the older *Fantastic Four* films, *Blade*, *Daredevil* and *Elektra* are left out.
-- Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
+- Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Resistance*, *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
 - Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
 - Loki seasons share the series rating on IMDb.
 - The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
