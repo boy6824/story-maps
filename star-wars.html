@@ -67,14 +67,14 @@ body:not(.simple) .has .art{display:none}
 .tools .switch[aria-pressed=true]{background:#0B0F15;color:#F3F5F7}
 .tools .switch[aria-pressed=true]:hover{background:#232D3A}
 .switch[aria-pressed=true]::before{border-color:#00CE7A;background:#00CE7A}
-.tools button,.tools a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid #4A5867;border-radius:8px;background:#0B0F15;color:#F3F5F7;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap}
-.tools button:hover,.tools a:hover{background:#232D3A}
+.tools button:where(:not(#story *)),.tools a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 14px;border:1px solid #4A5867;border-radius:8px;background:#0B0F15;color:#F3F5F7;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap}
+.tools button:where(:not(#story *)):hover,.tools a:hover{background:#232D3A}
 .tools [aria-pressed=true]{background:#F2DE94;color:#11161E}
 .tools [aria-pressed=true]:hover{background:#FAEFC0}
 .tools [aria-current]{background:#33445A;border-color:#8FA6BF}
 
 #strip{display:none}
-#story{position:fixed;z-index:11;right:16px;bottom:calc(var(--bar,46px) + 34px);width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
+#story{position:absolute;right:0;bottom:calc(100% + 18px);pointer-events:auto;width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
 #story[hidden]{display:none}
 #s-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;padding:10px 12px 11px 14px;border:0;background:none;text-align:left}
 #s-head:hover{background:#1B2430}
@@ -214,7 +214,7 @@ dialog.bare .sheet{width:100%}
 #more[aria-expanded=true] svg{transform:none}
 .zoom{padding:0}
 body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130px}
-#story{left:8px;right:8px;bottom:calc(var(--bar,60px) + 20px);width:auto}
+#story{left:8px;right:8px;bottom:calc(100% + 14px);width:auto}
 #s-body{max-height:calc(100dvh - var(--bar,60px) - 142px)}
 #strip{display:flex;gap:7px;margin:-8px -10px 0;padding:8px 10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 #strip::-webkit-scrollbar{display:none}
@@ -222,7 +222,7 @@ body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130p
 .tools #strip button[aria-pressed=true]{border-color:var(--c);background:#2C3847;color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
 #strip button[aria-pressed=true]::after{content:"\00D7";font-size:22px;line-height:1}
 #slider{flex:1;min-width:0;height:44px;margin:0 2px}
-.tools button,.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
+.tools button:where(:not(#story *)),.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
 .open .options{display:grid}
 .options nav{grid-column:1/-1;margin:0;gap:8px}.options nav a{flex:1 1 auto;padding-inline:6px}
@@ -422,6 +422,10 @@ body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130p
 </div>
 </main>
 <div class="tools">
+<section id="story" aria-label="About this storyline" hidden>
+<button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
+<div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
+</section>
 <div id="strip" role="group" aria-label="Storylines"></div>
 <div class="options" id="options">
 <nav aria-label="Charts"><a href="index.html">MCU</a><a href="marvel-multiverse.html">X-Men &amp; Spider-Man</a><a href="star-wars.html" aria-current=page>Star Wars</a></nav>
@@ -438,10 +442,6 @@ body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130p
 <button type="button" data-z="fit">Fit</button>
 </div>
 </div>
-<section id="story" aria-label="About this storyline" hidden>
-<button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
-<div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
-</section>
 <div id="choose" role="group" aria-label="Storylines here" hidden></div>
 <dialog id="info" aria-labelledby="i-title">
 <div class="sheet">

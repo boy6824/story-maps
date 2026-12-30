@@ -21,6 +21,10 @@
 </div>
 </main>
 <div class="tools">
+<section id="story" aria-label="About this storyline" hidden>
+<button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
+<div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
+</section>
 <div id="strip" role="group" aria-label="Storylines"></div>
 <div class="options" id="options">
 <nav aria-label="Charts">{{NAV}}</nav>
@@ -37,10 +41,6 @@
 <button type="button" data-z="fit">Fit</button>
 </div>
 </div>
-<section id="story" aria-label="About this storyline" hidden>
-<button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
-<div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
-</section>
 <div id="choose" role="group" aria-label="Storylines here" hidden></div>
 <dialog id="info" aria-labelledby="i-title">
 <div class="sheet">
