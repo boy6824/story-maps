@@ -62,10 +62,10 @@ addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; if (!e
 map.addEventListener("click", e => {
   if (e.target.closest("a")) return;
   const card = e.target.closest(".card"), label = e.target.closest(".ky,.lb,.ph,.lg");
-  if (!touch) return card ? select(card.dataset.id, e.target.closest(".cap,.mc")) : pin(e.target.closest("[data-l]")?.dataset.l);
+  if (!touch) return card ? select(card.dataset.id, e.target.closest(".cap,.mc,.rt")) : pin(e.target.closest("[data-l]")?.dataset.l);
   const { x, y } = finger;                                  // phones move a tap onto the closest button, so use the real spot
   const on = box => { const r = box.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
-  if (card && [...card.children].some(on)) return select(card.dataset.id, [...card.querySelectorAll(".cap,.mc")].some(on));
+  if (card && [...card.children].some(on)) return select(card.dataset.id, [...card.querySelectorAll(".cap,.mc,.rt")].some(on));
   if (label && on(label)) return pin(label.dataset.l);
   const near = linesNear(x, y);
   if (!near.length && card) return openInfo(card.dataset.id);

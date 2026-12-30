@@ -70,7 +70,7 @@ for name, ids in ROWS:
         if LINES[l][2][0] in ids: PASS[l, c] = y if lane is None else y - 158 - 14 - lane*LANE
 _b = _y + 20
 PAGE = dict(file='disney.html', short='Disney', title='Disney and Pixar film series', h1='Disney and Pixar film series', sub_x=1480,
-    sub=['Every series here has at least two films, by the year they came out. Disney Animation and its remakes are on top, then Pixar, then live action.', 'Each color is one series. Click a color to follow it, or click a poster for more.'],
+    sub=['Every series here has at least two films, by the year they came out. The three categories are Disney Animation with its remakes, then Pixar, then live action.', 'Each color is one series. Click a color to follow it, or click a poster for more.'],
     lead=None, step=16, gap=31, key='wide', key_rows=7, key_cols=430, plain='film', lanes=True, fit=2430, series='', count='Film', order='release', about='Disney', width=150 + 58 + 182 + (len(COLUMNS)-1)*262, bottom=_b, height=_b + 450, keyh=356,
     credit='Poster images from <a href="https://www.themoviedb.org">TMDB</a> and <a href="https://en.wikipedia.org">Wikipedia</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.',
     note=['Marvel and Star Wars have their own charts.', 'Unofficial fan-made chart.'])

@@ -139,18 +139,23 @@ for q, (h, a, b) in enumerate(spans):
     if q % 2 == 0: box(edge(a), AY+58, edge(b+1)-edge(a), HEI-AY-(82 if not WIDE else 374), 'background:#171E28')
 for q, (h, a, b) in enumerate(spans):
     box(edge(a), AY, edge(b+1)-edge(a), 58, f'background:{"#2C3847" if q%2==0 else "#232D3A"};font-size:{42 if len(h)<=6 or b>a else 34}px;line-height:58px;font-weight:700;text-align:center', esc(h), '')
-# rows
-lanes = []
+# rows. Neighbors with the same name become one tall category.
+lanes = []; BANDS = []
+if P.get('lanes'):
+    for t, _, y in TIERS:
+        a, b = y-H/2-40, y+H/2+CAPH+16
+        if BANDS and BANDS[-1][0] == t: BANDS[-1][2] = b
+        else: BANDS.append([t, a, b])
+for q, (t, a, b) in enumerate(BANDS):
+    box(24, a, WID-48, b-a, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
+    lanes.append(f'<span class="lane" style="--y:{round(a)};--h:{round(b-a)}"><b>{esc(t)}</b></span>')
 for q, (t, ids, y) in enumerate(TIERS or ()):
     if not t: continue
-    if P.get('lanes'):
-        box(24, y-H/2-40, WID-48, H+CAPH+56, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
-        lanes.append(f'<span class="lane" style="--y:{round(y-H/2-40)};--h:{H+CAPH+56}">{esc(t)}</span>')
-        continue
+    if BANDS: continue
     if not ARCMAP: box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
     if ARCMAP: box(24, y-H/2-46, WID-48, 440, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
     if ARCMAP:      # the row's name stays in view while the chart scrolls
-        lanes.append(f'<span class="lane" style="--y:{round(y-H/2-46)}">{esc(t)}</span>')
+        lanes.append(f'<span class="lane" style="--y:{round(y-H/2-46)}"><b>{esc(t)}</b></span>')
         continue
     box(24, y-H/2-34, 74, H+CAPH+44, 'background:#26323F;writing-mode:vertical-rl;transform:rotate(180deg);font-size:38px;line-height:74px!important;font-weight:700;text-align:center', esc(t), '')
 if hasattr(m, 'JOIN'):      # a panel that ties two rows together at one title
@@ -222,15 +227,14 @@ group = {n: [f'p{q+1}' for q, gr in enumerate(m.GROUPS) if n in gr[3]] for n in 
 if name == 'mcu': group['dd1'].append('p6')
 STAR = '<svg class="star" viewBox="0 0 24 24" role="img" aria-label="IMDb rating"><path d="M12 1.6 L15.2 8.6 L22.8 9.4 L17.1 14.5 L18.7 22 L12 18.2 L5.3 22 L6.9 14.5 L1.2 9.4 L8.8 8.6 Z"/></svg>'
 NOWRAP = ('Spider-Man:', 'Ant-Man', 'She-Hulk:', 'Season 1', 'Season 2', 'Vol. 2', 'Vol. 3')
-def critic(n):
-    v = m.METACRITIC[n]
-    if T[n]['rating'] is None: return T[n]['released']
-    if v is None: return 'No Metacritic score'
-    v = re.sub(r'Season (\d): (\d+)', r'S\1 \2', str(v)).replace(', ', ' · ')
-    return 'Metacritic <b>' + re.sub(r'(Jedi|Empire|Underworld): ', '', v) + '</b>'
-def mc_style(n):
-    c = mc_color(m.METACRITIC[n])
-    return f' style="background:{c[0]};color:{c[1]}"' if c else ''
+def strip(n, r):      # the two scores under a poster, each in its own color. Seasons with their own critic scores are listed.
+    v = m.METACRITIC[n]; c = mc_color(v); a, b = band(r)
+    if v is None: t = 'No critic score'
+    elif isinstance(v, int): t = f'Metacritic <b>{v}</b>'
+    else:
+        parts = re.findall(r'([^:,]+): (\d+)', v); one = [f'S{k.split()[-1]} <b>{x}</b>' if 'Season' in k else f'<b>{x}</b>' for k, x in parts]
+        t = ('Metacritic ' if len(one) == 1 else '' if 'Season' in v else 'Critics ') + ' · '.join(one)
+    return f'<span class="rt"><span class="im" style="background:{a};color:{b}">{STAR} {r:.1f}</span><span class="cr"' + (f' style="background:{c[0]};color:{c[1]}"' if c else '') + f'>{t}</span></span>'
 cards = {}
 def arc_card(n, t):
     ext = t['show'] == 'ext'; tv = ext and m.starwars.TITLES[t['main']]['kind'] == 'series'; w, h = dims(n); bz = 10 if tv else 0; mot, pal, fig = t['art']
@@ -249,7 +253,7 @@ def scores(n, t):      # the last strip under a game or film
     if t.get('tag'): return ''
     v = m.METACRITIC[n]; c = mc_color(v); st = f' style="background:{c[0]};color:{c[1]}"' if c else ''
     if PLAIN == 'game': return f'<span class="rt"><span class="cr"{st}>' + ('No Metacritic score' if v is None else 'Metacritic <b>' + ' · '.join(re.findall(r'\d+(?=,|$)', str(v))) + '</b>') + '</span></span>'
-    r = t['rating']; a, b = band(r); return f'<span class="rt"><span class="im" style="background:{a};color:{b}">{STAR} {r:.1f}</span><span class="cr"{st}>' + ('No critic score' if v is None else f'Metacritic <b>{v}</b>') + '</span></span>'
+    return strip(n, t['rating'])
 def plain_card(n, t):
     s = m.BREAKS.get(n) or esc(t['title']); lum = sum(int(t['color'][k:k+2], 16)*w for k, w in ((1, .3), (3, .59), (5, .11))); keys = [lid[l] for l in L if EXTRA.get(n, (n,))[0] in nodes[l]] + group[n]
     if '<br>' not in s and ': ' in s and len(s) > (24 if W > 200 else 17): s = s.replace(': ', ':<br>', 1)
@@ -266,12 +270,11 @@ for n, t in () if ARCMAP or PLAIN else T.items():
         for z in ('Far From Home', 'No Way Home', 'Brand New Day', 'Attorney at Law'): s = s.replace(' '+z, f'<br>{z}')
         if ': ' in s and '<br>' not in s: s = s.replace(': ', ':<br>', 1)
         for z in NOWRAP: s = s.replace(z, f'<span class="nw">{z}</span>')
-    longest = max(len(re.sub('<[^>]*>|&amp;', '', q)) + (5 if k == s.count('<br>') else 0) for k, q in enumerate(s.split('<br>')))
-    fs = 18.5 if longest <= 24 else max(15.5, 18.5*24.4/longest)
-    fs = m.SIZES.get(n, fs)
+    longest = max(len(re.sub('<[^>]*>|&amp;', '', q)) for q in s.split('<br>'))
+    fs = 20.5 if longest <= 21 else max(15.5, 20.5*21.4/longest)
     keys = [lid[l] for l in L if n in nodes[l]] + group[n] + (['main'] if n in MAIN else [])
-    bc, fc = band(t['rating']) if t['rating'] else ('#465566', '#ffffff'); star = f'<span class="nw">{STAR} {t["rating"]:.1f}</span>' if t['rating'] else ''; soon = '' if t['rating'] else '<b class="maybe">' + t.get('tag', 'Maybe?') + '</b>'
-    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg>{soon}</span><span class="cap" style="background:{bc};color:{fc};font-size:{fs:.1f}px"><span>{s} {star}</span></span><span class="mc"{mc_style(n)}>{critic(n)}</span></button>'''
+    soon = '' if t['rating'] else '<b class="maybe">' + t.get('tag', 'Maybe?') + '</b>'
+    cards[n] = f'''<button type="button" class="card{' tv' if tv else ''}{' main' if n in MAIN else ''}" id="c-{n}" data-id="{n}" data-n="{' '.join(keys)}" style="left:{x}px;top:{y}px"><span class="frame"><svg class="art" aria-hidden="true" width="{aw}" height="{ah}" viewBox="0 0 {aw} {ah}">{poster(n, mot, pal, aw, ah, fig)}</svg>{soon}</span><span class="cap" style="background:#33445A;font-size:{fs:.1f}px"><span>{s}</span></span>{strip(n, t["rating"]) if t["rating"] else f'<span class="mc">{t["released"]}</span>'}</button>'''
 for c in COL:
     for n in c: add(cards[n])
 for n, (k, y, l, note) in EXTRA.items():      # a card under another one, joined by a dashed line

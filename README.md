@@ -73,7 +73,7 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 - Disney and Pixar: IMDb ratings come from public copies of IMDb's data made between 2020 and 2026, with the newest films looked up one by one, so a rating can be about 0.1 off today's. Most straight-to-video and Disney Channel films have no Metacritic score.
 - Nintendo: critic scores only. Metacritic starts with the Nintendo 64 and has no Game Boy or Game Boy Color games. Where two versions have different scores, both are shown.
 - Loki seasons share the series rating on IMDb.
-- The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
+- The two boxes under each title are the IMDb user rating (with a star) and the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
 
 - Story arcs: arcs are placed by their first episode, in the order they aired. The arc groupings are this project's own. Arc pictures are frames from the episodes.
 
