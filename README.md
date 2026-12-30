@@ -17,6 +17,7 @@ Download the files and open `index.html` in a browser. Nothing needs installing.
 - **Category** opens a list of every chart, grouped by Marvel, Star Wars, Nintendo, and Disney and Pixar.
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
 - **Read the story**: when a storyline is lit, a panel shows what it's about. Open it for a short summary and its stops in order, or minimize it to one line.
+- **See all in order**: the same panel opens a full screen of that storyline's posters, back to back and numbered. Switch between story and release order where they differ, tap a poster for its details, and **Back to chart** or Escape goes back.
 - **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
 - On the Star Wars chart, the posters of *The Clone Wars*, *The Bad Batch* and *Rebels* open that show's own timeline. Click the name or rating under them for the pop-up. **Star Wars timeline** or Escape goes back to where you were.

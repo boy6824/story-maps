@@ -343,7 +343,7 @@ def info(n, t):
 from stories import STORIES
 def story(l):
     s = getattr(m, 'STORIES', {}).get(l) or STORIES.get(name, {}).get(l) or (STORIES['shows'].get(l) if ARCMAP else None); assert s, f'stories.py has no summary for {name} {l}'; return s
-data = dict(page={k: P[k] for k in ('short', 'count', 'order')} | dict(main=None if ARCMAP or PLAIN else story('main'), fit=P.get('fit') or (P['bottom'] if ARCMAP else HEI), tall=ARCMAP or 'fit' in P, plain=PLAIN, pick='Series' if name in ('nintendo', 'disney') else 'Storyline'), story=chart if name == 'multiverse' else [x for n in T if n not in EXTRA for x in [n] + [e for e in EXTRA if EXTRA[e][0] == n]], release=rel,
+data = dict(page={k: P[k] for k in ('short', 'count', 'order')} | dict(main=None if ARCMAP or PLAIN else story('main'), fit=P.get('fit') or (P['bottom'] if ARCMAP else HEI), tall=ARCMAP or 'fit' in P, plain=PLAIN, pick='Series' if name in ('nintendo', 'disney') else 'Storyline'), story=chart if name == 'multiverse' else rel if name == 'nintendo' else [x for n in T if n not in EXTRA for x in [n] + [e for e in EXTRA if EXTRA[e][0] == n]], release=rel,
     titles={n: info(n, t) for n, t in T.items()},
     lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, **({'set': m.LINE_SET[l]} if hasattr(m, 'LINE_SET') else {}), story=story(l), keys=(m.KEYS if hasattr(m, 'KEYS') else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l] + [n for n, e in EXTRA.items() if e[2] == l]) for l in L])
 CHARTS = (('Marvel', '#E5484D', (('index.html', 'MCU', 'Films and series'), ('marvel-multiverse.html', 'X-Men and Spider-Man', 'The other universes'))),
@@ -353,6 +353,7 @@ CHARTS = (('Marvel', '#E5484D', (('index.html', 'MCU', 'Films and series'), ('ma
 CATEGORY = next(c for c, _, pages in CHARTS for f, *_ in pages if f == P['file'])
 nav = ''.join(f'<section style="--c:{c}"><h3>{n}</h3>' + ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}><b>{t}</b><small>{d}</small></a>' for f, t, d in pages) + '</section>' for n, c, pages in CHARTS)
 page = open('page.html').read()
+if ARCMAP: page = page.replace('<body>', '<body class="arcs">')
 if ARCMAP: page = re.sub(r'<button[^>]*id="c-(imdb|mc)".*?</button>\n', '', page).replace('<div class="tools">', '<div class="tools">\n<a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>')
 if PLAIN:
     if PLAIN == 'game': page = re.sub(r'<button[^>]*id="c-imdb".*?</button>\n', '', page)

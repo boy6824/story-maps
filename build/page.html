@@ -24,6 +24,7 @@
 <nav id="charts" aria-label="Categories and charts" hidden>{{NAV}}</nav>
 <section id="story" aria-label="About this storyline" hidden>
 <button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
+<button type="button" id="s-all"></button>
 <div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
 </section>
 <section id="lines" aria-label="Storylines" hidden></section>
@@ -44,6 +45,11 @@
 </div>
 </div>
 <div id="choose" role="group" aria-label="Storylines here" hidden></div>
+<dialog id="seq" aria-labelledby="q-title">
+<header><button type="button" id="q-back"><span aria-hidden="true">&larr;</span> Back to chart</button><div class="order" role="group" aria-label="Order"><button type="button" data-order="story">Story order</button><button type="button" data-order="release">Release order</button></div></header>
+<div class="intro"><h2 id="q-title"></h2><p id="q-count"></p><p id="q-about"></p></div>
+<ol id="q-list"></ol>
+</dialog>
 <dialog id="info" aria-labelledby="i-title">
 <div class="sheet">
 <div class="big"></div>

@@ -6,6 +6,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const remember = (key, value) => { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch { return null; } };
 
+const info = $("info"), seq = $("seq");
+const chip = (className, text, [back, ink], title = "") => { const b = el("b", { className, textContent: text, title }); [b.style.background, b.style.color] = [back, ink]; return b; };
+let order = "story";
+const inOrder = line => (order === "story" ? story : release).filter(id => line.titles.includes(id));
+
 // ---- Posters: the simple artwork sits underneath, so it shows if an image is missing.
 let simple = new URLSearchParams(location.search).get("posters") === "simple" || remember("posters") === "simple";
 const imageOf = (id, size) => titles[id].poster.startsWith("https") ? titles[id].poster : IMAGE + size + titles[id].poster;
@@ -157,7 +162,7 @@ for (const b in MENUS) $(b).onclick = () => {
 };
 addEventListener("pointerdown", e => { if (!e.target.closest("#charts,#cat,#lines,#pick")) openMenu(null); }, true);
 addEventListener("pageshow", () => openMenu(null));
-addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
+addEventListener("keydown", e => { if (e.key !== "Escape" || info.open || seq.open) return;
   for (const b in MENUS) if (!$(MENUS[b]).hidden) { openMenu(null); $(b).focus(); return; }
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
@@ -171,6 +176,7 @@ new MutationObserver(() => {
 
 // ---- The summary: whenever a storyline is lit, a panel says what it's about. It starts small and opens for the rest.
 let storyOpen = false;
+const mainLine = () => ({ id: "main", name: "Main story", color: "#F2DE94", story: page.main, titles: story.filter(id => $("c-" + id).classList.contains("main")) });
 function setStory() {
   const id = map.dataset.pin, l = lines.find(x => x.id === id), text = l?.story ?? (id === "main" ? page.main : null);
   $("story").hidden = !text;
@@ -183,6 +189,7 @@ function setStory() {
   const stops = l ? story.filter(t => l.titles.includes(t)) : [];
   $("s-stops-h").textContent = stops.length ? page.plain ? `${stops.length} ${page.plain}s, in order` : `${stops.length} stops, in story order` : "";
   $("s-stops").replaceChildren(...stops.map((t, i) => el("li", {}, el("button", { type: "button", onclick: () => openInfo(t) }, el("em", { textContent: i + 1 }), titles[t].t))));
+  $("s-all").textContent = `See all ${(l ?? mainLine()).titles.length} in order`;
   $("s-head").setAttribute("aria-expanded", storyOpen);
   $("s-more").firstChild.textContent = storyOpen ? "Minimize" : page.plain ? "Read more" : "Read the story";
   $("s-body").hidden = !storyOpen;
@@ -310,10 +317,34 @@ new ResizeObserver(() => {
   if (fitted) fit(); else showZoom(zoom);
 }).observe(tools, { box: "border-box" });
 
+// ---- One storyline from start to finish: every poster on it, back to back, on a screen of its own.
+let seqLine = null;
+function fillSeq() {
+  const l = seqLine, ids = inOrder(l);
+  seq.style.setProperty("--c", l.color);
+  $("q-title").textContent = l.name;
+  $("q-count").textContent = `${ids.length} ${page.plain ? page.plain + "s" : "stops"}, ${page.plain === "film" || page.short === "Nintendo" || page.order === "story" && !page.main && !page.plain ? "in order" : page.plain ? "in story order" : order === "story" ? "in story order" : "in release order"}`;
+  $("q-about").textContent = l.story;
+  for (const b of seq.querySelectorAll("[data-order]")) b.setAttribute("aria-pressed", b.dataset.order === order);
+  $("q-list").replaceChildren(...ids.map((id, i) => {
+    const t = titles[id], scores = el("span", { className: "scores" });
+    if (t.rate) scores.append(chip("im", "\u2605 " + t.rate, t.band, "IMDb user rating"));
+    if (t.mc) scores.append(chip("cr", "Metacritic " + String(t.critics).replace(/Season (\d+): /g, "S$1 ").replace(/[^,]+: (?=\d)/g, "").replace(/, */g, " \u00b7 "), t.mc, "Metacritic critic score"));
+    const b = el("button", { type: "button", onclick: () => openInfo(id) }, el("span", { className: "pic" }, ...picture(id, "w500"), el("em", { textContent: i + 1 })),
+      el("strong", { textContent: t.t }), el("small", { textContent: t.date }), ...(scores.childElementCount ? [scores] : []));
+    b.dataset.t = id;
+    return el("li", {}, b);
+  }));
+}
+function openSeq(l) { if (seq.open) return; seqLine = l; fillSeq(); seq.showModal(); seq.scrollTop = 0; seq.focus(); }
+$("s-all").onclick = () => openSeq(lines.find(l => l.id === map.dataset.pin) ?? mainLine());
+$("q-back").onclick = () => seq.close();
+seq.addEventListener("close", () => { if (!$("story").hidden) $("s-all").focus({ preventScroll: true }); });
+seq.querySelector(".order").addEventListener("click", e => { if (e.target.dataset.order) { order = e.target.dataset.order; fillSeq(); } });
+
 // ---- Pop-up: the poster grows out of the chart, then the details fade in.
-const info = $("info"), big = info.querySelector(".big");
-let current, openLine = null, order = "story", closing = false;
-const inOrder = line => (order === "story" ? story : release).filter(id => line.titles.includes(id));
+const big = info.querySelector(".big");
+let current, openLine = null, closing = false;
 
 function fill(id) {
   const t = titles[id], count = page.order === "story" ? story : release;
@@ -324,7 +355,6 @@ function fill(id) {
   big.replaceChildren(...picture(id, "w780"));
   $("i-num").textContent = t.place ?? `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
   $("i-title").textContent = t.t;
-  const chip = (className, text, [back, ink], title = "") => { const b = el("b", { className, textContent: text, title }); [b.style.background, b.style.color] = [back, ink]; return b; };
   const meta = [];
   if (!t.rate || page.plain) meta.push(chip("", t.show ?? t.kind, [t.color ?? "#465566", "#fff"]));
   if (t.rate) meta.push(chip("rate", "IMDb \u2605 " + t.rate, t.band, "IMDb user rating"));
@@ -382,18 +412,20 @@ function swap(id) {
 }
 function grow(reverse) {
   if (calm.matches) return Promise.resolve();
-  const frame = $("c-" + current).querySelector(".frame"), from = frame.getBoundingClientRect(), to = big.getBoundingClientRect();
+  const frame = source().querySelector(".frame,.pic"), from = frame.getBoundingClientRect(), to = big.getBoundingClientRect();
   if (!to.width || from.right < 0 || from.left > innerWidth || from.bottom < 0 || from.top > innerHeight) return big.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, direction: reverse ? "reverse" : "normal" }).finished;
   return big.animate([
     { transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})` },
     { transform: "none" },
   ], { duration: reverse ? 280 : 420, easing: "cubic-bezier(.2,.8,.2,1)", direction: reverse ? "reverse" : "normal", fill: "both" }).finished;
 }
+// The pop-up grows out of the poster that was clicked: on the chart, or in the full list.
+const source = () => (seq.open && $("q-list").querySelector(`[data-t="${current}"]`)) || $("c-" + current);
 async function openInfo(id) {
   if (info.open) return;
   openLine = null; fill(id); showLine(false);
   info.showModal(); info.scrollTop = 0;
-  const card = $("c-" + id); card.style.visibility = "hidden";
+  const card = source(); card.style.visibility = "hidden";
   requestAnimationFrame(() => info.classList.add("on"));
   const move = grow(false);
   await move; card.style.visibility = "";
@@ -405,11 +437,12 @@ async function closeInfo(after) {
   await grow(true);
   big.getAnimations().forEach(a => a.cancel());
   info.close(); closing = false;
-  $("c-" + current).focus({ preventScroll: true });
+  if (seq.open) fillSeq();                                  // the order may have changed in the pop-up
+  source().focus({ preventScroll: true });
   after?.();
 }
 info.addEventListener("cancel", e => { e.preventDefault(); closeInfo(); });
 info.addEventListener("click", e => { if (e.target === info) closeInfo(); });
 $("i-close").onclick = () => closeInfo();
-$("i-show").onclick = () => { const id = openLine.id; closeInfo(() => { map.dataset.pin = id; }); };
+$("i-show").onclick = () => { const id = openLine.id; closeInfo(() => { seq.close(); map.dataset.pin = id; }); };
 info.querySelector(".order").addEventListener("click", e => { if (e.target.dataset.order) { order = e.target.dataset.order; showLine(false); } });
