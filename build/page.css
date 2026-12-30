@@ -45,6 +45,7 @@ body:not(.simple) .has .art{display:none}
 .tools{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;max-width:calc(100vw - 32px);pointer-events:none}
 .options,.zoom{display:flex;align-items:center;gap:6px}
 .options>*,.zoom{pointer-events:auto}
+@media (min-width:761px){.options{display:contents}.tools{gap:8px 6px}.zoom{margin-left:8px}}
 .zoom{padding-left:6px;border-radius:8px}
 #more{display:none!important}
 #slider{width:150px;height:46px;margin:0 4px;accent-color:#F2DE94;touch-action:none;cursor:pointer}
@@ -67,8 +68,8 @@ body:not(.simple) .has .art{display:none}
 .tie{width:0;border-left:5px dashed}
 #cat{gap:8px;border-color:#F2DE94!important}
 #cat span{color:#B4BECA;font-weight:500}
-#cat svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}
-#cat[aria-expanded=true] svg{transform:none}
+#cat svg,#pick svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}
+#cat[aria-expanded=true] svg,#pick[aria-expanded=true] svg{transform:none}
 #charts{position:absolute;right:0;bottom:calc(100% + 12px);z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - var(--bar,46px) - 60px);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid #5A6878;border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);pointer-events:auto}
 #charts[hidden]{display:none}
 #charts section{display:grid;align-content:start;gap:6px;min-width:0}
@@ -78,7 +79,27 @@ body:not(.simple) .has .art{display:none}
 #charts a b{display:block;font-size:19px;font-weight:700}
 #charts a small{font-size:16px;font-weight:500;color:#B4BECA}
 #charts [aria-current]{border-color:var(--c);background:#2C3847;box-shadow:inset 0 0 0 1px var(--c)}
-#strip{display:none}
+.picker{display:flex;gap:6px;pointer-events:auto;min-width:0}
+.tools #pick{gap:8px;min-width:0}
+.tools #pick.lit{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+#pick i{display:none;flex:none;width:22px;height:7px;background:var(--c)}
+#pick.lit i{display:block}
+#pick span{color:#B4BECA;font-weight:500}
+#pick b{max-width:240px;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#pick svg{flex:none}
+.tools #unpick{font-size:28px;padding:0}
+#unpick[hidden]{display:none!important}
+#lines{position:absolute;right:0;bottom:calc(100% + 12px);z-index:3;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - var(--bar,46px) - 60px);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid #5A6878;border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);pointer-events:auto}
+#lines[hidden],#lines [hidden]{display:none!important}
+#lines input{position:sticky;top:0;z-index:1;width:100%;height:46px;margin:0 0 18px;padding:0 14px;border:1px solid #5A6878;border-radius:8px;background:#0B0F15;color:#F3F5F7;font:500 20px "Barlow Condensed","Arial Narrow",sans-serif;box-shadow:0 0 0 14px #141B25}
+#lines h3{margin:14px 0 8px;font-size:21px;font-weight:700}
+#lines section:first-of-type h3{margin-top:0}
+#lines section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+#lines p{margin:4px;font-size:19px;color:#B4BECA}
+.tools #lines button{justify-content:flex-start;gap:10px;height:auto;min-height:46px;padding:6px 12px;border-color:#33445A;background:#1F2935;font-size:18px;line-height:1.1;text-align:left;white-space:normal}
+.tools #lines button:hover{background:#2C3847}
+.tools #lines button[aria-pressed=true]{border-color:var(--c);background:#2C3847;color:#F3F5F7;box-shadow:inset 0 0 0 1px var(--c)}
+#lines small{margin-left:auto;font-size:16px;font-weight:500;color:#B4BECA}
 #story{position:absolute;right:0;bottom:calc(100% + 18px);pointer-events:auto;width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
 #story[hidden]{display:none}
 #s-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;padding:10px 12px 11px 14px;border:0;background:none;text-align:left}
@@ -129,8 +150,8 @@ dialog.bare .sheet{grid-template-columns:minmax(0,1fr);width:min(620px,100%)}
 #i-lines button{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px;border:1px solid #3F4D5D;border-radius:8px;background:#1B2430;font-size:20px;font-weight:600}
 #i-lines button:hover{background:#26323F}
 #i-lines button[aria-pressed=true]{border-color:var(--c);background:#26323F;box-shadow:0 0 0 1px var(--c)}
-:is(#i-lines,#strip,#choose) i{flex:none;width:22px;height:7px;background:var(--c)}
-:is(#i-lines,#strip,#choose) i.dbl{height:9px;background:linear-gradient(var(--c) 33%,#141B25 33% 67%,var(--c) 67%)}
+:is(#i-lines,#lines,#choose) i{flex:none;width:22px;height:7px;background:var(--c)}
+:is(#i-lines,#lines,#choose) i.dbl{height:9px;background:linear-gradient(var(--c) 33%,#141B25 33% 67%,var(--c) 67%)}
 #i-lines small{font-size:17px;font-weight:500;color:#B4BECA}
 #i-row-about{margin:10px 0 0;max-width:46em;font-size:20px;line-height:1.35;font-weight:500}
 #i-row{grid-column:1/-1;margin-top:26px;padding-top:20px;border-top:2px solid var(--c)}
@@ -236,11 +257,11 @@ dialog.bare .sheet{width:100%}
 body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130px}
 #story{left:8px;right:8px;bottom:calc(100% + 14px);width:auto}
 #s-body{max-height:calc(100dvh - var(--bar,60px) - 142px)}
-#strip{display:flex;gap:7px;margin:-8px -10px 0;padding:8px 10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-#strip::-webkit-scrollbar{display:none}
-.tools #strip button{flex:none;gap:9px;height:40px;padding:0 12px;border-color:#33445A;font-size:17px}
-.tools #strip button[aria-pressed=true]{border-color:var(--c);background:#2C3847;color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
-#strip button[aria-pressed=true]::after{content:"\00D7";font-size:22px;line-height:1}
+.picker{margin-bottom:8px}
+.tools #pick{flex:1}
+#pick b{max-width:none}
+#lines{left:8px;right:8px;bottom:calc(100% + 10px);width:auto;max-height:calc(100dvh - var(--bar,60px) - 24px)}
+#lines section>div{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #slider{flex:1;min-width:0;height:44px;margin:0 2px}
 .tools button:where(:not(#story *)),.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}

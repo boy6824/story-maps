@@ -20,7 +20,8 @@ Download the files and open `index.html` in a browser. Nothing needs installing.
 - **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
 - **Click a poster** for a bigger poster, a short description and the storylines it belongs to. Pick a storyline to see everything on it as a numbered row, in story or release order.
 - On the Star Wars chart, the posters of *The Clone Wars*, *The Bad Batch* and *Rebels* open that show's own timeline. Click the name or rating under them for the pop-up. **Star Wars timeline** or Escape goes back to where you were.
-- On a phone, tap a storyline in the row of buttons, or tap near a line on the chart. If several lines are close together, it asks which one you mean.
+- **Storyline** (or **Series**) opens a list of every line on the chart. Pick one to light it up and go to it, or press × to clear it. Long lists have a search box.
+- On a phone, you can also tap near a line on the chart. If several lines are close together, it asks which one you mean.
 - On a phone, **Options** hides or shows the buttons below.
 - **Main story** lights up the titles you need for the central plot.
 - **IMDb colors** and **Metacritic colors** each turn that rating's colors on or off. Metacritic uses its own ranges: 61 and up is green, 40 to 60 is yellow, 39 and under is red.

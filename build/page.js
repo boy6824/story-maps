@@ -103,8 +103,39 @@ function choose(near, x, y) {
   box.style.top = (y - box.offsetHeight - 16 > 8 ? y - box.offsetHeight - 16 : Math.min(y + 20, innerHeight - box.offsetHeight - 8)) + "px";
 }
 
-// Phones also get every storyline as a row of buttons above Options.
-$("strip").replaceChildren(...lines.map(l => lineButton(l, () => { pin(l.id); if (map.dataset.pin) reveal(l); })));
+// The Storyline (or Series) button opens a list of every line. Long lists get a search box, and Disney's are grouped and in A to Z order.
+{
+  const sets = [...new Set(lines.map(l => l.set))], rows = [];
+  const find = el("input", { type: "search", placeholder: `Find a ${page.pick.toLowerCase()}`, autocomplete: "off" });
+  find.setAttribute("aria-label", find.placeholder);
+  const none = el("p", { textContent: "Nothing matches.", hidden: true });
+  const groups = sets.map(set => {
+    const own = lines.filter(l => l.set === set);
+    if (set) own.sort((a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, "")));
+    const grid = el("div", {}, ...own.map(l => {
+      const b = lineButton(l, () => { openMenu(null); if (map.dataset.pin !== l.id) map.dataset.pin = l.id; reveal(l); });
+      b.append(el("small", { textContent: l.titles.length })); rows.push([b, l.name.toLowerCase()]);
+      return b;
+    }));
+    return el("section", {}, ...(set ? [el("h3", { textContent: set })] : []), grid);
+  });
+  $("lines").replaceChildren(...(lines.length > 14 ? [find] : []), ...groups, none);
+  find.oninput = () => {
+    const q = find.value.trim().toLowerCase();
+    for (const [b, name] of rows) b.hidden = !name.includes(q);
+    for (const g of groups) g.hidden = !g.querySelector("button:not([hidden])");
+    none.hidden = groups.some(g => !g.hidden);
+  };
+  $("p-what").textContent = page.pick + ":";
+  $("unpick").onclick = () => { openMenu(null); pin(null); };
+}
+function setPick() {
+  const id = map.dataset.pin, l = lines.find(x => x.id === id), era = id && !l && id !== "main";
+  $("p-name").textContent = l?.name ?? (id === "main" ? "Main story" : era ? map.querySelector(`.ph[data-l="${id}"]`).firstChild.textContent.trim() : "All");
+  $("pick").style.setProperty("--c", l?.color ?? "#F2DE94");
+  $("pick").classList.toggle("lit", !!id); $("unpick").hidden = !id;
+}
+setPick();
 function reveal(line, now) {                                     // scroll to the closest title if none is on screen
   const v = view.getBoundingClientRect(), mid = v.left + v.width / 2;
   const spots = line.titles.map(id => $("c-" + id).getBoundingClientRect());
@@ -117,24 +148,25 @@ map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
-// ---- The category button opens a list of every chart.
-function setCharts(open) { $("charts").hidden = !open; $("cat").setAttribute("aria-expanded", open); }
-$("cat").onclick = () => setCharts($("charts").hidden);
-addEventListener("pointerdown", e => { if (!e.target.closest("#charts,#cat")) setCharts(false); }, true);
-addEventListener("pageshow", () => setCharts(false));
+// ---- The Category and Storyline buttons each open a list. Only one is open at a time.
+const MENUS = { cat: "charts", pick: "lines" };
+function openMenu(which) { for (const b in MENUS) { $(MENUS[b]).hidden = b !== which; $(b).setAttribute("aria-expanded", b === which); } }
+for (const b in MENUS) $(b).onclick = () => {
+  openMenu($(MENUS[b]).hidden ? b : null);
+  if (b === "pick") $("lines").querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest" });
+};
+addEventListener("pointerdown", e => { if (!e.target.closest("#charts,#cat,#lines,#pick")) openMenu(null); }, true);
+addEventListener("pageshow", () => openMenu(null));
 addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
-  if (!$("charts").hidden) { setCharts(false); $("cat").focus(); return; }
+  for (const b in MENUS) if (!$(MENUS[b]).hidden) { openMenu(null); $(b).focus(); return; }
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
 const MAIN = lines.find(l => $("back") && l.keys.includes("main"))?.id ?? "main";       // a show's timeline has a line for its main story
 $("main").onclick = () => pin(MAIN);
 new MutationObserver(() => {
   $("main").setAttribute("aria-pressed", map.dataset.pin === MAIN);
-  for (const b of $("strip").children) {
-    const on = b.dataset.line === map.dataset.pin;
-    b.setAttribute("aria-pressed", on);
-    if (on) $("strip").scrollTo({ left: b.offsetLeft - ($("strip").clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" });
-  }
+  for (const b of $("lines").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.line === map.dataset.pin);
+  setPick();
 }).observe(map, { attributes: true, attributeFilter: ["data-pin"] });
 
 // ---- The summary: whenever a storyline is lit, a panel says what it's about. It starts small and opens for the rest.
@@ -270,8 +302,11 @@ addEventListener("pagehide", () => {
     sessionStorage.setItem(PLACE, JSON.stringify({ fitted, zoom, cx: (view.scrollLeft + view.clientWidth / 2) / zoom, cy: (view.scrollTop + view.clientHeight / 2) / zoom }));
   } catch {}
 });
+let room = view.clientHeight;
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--bar", tools.offsetHeight + "px");
+  if (view.clientHeight === room) return;                   // the chart kept its size, so don't interrupt a scroll
+  room = view.clientHeight;
   if (fitted) fit(); else showZoom(zoom);
 }).observe(tools, { box: "border-box" });
 

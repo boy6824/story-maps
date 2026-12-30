@@ -46,6 +46,7 @@ for y in sorted({t['year'] for t in TITLES.values()}):
     per = [[n for n in r if TITLES[n]['year'] == y] for _, r in ROWS]
     for k in range(max(map(len, per))): COLUMNS.append((str(y), [p[k] for p in per if len(p) > k]))
 LINES = {k: (name, color, ids) for k, _, name, color, ids in SERIES}
+LINE_SET = {k: studio for k, studio, *_ in SERIES}      # the headings in the Series list
 KEYS = {}; SHORT = {}; MAIN = []; GROUP_LABEL = {}
 SIZES = {'the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005': 13.4, 'tinker-bell-and-the-legend-of-the-neverbeast-2014': 14.4}
 BREAKS = {n: t['title'].replace(' and the ', '<br>and the ', 1) for n, t in TITLES.items() if t['title'].startswith(('Tinker Bell and', 'Aladdin and'))}
