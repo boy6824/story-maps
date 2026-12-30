@@ -125,12 +125,17 @@ for q, (h, a, b) in enumerate(spans):
 # rows
 lanes = []
 for q, (t, ids, y) in enumerate(TIERS or ()):
+    if not t: continue
     if not ARCMAP: box(24, y-H/2-34, WID-48, H+CAPH+44, 'background:rgba(255,255,255,.028);border-top:2px solid #2E3A48;border-bottom:2px solid #2E3A48')
     if ARCMAP: box(24, y-H/2-46, WID-48, 440, f'background:rgba(255,255,255,{.045 if q%2==0 else .012})')
     if ARCMAP:      # the row's name stays in view while the chart scrolls
         lanes.append(f'<span class="lane" style="--y:{round(y-H/2-46)}">{esc(t)}</span>')
         continue
     box(24, y-H/2-34, 74, H+CAPH+44, 'background:#26323F;writing-mode:vertical-rl;transform:rotate(180deg);font-size:38px;line-height:74px!important;font-weight:700;text-align:center', esc(t), '')
+if hasattr(m, 'JOIN'):      # a panel that ties two rows together at one title
+    jn, jt = m.JOIN; ys = [y for *_, y in TIERS]; k = ys.index(TY[jn]); jy = ys[k-1]-H/2-34; jh = ys[k+1]+H/2+CAPH+10-jy
+    box(XL[col[jn]]-24, jy, W+48, jh, 'background:#24303E;border:2px solid #5A6878;border-radius:14px')
+    box(XL[col[jn]]-10, jy+44, W+20, 80, 'font-size:34px;line-height:38px!important;font-weight:700;text-align:center', esc(jt).replace(' meet', '<br>meet'), '')
 # eras or phases
 gc = [(min(col[n] for n in t if n in col), max(col[n] for n in t if n in col)) for *_, t in m.GROUPS]
 def gedge(q):
@@ -289,7 +294,7 @@ def info(n, t):
     if t['rating'] is None: return dict(t=t['title'], kind='Film', date=t['released'], place='Not out yet', about=t['about'], poster=t['poster']) | also
     d = dict(t=t['title'], kind='Film' if t['kind'] == 'film' else 'Series', date=t['released'], group=m.GROUP_LABEL[n], rate=f"{t['rating']:.1f}", band=band(t['rating']), critics=m.METACRITIC[n], mc=mc_color(m.METACRITIC[n]), about=t['about'], poster=t['poster'])
     return d | also | (dict(link=dict(href=SHOWPAGE[n], text='Open its own timeline'), open=SHOWPAGE[n]) if name == 'starwars' and n in SHOWPAGE else {})
-data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=rel if name == 'multiverse' else list(T), release=rel,
+data = dict(page={k: P[k] for k in ('short', 'count', 'order')}, story=chart if name == 'multiverse' else list(T), release=rel,
     titles={n: info(n, t) for n, t in T.items()},
     lines=[dict(id=lid[l], name=LINES[l][0], color=LINES[l][1], double=l == lead and not ARCMAP, keys=(m.KEYS if hasattr(m, 'KEYS') else dict(SK=['main'], AH=['ahsoka'], MA=['maul'], ML=['mandalore']) if name == 'starwars' else {}).get(l, []), titles=nodes[l]) for l in L])
 nav = ''.join(f'<a href="{f}"{" aria-current=page" if f == P["file"] else ""}>{t}</a>' for f, t in ((('star-wars-clone-wars.html', 'Clone Wars'), ('star-wars-bad-batch.html', 'Bad Batch'), ('star-wars-rebels.html', 'Rebels')) if ARCMAP else (('index.html', 'MCU'), ('marvel-multiverse.html', 'X-Men &amp; Spider-Man'), ('star-wars.html', 'Star Wars'))))
