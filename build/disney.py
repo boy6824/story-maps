@@ -16,6 +16,12 @@ for line in open('disney_films.txt', encoding='utf-8'):
     TITLES[n] = dict(title=title, year=int(year), note={'': 'Cinemas', 'Video': 'Straight to video'}.get(where, where), poster=_p.get(f'{title} {year}'), about=about, show=name, color=color, art=(ms[len(SERIES) % len(ms)], color, 1))
 TITLES['frozen-iii-2027']['tag'] = 'Nov 2027'
 
+# IMDb user ratings and Metacritic critic scores, from disney_scores.txt.
+_s = {tuple(line.split('|')[:2]): line.rstrip('\n').split('|')[2:] for line in open('disney_scores.txt', encoding='utf-8') if line[0] != '#'}
+METACRITIC = {}
+for n, t in TITLES.items():
+    r, c = _s.get((t['title'], str(t['year'])), ('', '')); t['rating'] = float(r) if r else None; METACRITIC[n] = int(c) if c else None
+
 # Rows: each studio gets a few, and every series stays in one. A quick search looks for the tidiest way to share them.
 SHARE = (('Disney Animation', 6), ('Pixar', 2), ('Live action', 4))
 def _rows(studio, count, seed=3):
@@ -40,7 +46,7 @@ for y in sorted({t['year'] for t in TITLES.values()}):
     per = [[n for n in r if TITLES[n]['year'] == y] for _, r in ROWS]
     for k in range(max(map(len, per))): COLUMNS.append((str(y), [p[k] for p in per if len(p) > k]))
 LINES = {k: (name, color, ids) for k, _, name, color, ids in SERIES}
-KEYS = {}; SHORT = {}; MAIN = []; METACRITIC = {}; GROUP_LABEL = {}
+KEYS = {}; SHORT = {}; MAIN = []; GROUP_LABEL = {}
 SIZES = {'the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005': 13.4, 'tinker-bell-and-the-legend-of-the-neverbeast-2014': 14.4}
 BREAKS = {n: t['title'].replace(' and the ', '<br>and the ', 1) for n, t in TITLES.items() if t['title'].startswith(('Tinker Bell and', 'Aladdin and'))}
 _era = [('Walt Disney’s years', '1937 to 1967', '#5B3FA0', 1900, 1967), ('The 70s and 80s', '', '#8E2F33', 1968, 1988), ('The big comeback', '1989 to 1999', '#2F5F9E', 1989, 1999), ('Sequels and Disney Channel', '2000 to 2009', '#A9560F', 2000, 2009),
@@ -59,12 +65,12 @@ for name, ids in ROWS:
             if lane == len(lanes): lanes.append([])
             lanes[lane].append((a, b))
         for c in range(a+1, b): PASS[l, c] = lane
-    y = _y + len(lanes)*LANE + 30 + 158; TIERS.append((name, ids, y)); _y = y + 244
+    y = _y + len(lanes)*LANE + 30 + 158; TIERS.append((name, ids, y)); _y = y + 276
     for (l, c), lane in list(PASS.items()):
         if LINES[l][2][0] in ids: PASS[l, c] = y if lane is None else y - 158 - 14 - lane*LANE
 _b = _y + 20
 PAGE = dict(file='disney.html', short='Disney', title='Disney and Pixar film series', h1='Disney and Pixar film series', sub_x=1480,
     sub=['Every series here has at least two films, by the year they came out. Disney Animation and its remakes are on top, then Pixar, then live action.', 'Each color is one series. Click a color to follow it, or click a poster for more.'],
-    lead=None, step=16, gap=31, key='wide', key_rows=7, key_cols=430, plain='film', lanes=True, fit=2250, series='', count='Film', order='release', about='Disney', width=150 + 58 + 182 + (len(COLUMNS)-1)*262, bottom=_b, height=_b + 450, keyh=356,
+    lead=None, step=16, gap=31, key='wide', key_rows=7, key_cols=430, plain='film', lanes=True, fit=2430, series='', count='Film', order='release', about='Disney', width=150 + 58 + 182 + (len(COLUMNS)-1)*262, bottom=_b, height=_b + 450, keyh=356,
     credit='Poster images from <a href="https://www.themoviedb.org">TMDB</a> and <a href="https://en.wikipedia.org">Wikipedia</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.',
     note=['Marvel and Star Wars have their own charts.', 'Unofficial fan-made chart.'])

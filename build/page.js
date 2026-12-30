@@ -117,7 +117,13 @@ map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
+// ---- The category button opens a list of every chart.
+function setCharts(open) { $("charts").hidden = !open; $("cat").setAttribute("aria-expanded", open); }
+$("cat").onclick = () => setCharts($("charts").hidden);
+addEventListener("pointerdown", e => { if (!e.target.closest("#charts,#cat")) setCharts(false); }, true);
+addEventListener("pageshow", () => setCharts(false));
 addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
+  if (!$("charts").hidden) { setCharts(false); $("cat").focus(); return; }
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
 const MAIN = lines.find(l => $("back") && l.keys.includes("main"))?.id ?? "main";       // a show's timeline has a line for its main story
@@ -283,17 +289,16 @@ function fill(id) {
   big.replaceChildren(...picture(id, "w780"));
   $("i-num").textContent = t.place ?? `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
   $("i-title").textContent = t.t;
-  if (t.rate) {
-    const rate = el("b", { textContent: "IMDb ★ " + t.rate, title: "IMDb user rating" });
+  const chip = (className, text, [back, ink], title = "") => { const b = el("b", { className, textContent: text, title }); [b.style.background, b.style.color] = [back, ink]; return b; };
+  const meta = [];
+  if (!t.rate || page.plain) meta.push(chip("", t.show ?? t.kind, [t.color ?? "#465566", "#fff"]));
+  if (t.rate) meta.push(chip("rate", "IMDb \u2605 " + t.rate, t.band, "IMDb user rating"));
+  if ("critics" in t) {
     const critics = el("span", { className: "critics", title: "Metacritic critic score out of 100" }, "Metacritic ", el("strong", { textContent: t.critics ?? "no score" }));
     if (t.mc) [critics.style.background, critics.style.color] = t.mc;
-    [rate.style.background, rate.style.color] = t.band;
-    $("i-meta").replaceChildren(rate, critics, ...[t.kind, t.date, t.group].map(s => el("span", { textContent: s })));
-  } else {
-    const show = el("b", { textContent: t.show ?? t.kind });
-    [show.style.background, show.style.color] = [t.color ?? "#465566", "#fff"];
-    $("i-meta").replaceChildren(show, el("span", { textContent: t.date }));
+    meta.push(critics);
   }
+  $("i-meta").replaceChildren(...meta, ...[t.rate && !page.plain && t.kind, t.date, t.group].filter(Boolean).map(s => el("span", { textContent: s })));
   $("i-about").textContent = t.about;
   $("i-link").hidden = !t.link;
   if (t.link) { $("i-link").href = t.link.href; $("i-link").textContent = t.link.text + " \u2192"; }

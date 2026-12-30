@@ -41,7 +41,7 @@ body:not(.simple) .has .art{display:none}
 .cap{position:absolute;left:0;top:285px;width:182px;height:46px;display:flex;align-items:center;justify-content:center;padding:0 2px;border-radius:5px;line-height:1;font-weight:700}
 .mc{position:absolute;left:0;top:334px;width:182px;height:26px;border-radius:5px;background:#2C3847;font-size:17px;line-height:26px;font-weight:500;color:#D5DDE6;white-space:nowrap}
 .mc b{font-weight:700}
-.plain-c-imdb :is(.cap,.imdb,#i-meta b),.plain-c-mc :is(.mc,.metacritic,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
+.plain-c-imdb:not(.film) .cap,.plain-c-mc:not(.game,.film) .mc,.plain-c-imdb :is(.im,.imdb,#i-meta .rate),.plain-c-mc :is(.cr,.metacritic,#i-meta .critics){background:#2C3847!important;color:#F3F5F7!important}
 .nw{white-space:nowrap}
 .star{width:.92em;height:.92em;vertical-align:-1px;fill:currentColor}
 .ky{display:flex;align-items:center;gap:16px;height:32px;font-size:28px;font-weight:600;cursor:pointer}
@@ -56,9 +56,8 @@ body:not(.simple) .has .art{display:none}
 .simple .frame img{display:none}
 
 .tools{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 14px;max-width:calc(100vw - 32px);pointer-events:none}
-.options,.zoom,.tools nav{display:flex;align-items:center;gap:6px}
+.options,.zoom{display:flex;align-items:center;gap:6px}
 .options>*,.zoom{pointer-events:auto}
-.options nav{margin-right:8px}
 .zoom{padding-left:6px;border-radius:8px}
 #more{display:none!important}
 #slider{width:150px;height:46px;margin:0 4px;accent-color:#F2DE94;touch-action:none;cursor:pointer}
@@ -73,6 +72,25 @@ body:not(.simple) .has .art{display:none}
 .tools [aria-pressed=true]:hover{background:#FAEFC0}
 .tools [aria-current]{background:#33445A;border-color:#8FA6BF}
 
+.rt{position:absolute;left:0;display:flex;gap:3px;height:27px}
+.rt span{flex:1;border-radius:5px;background:#2C3847;color:#D5DDE6;font-size:18px;line-height:27px;font-weight:600;white-space:nowrap}
+.rt .im{flex:0 0 60px;font-weight:700}
+.rt b{font-weight:800}
+.game .rt span{font-size:19px}
+.tie{width:0;border-left:5px dashed}
+#cat{gap:8px;border-color:#F2DE94!important}
+#cat span{color:#B4BECA;font-weight:500}
+#cat svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}
+#cat[aria-expanded=true] svg{transform:none}
+#charts{position:absolute;right:0;bottom:calc(100% + 12px);z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - var(--bar,46px) - 60px);overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid #5A6878;border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);pointer-events:auto}
+#charts[hidden]{display:none}
+#charts section{display:grid;align-content:start;gap:6px;min-width:0}
+#charts h3{margin:0;padding-left:10px;border-left:5px solid var(--c);font-size:21px;line-height:1.1;font-weight:700}
+#charts a{display:block;height:auto;min-height:48px;padding:6px 12px;border:1px solid #33445A;border-radius:8px;background:#1F2935;white-space:normal;line-height:1.15}
+#charts a:hover{background:#2C3847}
+#charts a b{display:block;font-size:19px;font-weight:700}
+#charts a small{font-size:16px;font-weight:500;color:#B4BECA}
+#charts [aria-current]{border-color:var(--c);background:#2C3847;box-shadow:inset 0 0 0 1px var(--c)}
 #strip{display:none}
 #story{position:absolute;right:0;bottom:calc(100% + 18px);pointer-events:auto;width:min(460px,calc(100vw - 32px));border:2px solid var(--c);border-radius:12px;background:#141B25;box-shadow:0 12px 36px rgba(0,0,0,.6);overflow:hidden}
 #story[hidden]{display:none}
@@ -238,8 +256,8 @@ body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130p
 .tools button:where(:not(#story *)),.tools a{min-width:44px;height:44px;padding:0 11px;font-size:18px}
 .options{display:none;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:8px}
 .open .options{display:grid}
-.options nav{grid-column:1/-1;margin:0;gap:8px;flex-wrap:wrap}
-.options:has(#main[hidden]) #style{grid-column:1/-1}.options nav a{flex:1 1 27%;min-width:max-content;padding-inline:6px}
+#cat,.film #style{grid-column:1/-1}
+#charts{left:8px;right:8px;bottom:calc(100% + 10px);width:auto;max-height:calc(100dvh - var(--bar,60px) - 24px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,dialog::backdrop{transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media print{#story,.tools,.back,dialog{display:none}.view{position:static;overflow:visible}.view,.stage{--z:1!important}}
@@ -463,13 +481,14 @@ body:has(#story:not([hidden])) .view::after{content:"";display:block;height:130p
 </main>
 <div class="tools">
 <a class="back" id="back" href="star-wars.html" title="Or press Escape"><span aria-hidden="true">&larr;</span> Star Wars timeline</a>
+<nav id="charts" aria-label="Categories and charts" hidden><section style="--c:#E5484D"><h3>Marvel</h3><a href="index.html"><b>MCU</b><small>Films and series</small></a><a href="marvel-multiverse.html"><b>X-Men and Spider-Man</b><small>The other universes</small></a></section><section style="--c:#FFE45C"><h3>Star Wars</h3><a href="star-wars.html"><b>Films and series</b><small>In story order</small></a><a href="star-wars-clone-wars.html" aria-current=page><b>The Clone Wars</b><small>Every story arc</small></a><a href="star-wars-bad-batch.html"><b>The Bad Batch</b><small>Every story arc</small></a><a href="star-wars-rebels.html"><b>Rebels</b><small>Every story arc</small></a></section><section style="--c:#3FD08A"><h3>Nintendo</h3><a href="nintendo.html"><b>All series</b><small>16 series, by year</small></a><a href="zelda-timeline.html"><b>Zelda</b><small>In story order</small></a></section><section style="--c:#5CD0F5"><h3>Disney and Pixar</h3><a href="disney.html"><b>Film series</b><small>By year</small></a></section></nav>
 <section id="story" aria-label="About this storyline" hidden>
 <button type="button" id="s-head" aria-expanded="false" aria-controls="s-body"><span id="s-name"></span><span id="s-more"><span></span><svg aria-hidden="true" width="13" height="8" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></span><span id="s-tease"></span></button>
 <div id="s-body" hidden><p id="s-text"></p><h3 id="s-stops-h"></h3><ol id="s-stops"></ol></div>
 </section>
 <div id="strip" role="group" aria-label="Storylines"></div>
 <div class="options" id="options">
-<nav aria-label="Charts"><a href="star-wars-clone-wars.html" aria-current=page>Clone Wars</a><a href="star-wars-bad-batch.html">Bad Batch</a><a href="star-wars-rebels.html">Rebels</a></nav>
+<button type="button" id="cat" aria-expanded="false" aria-controls="charts"><span>Category:</span> Star Wars <svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>
 <button type="button" id="main" aria-pressed="false">Main story</button>
 <button type="button" id="style">Simple posters</button>
 </div>
@@ -623,7 +642,13 @@ map.addEventListener("keydown", e => {
   const key = e.target.closest("[data-l]");
   if (key && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pin(key.dataset.l); }
 });
+// ---- The category button opens a list of every chart.
+function setCharts(open) { $("charts").hidden = !open; $("cat").setAttribute("aria-expanded", open); }
+$("cat").onclick = () => setCharts($("charts").hidden);
+addEventListener("pointerdown", e => { if (!e.target.closest("#charts,#cat")) setCharts(false); }, true);
+addEventListener("pageshow", () => setCharts(false));
 addEventListener("keydown", e => { if (e.key !== "Escape" || info.open) return;
+  if (!$("charts").hidden) { setCharts(false); $("cat").focus(); return; }
   if (map.dataset.pin) pin(null); else $("back")?.click();
 });
 const MAIN = lines.find(l => $("back") && l.keys.includes("main"))?.id ?? "main";       // a show's timeline has a line for its main story
@@ -789,17 +814,16 @@ function fill(id) {
   big.replaceChildren(...picture(id, "w780"));
   $("i-num").textContent = t.place ?? `${page.count} ${count.indexOf(id) + 1} of ${count.length}`;
   $("i-title").textContent = t.t;
-  if (t.rate) {
-    const rate = el("b", { textContent: "IMDb ★ " + t.rate, title: "IMDb user rating" });
+  const chip = (className, text, [back, ink], title = "") => { const b = el("b", { className, textContent: text, title }); [b.style.background, b.style.color] = [back, ink]; return b; };
+  const meta = [];
+  if (!t.rate || page.plain) meta.push(chip("", t.show ?? t.kind, [t.color ?? "#465566", "#fff"]));
+  if (t.rate) meta.push(chip("rate", "IMDb \u2605 " + t.rate, t.band, "IMDb user rating"));
+  if ("critics" in t) {
     const critics = el("span", { className: "critics", title: "Metacritic critic score out of 100" }, "Metacritic ", el("strong", { textContent: t.critics ?? "no score" }));
     if (t.mc) [critics.style.background, critics.style.color] = t.mc;
-    [rate.style.background, rate.style.color] = t.band;
-    $("i-meta").replaceChildren(rate, critics, ...[t.kind, t.date, t.group].map(s => el("span", { textContent: s })));
-  } else {
-    const show = el("b", { textContent: t.show ?? t.kind });
-    [show.style.background, show.style.color] = [t.color ?? "#465566", "#fff"];
-    $("i-meta").replaceChildren(show, el("span", { textContent: t.date }));
+    meta.push(critics);
   }
+  $("i-meta").replaceChildren(...meta, ...[t.rate && !page.plain && t.kind, t.date, t.group].filter(Boolean).map(s => el("span", { textContent: s })));
   $("i-about").textContent = t.about;
   $("i-link").hidden = !t.link;
   if (t.link) { $("i-link").href = t.link.href; $("i-link").textContent = t.link.text + " \u2192"; }

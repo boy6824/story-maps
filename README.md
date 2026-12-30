@@ -6,14 +6,15 @@ Interactive charts of the Marvel Cinematic Universe, the X-Men and Spider-Man mu
 - `marvel-multiverse.html`: how the X-Men, Deadpool and Spider-Man films from outside the MCU lead into *No Way Home*, *Deadpool & Wolverine* and *Avengers: Doomsday*. 26 films, 9 storylines. The two X-Men casts have a row each and join at *Days of Future Past*. Films are in release order, except *Logan*, which is set last.
 - `star-wars.html`: Star Wars. 26 films and series in story order, split by era, with series on one row and every film on the other. 11 storylines.
 - `star-wars-clone-wars.html`, `star-wars-bad-batch.html`, `star-wars-rebels.html`: one timeline per animated show, by story arc, with the films and shows each story continues in. Columns are seasons, rows are kinds of story, and the white line is the main story. A storyline you have lit stays lit when you move to another show. Click the show's poster on the Star Wars chart to open it.
-- `nintendo.html`: Nintendo's biggest series, one row each, by year. 156 games. Lines show where a series branches off (Donkey Kong into Mario, Mario into Yoshi, Wario, Mario Kart and the 3D games) and meet at every *Super Smash Bros.* game.
-- `zelda-timeline.html`: *The Legend of Zelda* in Nintendo's official story order, with the three timelines that split at *Ocarina of Time*. Open it from any Zelda game on the Nintendo chart.
+- `nintendo.html`: Nintendo's biggest series, one row each, by year. 157 games. Lines show where a series branches off (Donkey Kong into Mario, Mario into Yoshi, Wario, Mario Kart and the 3D games) and meet at every *Super Smash Bros.* game.
+- `zelda-timeline.html`: *The Legend of Zelda* in Nintendo's official story order, with the three timelines that split at *Ocarina of Time*, and its 2026 remake below it. Open it from any Zelda game on the Nintendo chart.
 - `disney.html`: 65 Disney and Pixar film series with two or more films, 190 films in all, including remakes and straight-to-video sequels.
 
 ## Use it
 
 Download the files and open `index.html` in a browser. Nothing needs installing.
 
+- **Category** opens a list of every chart, grouped by Marvel, Star Wars, Nintendo, and Disney and Pixar.
 - **Hover over a line** to light up only the titles on it. Click to keep it lit.
 - **Read the story**: when a storyline is lit, a panel shows what it's about. Open it for a short summary and its stops in order, or minimize it to one line.
 - **Zoom** by pinching, with the slider, or with Ctrl and scroll on a PC. **Fit** goes back to the starting size.
@@ -35,7 +36,7 @@ On a Windows PC, run `Start website.bat` and open the address it shows on a phon
 
 ## Change it
 
-The titles, dates, ratings, descriptions and storylines are in `build/mcu.py`, `build/multiverse.py` and `build/starwars.py`. The Nintendo games are in `build/nintendo_games.txt` and the Disney films in `build/disney_films.txt`, one per line. The storyline summaries are in `build/stories.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
+The titles, dates, ratings, descriptions and storylines are in `build/mcu.py`, `build/multiverse.py` and `build/starwars.py`. The Nintendo games are in `build/nintendo_games.txt` and the Disney films in `build/disney_films.txt`, one per line. Their scores are in `build/nintendo_scores.txt` and `build/disney_scores.txt`. The list behind **Category** is `CHARTS` in `build/build.py`. The storyline summaries are in `build/stories.py`. The story arcs and episode lists are in `build/arcs.py`, and the layout of each show's timeline is in `build/clone_wars.py`, `build/bad_batch.py` and `build/rebels.py`. The look and behavior are in `build/page.css` and `build/page.js`. Don't edit the HTML files directly, because they are built from these.
 
 ```
 cd build
@@ -66,9 +67,11 @@ To use another poster, change that title's `poster` value to the path of a TMDB 
 - MCU: every film, plus the live-action Disney+ series. Loki is split by season.
 - X-Men and Spider-Man multiverse: the X-Men, Deadpool and live-action Spider-Man films. *The New Mutants*, the *Venom* films, *Morbius*, *Madame Web*, *Kraven the Hunter*, the *Spider-Verse* films, the older *Fantastic Four* films, *Blade*, *Daredevil* and *Elektra* are left out.
 - Star Wars: canon films and main series. *The Mandalorian* is split because *The Book of Boba Fett* comes before Season 3. The three *Tales* series share one card. *Resistance*, *Visions*, *Young Jedi Adventures*, shorts and LEGO titles are left out.
-- Nintendo: the main games in 16 series, by North American release year. *F-Zero*, *EarthBound*, *Pikmin*, *Xenoblade*, *Paper Mario*, *Kid Icarus* and most remakes and spin-offs are left out.
+- Nintendo: the main games in 16 series, by North American release year. *F-Zero*, *EarthBound*, *Pikmin*, *Xenoblade*, *Paper Mario*, *Kid Icarus* and most remakes and spin-offs are left out. The 2026 *Ocarina of Time* is in.
 - Disney and Pixar: series with at least two films, from cinemas, video, Disney Channel and Disney+. Marvel, Star Wars, *Air Bud*, *Beverly Hills Chihuahua*, *Halloweentown* and series from Fox are left out.
 - Ratings are IMDb user ratings looked up in December 2026. Some of the Star Wars series ratings are from 2025.
+- Disney and Pixar: IMDb ratings come from public copies of IMDb's data made between 2020 and 2026, with the newest films looked up one by one, so a rating can be about 0.1 off today's. Most straight-to-video and Disney Channel films have no Metacritic score.
+- Nintendo: critic scores only. Metacritic starts with the Nintendo 64 and has no Game Boy or Game Boy Color games. Where two versions have different scores, both are shown.
 - Loki seasons share the series rating on IMDb.
 - The label under each title is the Metacritic critic score, looked up in December 2026. Where Metacritic scores seasons separately, each season is listed.
 

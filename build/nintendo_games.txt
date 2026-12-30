@@ -154,4 +154,5 @@ splr|Splatoon Raiders|2026|Switch 2|b/ba/SplatoonRaidersCoverArt.jpg|A spin-off 
 fefw|Fire Emblem: Fortune's Weave|2026|Switch 2|a/af/Fire_Emblem_Fortune%27s_Weave_cover.jpg|The first Fire Emblem made for the Switch 2.
 mrav|Metroid Ravenous|2027|Switch 2|9/93/MetroidRavenous.jpeg|Not out yet. Samus is stranded on an unknown planet with three hunters after her, and can use her enemies' powers. It's due January 28, 2027.
 pww|Pokémon Winds and Waves|2027|Switch 2||Not out yet. The next main Pokémon games, planned for 2027.
-fs|Zelda: Four Swords|2002|GBA|8/83/The_Legend_of_Zelda_A_Link_to_the_Past_%26_Four_Swords_Game_Cover.jpg|A multiplayer game that came with A Link to the Past on the GBA. Link splits into four to stop Vaati.
+fs|Zelda: Four Swords|2002|GBA|8/83/The_Legend_of_Zelda_A_Link_to_the_Past_%26_Four_Swords_Game_Cover.jpg|A multiplayer game that came with A Link to the Past on the GBA. Link splits into four to stop Vaati. The score is for the two games together.
+ootr|Zelda: Ocarina of Time (remake)|2026|Switch 2|7/7a/OcarinaofTime2026.jpeg|The 1998 game rebuilt from the ground up. It tells the same story, with new visuals, updated controls and some added scenes.
